@@ -1,0 +1,967 @@
+[
+  {
+    "physical": 1,
+    "headings": [],
+    "words": 65,
+    "bottom": 599.6919555664062,
+    "preview": "  |   |   | Final Year Project Report  | SR KV CACHE MANAGEMENT  | IN LARGE LANGUAGE MODELS  | Submitted in partial fulfilment of the requirements for t"
+  },
+  {
+    "physical": 2,
+    "headings": [],
+    "words": 128,
+    "bottom": 540.1419677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page i  | STATEMENT OF CANDIDATES  |   | We declare that the work embodied in this proj"
+  },
+  {
+    "physical": 3,
+    "headings": [],
+    "words": 80,
+    "bottom": 539.4219970703125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page ii  | APPROVAL SHEET  |   | The project report entitled SR-KV Cache Management in "
+  },
+  {
+    "physical": 4,
+    "headings": [],
+    "words": 95,
+    "bottom": 550.1019897460938,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page iii  | CERTIFICATE  |   | This is to certify that Chaitra Samant (231070055), Dhru"
+  },
+  {
+    "physical": 5,
+    "headings": [],
+    "words": 160,
+    "bottom": 519.8619995117188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page iv  | ACKNOWLEDGEMENT  |   | We express our gratitude to our project guide, Prof. "
+  },
+  {
+    "physical": 6,
+    "headings": [],
+    "words": 152,
+    "bottom": 443.5420227050781,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page v  | SYNOPSIS  |   | Large language models use a KV cache to avoid recomputing his"
+  },
+  {
+    "physical": 7,
+    "headings": [],
+    "words": 144,
+    "bottom": 473.1820068359375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page vi  | REPORT ORIENTATION  |   | Chapter 1 introduces the KV cache bottleneck, the "
+  },
+  {
+    "physical": 8,
+    "headings": [],
+    "words": 124,
+    "bottom": 411.12200927734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page vii  | RESEARCH QUESTIONS  |   | Question 1   Does centroid merging preserve usefu"
+  },
+  {
+    "physical": 9,
+    "headings": [],
+    "words": 222,
+    "bottom": 588.4119873046875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page viii  | ABSTRACT  |   | The key-value cache reduces repeated computation during au"
+  },
+  {
+    "physical": 10,
+    "headings": [],
+    "words": 88,
+    "bottom": 528.9819946289062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page ix  | ARRANGEMENT OF THE REPORT  |   | The preliminary pages identify the project,"
+  },
+  {
+    "physical": 11,
+    "headings": [
+      "1.1 Introduction",
+      "1.2 Background and motivation"
+    ],
+    "words": 138,
+    "bottom": 652.6119995117188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page x  | TABLE OF CONTENTS  | 1  Introduction and Background  | 1  | 1.1 Introduction  | 2"
+  },
+  {
+    "physical": 12,
+    "headings": [
+      "2.14 Position conventions for merged keys",
+      "2.15 Query awareness and causal validity"
+    ],
+    "words": 132,
+    "bottom": 652.6119995117188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xi  | TABLE OF CONTENTS CONTINUED  | 2.14 Position conventions for merged keys  | "
+  },
+  {
+    "physical": 13,
+    "headings": [
+      "3.16 Incident stream and sanity gates",
+      "3.17 Record schema and reproducibility"
+    ],
+    "words": 150,
+    "bottom": 652.6119995117188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xii  | TABLE OF CONTENTS CONTINUED  | 3.16 Incident stream and sanity gates  | 45 "
+  },
+  {
+    "physical": 14,
+    "headings": [
+      "4.18 Attribution results at tight budgets",
+      "4.19 Attribution interpretation"
+    ],
+    "words": 133,
+    "bottom": 628.7319946289062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xiii  | TABLE OF CONTENTS CONTINUED  | 4.18 Attribution results at tight budgets"
+  },
+  {
+    "physical": 15,
+    "headings": [],
+    "words": 58,
+    "bottom": 282.6020202636719,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xiv  | LIST OF FIGURES  | Figure 1  System architecture and evaluation path  | 30 "
+  },
+  {
+    "physical": 16,
+    "headings": [],
+    "words": 95,
+    "bottom": 355.56201171875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xv  | LIST OF FIGURES CONTINUED  | Figure 7  Representative construction from so"
+  },
+  {
+    "physical": 17,
+    "headings": [],
+    "words": 65,
+    "bottom": 256.8020324707031,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xvi  | LIST OF SNAPSHOTS  | Snapshot 1  Distributed attribution passage from pre"
+  },
+  {
+    "physical": 18,
+    "headings": [],
+    "words": 74,
+    "bottom": 334.322021484375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page xvii  | LIST OF TABLES  | Table 1  Cache optimization families  | 12  | Table 2  Dir"
+  },
+  {
+    "physical": 19,
+    "headings": [],
+    "words": 15,
+    "bottom": 329.4020080566406,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 1  |   | 1  | Introduction and Background  |   | "
+  },
+  {
+    "physical": 20,
+    "headings": [
+      "1.1 Introduction"
+    ],
+    "words": 260,
+    "bottom": 618.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 2  | 1.1 Introduction  | Large language models generate a response one token at "
+  },
+  {
+    "physical": 21,
+    "headings": [
+      "1.2 Background and motivation"
+    ],
+    "words": 274,
+    "bottom": 577.3419799804688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 3  | 1.2 Background and motivation  | The distinction between model parameters a"
+  },
+  {
+    "physical": 22,
+    "headings": [
+      "1.3 The cache memory problem"
+    ],
+    "words": 265,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 4  | 1.3 The cache memory problem  | For a conventional key-value representation"
+  },
+  {
+    "physical": 23,
+    "headings": [
+      "1.4 Previous approaches and present challenge"
+    ],
+    "words": 252,
+    "bottom": 577.3419799804688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 5  | 1.4 Previous approaches and present challenge  | Existing strategies make d"
+  },
+  {
+    "physical": 24,
+    "headings": [
+      "1.5 Problem statement"
+    ],
+    "words": 254,
+    "bottom": 556.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 6  | 1.5 Problem statement  | The problem is to manage the KV cache of a decoder"
+  },
+  {
+    "physical": 25,
+    "headings": [
+      "1.6 Objectives and scope"
+    ],
+    "words": 258,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 7  | 1.6 Objectives and scope  | The first objective is to implement a memory-bo"
+  },
+  {
+    "physical": 26,
+    "headings": [
+      "1.7 Contributions and report organization"
+    ],
+    "words": 280,
+    "bottom": 648.531982421875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 8  | 1.7 Contributions and report organization  | The principal software contrib"
+  },
+  {
+    "physical": 27,
+    "headings": [],
+    "words": 14,
+    "bottom": 329.4020080566406,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 9  |   | 2  | Literature Review  |   | "
+  },
+  {
+    "physical": 28,
+    "headings": [
+      "2.1 Transformer inference and cached state"
+    ],
+    "words": 252,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 10  | 2.1 Transformer inference and cached state  | A transformer layer converts"
+  },
+  {
+    "physical": 29,
+    "headings": [
+      "2.2 Prefill and decoding workloads"
+    ],
+    "words": 265,
+    "bottom": 598.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 11  | 2.2 Prefill and decoding workloads  | Prefill and decoding place different"
+  },
+  {
+    "physical": 30,
+    "headings": [
+      "2.3 Taxonomy of cache management"
+    ],
+    "words": 251,
+    "bottom": 611.8119506835938,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 12  | 2.3 Taxonomy of cache management  | The team's survey organizes post-hoc c"
+  },
+  {
+    "physical": 31,
+    "headings": [
+      "2.4 Attention sinks and StreamingLLM"
+    ],
+    "words": 279,
+    "bottom": 627.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 13  | 2.4 Attention sinks and StreamingLLM  | StreamingLLM motivates retaining a"
+  },
+  {
+    "physical": 32,
+    "headings": [
+      "2.5 Heavy hitters and persistent importance"
+    ],
+    "words": 250,
+    "bottom": 556.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 14  | 2.5 Heavy hitters and persistent importance  | Attention-based eviction be"
+  },
+  {
+    "physical": 33,
+    "headings": [
+      "2.6 SnapKV style observation scoring"
+    ],
+    "words": 256,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 15  | 2.6 SnapKV style observation scoring  | SnapKV motivates estimating influe"
+  },
+  {
+    "physical": 34,
+    "headings": [
+      "2.7 Recency as an importance prior"
+    ],
+    "words": 248,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 16  | 2.7 Recency as an importance prior  | Recency assigns greater importance t"
+  },
+  {
+    "physical": 35,
+    "headings": [
+      "2.8 Why merge discarded states"
+    ],
+    "words": 275,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 17  | 2.8 Why merge discarded states  | Hard eviction makes a binary decision: a"
+  },
+  {
+    "physical": 36,
+    "headings": [
+      "2.9 Centroid based compression"
+    ],
+    "words": 272,
+    "bottom": 616.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 18  | 2.9 Centroid based compression  | The project's clustering component group"
+  },
+  {
+    "physical": 37,
+    "headings": [
+      "2.10 Related merging strategies"
+    ],
+    "words": 260,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 19  | 2.10 Related merging strategies  | The survey discusses several approaches"
+  },
+  {
+    "physical": 38,
+    "headings": [
+      "2.11 Quantization and low rank reduction"
+    ],
+    "words": 244,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 20  | 2.11 Quantization and low rank reduction  | Quantization reduces the numbe"
+  },
+  {
+    "physical": 39,
+    "headings": [
+      "2.12 Architectural and adaptive reductions"
+    ],
+    "words": 248,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 21  | 2.12 Architectural and adaptive reductions  | Grouped-query attention redu"
+  },
+  {
+    "physical": 40,
+    "headings": [
+      "2.13 Rotary positional embeddings"
+    ],
+    "words": 254,
+    "bottom": 595.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 22  | 2.13 Rotary positional embeddings  | Rotary positional embeddings encode p"
+  },
+  {
+    "physical": 41,
+    "headings": [
+      "2.14 Position conventions for merged keys"
+    ],
+    "words": 268,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 23  | 2.14 Position conventions for merged keys  | The earliest-position convent"
+  },
+  {
+    "physical": 42,
+    "headings": [
+      "2.15 Query awareness and causal validity"
+    ],
+    "words": 260,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 24  | 2.15 Query awareness and causal validity  | A score can depend on the quer"
+  },
+  {
+    "physical": 43,
+    "headings": [
+      "2.16 Benchmarks and task alignment"
+    ],
+    "words": 250,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 25  | 2.16 Benchmarks and task alignment  | Exact retrieval tests ask whether th"
+  },
+  {
+    "physical": 44,
+    "headings": [
+      "2.17 Metrics and paired uncertainty"
+    ],
+    "words": 269,
+    "bottom": 627.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 26  | 2.17 Metrics and paired uncertainty  | Accuracy is the fraction of valid q"
+  },
+  {
+    "physical": 45,
+    "headings": [
+      "2.18 Literature comparison and research gap"
+    ],
+    "words": 251,
+    "bottom": 656.5719604492188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 27  | 2.18 Literature comparison and research gap  | The reviewed systems reveal"
+  },
+  {
+    "physical": 46,
+    "headings": [
+      "2.19 Chapter summary"
+    ],
+    "words": 249,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 28  | 2.19 Chapter summary  | The literature motivates reducing the KV cache bec"
+  },
+  {
+    "physical": 47,
+    "headings": [],
+    "words": 16,
+    "bottom": 329.4020080566406,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 29  |   | 3  | System Analysis and Design  |   | "
+  },
+  {
+    "physical": 48,
+    "headings": [
+      "3.1 System overview"
+    ],
+    "words": 266,
+    "bottom": 677.2119750976562,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 30  | 3.1 System overview  | The system has two principal paths. The research pa"
+  },
+  {
+    "physical": 49,
+    "headings": [
+      "3.2 Functional requirements"
+    ],
+    "words": 242,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 31  | 3.2 Functional requirements  | The system shall accept a supported decoder"
+  },
+  {
+    "physical": 50,
+    "headings": [
+      "3.3 Nonfunctional requirements"
+    ],
+    "words": 237,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 32  | 3.3 Nonfunctional requirements  | Reproducibility requires that a result c"
+  },
+  {
+    "physical": 51,
+    "headings": [
+      "3.4 Use case model"
+    ],
+    "words": 260,
+    "bottom": 675.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 33  | 3.4 Use case model  | The primary actor is a researcher configuring and ex"
+  },
+  {
+    "physical": 52,
+    "headings": [
+      "3.5 Inference sequence"
+    ],
+    "words": 246,
+    "bottom": 692.3319702148438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 34  | 3.5 Inference sequence  | A run begins by resolving the effective configur"
+  },
+  {
+    "physical": 53,
+    "headings": [
+      "3.6 Activity and stopping logic"
+    ],
+    "words": 254,
+    "bottom": 678.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 35  | 3.6 Activity and stopping logic  | The evaluation activity begins with pro"
+  },
+  {
+    "physical": 54,
+    "headings": [
+      "3.7 Component design"
+    ],
+    "words": 232,
+    "bottom": 689.2119750976562,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 36  | 3.7 Component design  | The cache base component owns common state and boo"
+  },
+  {
+    "physical": 55,
+    "headings": [
+      "3.8 Cache data model"
+    ],
+    "words": 257,
+    "bottom": 680.0919799804688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 37  | 3.8 Cache data model  | Each layer stores keys and values with dimensions "
+  },
+  {
+    "physical": 56,
+    "headings": [
+      "3.9 Budget partition design"
+    ],
+    "words": 259,
+    "bottom": 634.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 38  | 3.9 Budget partition design  | The scored cache partitions its capacity in"
+  },
+  {
+    "physical": 57,
+    "headings": [
+      "3.10 Importance scoring design"
+    ],
+    "words": 240,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 39  | 3.10 Importance scoring design  | The attention score is computed from rec"
+  },
+  {
+    "physical": 58,
+    "headings": [
+      "3.11 Clustering and aggregation design"
+    ],
+    "words": 244,
+    "bottom": 651.531982421875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 40  | 3.11 Clustering and aggregation design  | After exact picks are selected, "
+  },
+  {
+    "physical": 59,
+    "headings": [
+      "3.12 Position and mask design"
+    ],
+    "words": 236,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 41  | 3.12 Position and mask design  | The rotary helper supplies the rotations "
+  },
+  {
+    "physical": 60,
+    "headings": [
+      "3.13 Experiment data design"
+    ],
+    "words": 241,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 42  | 3.13 Experiment data design  | The project uses both established long-cont"
+  },
+  {
+    "physical": 61,
+    "headings": [
+      "3.14 Attribution experiment design"
+    ],
+    "words": 247,
+    "bottom": 697.4879760742188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 43  | 3.14 Attribution experiment design  | The presentation's first experiment "
+  },
+  {
+    "physical": 62,
+    "headings": [
+      "3.15 Conversation and consensus design"
+    ],
+    "words": 226,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 44  | 3.15 Conversation and consensus design  | The conversation pilot asks two "
+  },
+  {
+    "physical": 63,
+    "headings": [
+      "3.16 Incident stream and sanity gates"
+    ],
+    "words": 247,
+    "bottom": 524.3019409179688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 45  | 3.16 Incident stream and sanity gates  | The incident-stream diagnostic fe"
+  },
+  {
+    "physical": 64,
+    "headings": [
+      "3.17 Record schema and reproducibility"
+    ],
+    "words": 236,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 46  | 3.17 Record schema and reproducibility  | The research record associates e"
+  },
+  {
+    "physical": 65,
+    "headings": [
+      "3.18 Development stages and risk management"
+    ],
+    "words": 258,
+    "bottom": 672.531982421875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 47  | 3.18 Development stages and risk management  | The project is organized in"
+  },
+  {
+    "physical": 66,
+    "headings": [
+      "3.19 Design summary"
+    ],
+    "words": 236,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 48  | 3.19 Design summary  | The system design treats cache compression as a sta"
+  },
+  {
+    "physical": 67,
+    "headings": [],
+    "words": 15,
+    "bottom": 329.4020080566406,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 49  |   | 4  | Implementation and Comparison  |   | "
+  },
+  {
+    "physical": 68,
+    "headings": [
+      "4.1 Implementation overview"
+    ],
+    "words": 226,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 50  | 4.1 Implementation overview  | The implementation is written primarily in "
+  },
+  {
+    "physical": 69,
+    "headings": [
+      "4.2 Working environment"
+    ],
+    "words": 230,
+    "bottom": 623.5719604492188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 51  | 4.2 Working environment  | The project requirements specify PyTorch, Trans"
+  },
+  {
+    "physical": 70,
+    "headings": [
+      "4.3 Shared cache conditions"
+    ],
+    "words": 237,
+    "bottom": 664.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 52  | 4.3 Shared cache conditions  | The condition mapping converts the two mech"
+  },
+  {
+    "physical": 71,
+    "headings": [
+      "4.4 Scoring and centroid workflow"
+    ],
+    "words": 237,
+    "bottom": 653.5719604492188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 53  | 4.4 Scoring and centroid workflow  | The compression workflow begins by ch"
+  },
+  {
+    "physical": 72,
+    "headings": [
+      "4.5 Attention integration and correction"
+    ],
+    "words": 234,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 54  | 4.5 Attention integration and correction  | The attention patch registers "
+  },
+  {
+    "physical": 73,
+    "headings": [
+      "4.6 Configuration and phase provenance",
+      "2.0 and 0.3"
+    ],
+    "words": 212,
+    "bottom": 651.77197265625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 55  | 4.6 Configuration and phase provenance  | The frozen defaults include an a"
+  },
+  {
+    "physical": 74,
+    "headings": [
+      "4.7 Correctness checks and evidence levels"
+    ],
+    "words": 243,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 56  | 4.7 Correctness checks and evidence levels  | Correctness checks target pr"
+  },
+  {
+    "physical": 75,
+    "headings": [
+      "4.8 Source extract for condition selection"
+    ],
+    "words": 234,
+    "bottom": 695.2473754882812,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 57  | 4.8 Source extract for condition selection  | The mapping below gives the "
+  },
+  {
+    "physical": 76,
+    "headings": [
+      "4.9 Source extract for budget partitioning"
+    ],
+    "words": 292,
+    "bottom": 657.8919677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 58  | 4.9 Source extract for budget partitioning  | Region counts depend on capa"
+  },
+  {
+    "physical": 77,
+    "headings": [
+      "4.10 Source extract for candidate scoring"
+    ],
+    "words": 301,
+    "bottom": 678.2919921875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 59  | 4.10 Source extract for candidate scoring  | Candidate scoring combines ob"
+  },
+  {
+    "physical": 78,
+    "headings": [
+      "4.11 Source extract for scoring utilities"
+    ],
+    "words": 308,
+    "bottom": 657.8919677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 60  | 4.11 Source extract for scoring utilities  | The scoring configuration mak"
+  },
+  {
+    "physical": 79,
+    "headings": [
+      "4.12 Source extract for clustering"
+    ],
+    "words": 304,
+    "bottom": 668.0919799804688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 61  | 4.12 Source extract for clustering  | The clustering module documents the "
+  },
+  {
+    "physical": 80,
+    "headings": [
+      "4.13 Source extract for rotary positions"
+    ],
+    "words": 313,
+    "bottom": 657.8919677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 62  | 4.13 Source extract for rotary positions  | The rotary helper defines repr"
+  },
+  {
+    "physical": 81,
+    "headings": [
+      "4.14 Source extract for attention integration"
+    ],
+    "words": 287,
+    "bottom": 657.8919677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 63  | 4.14 Source extract for attention integration  | The attention integration"
+  },
+  {
+    "physical": 82,
+    "headings": [
+      "4.15 Source extract for record handling"
+    ],
+    "words": 218,
+    "bottom": 657.8919677734375,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 64  | 4.15 Source extract for record handling  | The common evaluation path cent"
+  },
+  {
+    "physical": 83,
+    "headings": [
+      "4.16 Published study and implementation stage"
+    ],
+    "words": 253,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 65  | 4.16 Published study and implementation stage  | The published paper is a "
+  },
+  {
+    "physical": 84,
+    "headings": [
+      "4.17 Retrieval and position study"
+    ],
+    "words": 240,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 66  | 4.17 Retrieval and position study  | The earlier retrieval phases provide "
+  },
+  {
+    "physical": 85,
+    "headings": [
+      "4.18 Attribution results at tight budgets"
+    ],
+    "words": 210,
+    "bottom": 607.8519897460938,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 67  | 4.18 Attribution results at tight budgets  | The saved attribution experim"
+  },
+  {
+    "physical": 86,
+    "headings": [
+      "4.19 Attribution interpretation"
+    ],
+    "words": 238,
+    "bottom": 544.9419555664062,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 68  | 4.19 Attribution interpretation  | The attribution task distributes severa"
+  },
+  {
+    "physical": 87,
+    "headings": [
+      "4.20 Conversation results at 10 and 20 percent"
+    ],
+    "words": 228,
+    "bottom": 647.9319458007812,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 69  | 4.20 Conversation results at 10 and 20 percent  | The initial conversation"
+  },
+  {
+    "physical": 88,
+    "headings": [
+      "4.21 Conversation results at 30 and 40 percent"
+    ],
+    "words": 233,
+    "bottom": 647.9319458007812,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 70  | 4.21 Conversation results at 30 and 40 percent  | The isolated repeat pres"
+  },
+  {
+    "physical": 89,
+    "headings": [
+      "4.22 Conversation quality and runtime trade off",
+      "0.33 to 0.36 seconds for the two hard-eviction conditions."
+    ],
+    "words": 257,
+    "bottom": 602.3319702148438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 71  | 4.22 Conversation quality and runtime trade off  | The repeat's detailed m"
+  },
+  {
+    "physical": 90,
+    "headings": [
+      "4.23 Consensus update results"
+    ],
+    "words": 244,
+    "bottom": 572.6619873046875,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 72  | 4.23 Consensus update results  | The accepted 30% and 40% consensus pilot "
+  },
+  {
+    "physical": 91,
+    "headings": [
+      "4.24 Consensus integrity and corrected analysis"
+    ],
+    "words": 233,
+    "bottom": 524.3019409179688,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 73  | 4.24 Consensus integrity and corrected analysis  | The consensus repeat's "
+  },
+  {
+    "physical": 92,
+    "headings": [
+      "4.25 Incident stream diagnostic results"
+    ],
+    "words": 230,
+    "bottom": 631.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 74  | 4.25 Incident stream diagnostic results  | The incident sanity run produce"
+  },
+  {
+    "physical": 93,
+    "headings": [
+      "4.26 Incident memory and latency"
+    ],
+    "words": 239,
+    "bottom": 664.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 75  | 4.26 Incident memory and latency  | The saved incident diagnostic records "
+  },
+  {
+    "physical": 94,
+    "headings": [
+      "4.27 Stopped practical task pilots"
+    ],
+    "words": 255,
+    "bottom": 571.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 76  | 4.27 Stopped practical task pilots  | The daily-notes assistant sanity sta"
+  },
+  {
+    "physical": 95,
+    "headings": [
+      "4.28 Presentation snapshots and their role"
+    ],
+    "words": 216,
+    "bottom": 647.9319458007812,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 77  | 4.28 Presentation snapshots and their role  | The final-year presentation "
+  },
+  {
+    "physical": 96,
+    "headings": [
+      "4.29 Cross experiment comparison"
+    ],
+    "words": 236,
+    "bottom": 623.5719604492188,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 78  | 4.29 Cross experiment comparison  | The experiments do not support a singl"
+  },
+  {
+    "physical": 97,
+    "headings": [
+      "4.30 Threats to validity"
+    ],
+    "words": 238,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 79  | 4.30 Threats to validity  | Internal validity depends on correct masks, co"
+  },
+  {
+    "physical": 98,
+    "headings": [
+      "4.31 Implementation and comparison summary"
+    ],
+    "words": 237,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 80  | 4.31 Implementation and comparison summary  | The implementation achieves "
+  },
+  {
+    "physical": 99,
+    "headings": [],
+    "words": 13,
+    "bottom": 329.4020080566406,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 81  |   | 5  | Conclusion  |   | "
+  },
+  {
+    "physical": 100,
+    "headings": [
+      "5.1 Conclusions"
+    ],
+    "words": 233,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 82  | 5.1 Conclusions  | This project implemented and evaluated SR-KV as a train"
+  },
+  {
+    "physical": 101,
+    "headings": [
+      "5.2 Issues and limitations"
+    ],
+    "words": 240,
+    "bottom": 607.1319580078125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 83  | 5.2 Issues and limitations  | Centroid approximation loses distinctions be"
+  },
+  {
+    "physical": 102,
+    "headings": [
+      "5.3 Advantages and lessons learned"
+    ],
+    "words": 247,
+    "bottom": 565.7019653320312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 84  | 5.3 Advantages and lessons learned  | The shared two-switch implementation"
+  },
+  {
+    "physical": 103,
+    "headings": [
+      "5.4 Future scope"
+    ],
+    "words": 249,
+    "bottom": 586.3720092773438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 85  | 5.4 Future scope  | The first priority is a task-model setup that passes a"
+  },
+  {
+    "physical": 104,
+    "headings": [],
+    "words": 294,
+    "bottom": 569.4219970703125,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 86  | REFERENCES  | [1] C. Samant, D. Panchal, K. Shah, V. Rohira and P. Chawan."
+  },
+  {
+    "physical": 105,
+    "headings": [],
+    "words": 255,
+    "bottom": 529.5819702148438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 87  | REFERENCES CONTINUED  | [12] A. Liu et al. MiniCache KV Cache Compression "
+  },
+  {
+    "physical": 106,
+    "headings": [],
+    "words": 31,
+    "bottom": 695.927978515625,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 88  | APPENDIX  PUBLISHED RESEARCH PAPER  | Reproduced from the team\u2019s IJCSE sur"
+  },
+  {
+    "physical": 107,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 89  | PUBLISHED RESEARCH PAPER CONTINUED  2 OF 8  |   |   | "
+  },
+  {
+    "physical": 108,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 90  | PUBLISHED RESEARCH PAPER CONTINUED  3 OF 8  |   |   | "
+  },
+  {
+    "physical": 109,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 91  | PUBLISHED RESEARCH PAPER CONTINUED  4 OF 8  |   |   | "
+  },
+  {
+    "physical": 110,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 92  | PUBLISHED RESEARCH PAPER CONTINUED  5 OF 8  |   |   | "
+  },
+  {
+    "physical": 111,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 93  | PUBLISHED RESEARCH PAPER CONTINUED  6 OF 8  |   |   | "
+  },
+  {
+    "physical": 112,
+    "headings": [],
+    "words": 18,
+    "bottom": 694.4920043945312,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 94  | PUBLISHED RESEARCH PAPER CONTINUED  7 OF 8  |   |   | "
+  },
+  {
+    "physical": 113,
+    "headings": [],
+    "words": 18,
+    "bottom": 683.3319702148438,
+    "preview": "SR-KV Cache Management in LLMs    |    2026  | VJTI, Mumbai  | Page 95  | PUBLISHED RESEARCH PAPER CONTINUED  8 OF 8  |   | "
+  }
+]

@@ -1,0 +1,472 @@
+{
+  "phase5_niah_qwen2.5-1.5b.jsonl": [
+    {
+      "cell": [
+        "streaming_llm",
+        0.2
+      ],
+      "n": 45,
+      "mean": 0.2,
+      "conservation_bad": 0,
+      "seconds": 9.638530700799997
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.2
+      ],
+      "n": 45,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 9.522251176399998
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.2
+      ],
+      "n": 45,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 11.00416706395555
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.2
+      ],
+      "n": 45,
+      "mean": 0.7333333333333333,
+      "conservation_bad": 0,
+      "seconds": 11.451886235377765
+    }
+  ],
+  "phase5_niah_full_qwen2.5-1.5b.jsonl": [
+    {
+      "cell": [
+        "full",
+        1.0
+      ],
+      "n": 45,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 10.662065887844438
+    }
+  ],
+  "phase6_niah_qwen2.5-3b.jsonl": [
+    {
+      "cell": [
+        "streaming_llm",
+        0.2
+      ],
+      "n": 30,
+      "mean": 0.2,
+      "conservation_bad": 0,
+      "seconds": 9.401088485433336
+    },
+    {
+      "cell": [
+        "streaming_llm",
+        0.3
+      ],
+      "n": 30,
+      "mean": 0.4,
+      "conservation_bad": 0,
+      "seconds": 9.72611443219999
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.2
+      ],
+      "n": 30,
+      "mean": 0.9666666666666667,
+      "conservation_bad": 0,
+      "seconds": 10.949251738833336
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.3
+      ],
+      "n": 30,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 9.982754525966676
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.2
+      ],
+      "n": 30,
+      "mean": 0.9666666666666667,
+      "conservation_bad": 0,
+      "seconds": 10.85231351129999
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.3
+      ],
+      "n": 30,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 10.865269206766644
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.2
+      ],
+      "n": 30,
+      "mean": 0.9333333333333333,
+      "conservation_bad": 0,
+      "seconds": 10.892932607533355
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.3
+      ],
+      "n": 30,
+      "mean": 0.9333333333333333,
+      "conservation_bad": 0,
+      "seconds": 10.875264876599976
+    }
+  ],
+  "phase6_niah_full_qwen2.5-3b.jsonl": [
+    {
+      "cell": [
+        "full",
+        1.0
+      ],
+      "n": 30,
+      "mean": 1.0,
+      "conservation_bad": 0,
+      "seconds": 10.148075054833349
+    }
+  ],
+  "phase5_longbench_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "full",
+        0.3
+      ],
+      "n": 100,
+      "mean": 0.2551365766658589,
+      "conservation_bad": 0,
+      "seconds": 16.506908353300002
+    },
+    {
+      "cell": [
+        "streaming_llm",
+        0.3
+      ],
+      "n": 100,
+      "mean": 0.2145961690189449,
+      "conservation_bad": 0,
+      "seconds": 15.36891487874999
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.3
+      ],
+      "n": 100,
+      "mean": 0.24915230899370985,
+      "conservation_bad": 0,
+      "seconds": 16.041361416990018
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.3
+      ],
+      "n": 100,
+      "mean": 0.2482151980470959,
+      "conservation_bad": 0,
+      "seconds": 16.972108997240028
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.3
+      ],
+      "n": 100,
+      "mean": 0.24433922992999058,
+      "conservation_bad": 0,
+      "seconds": 17.006529544529958
+    }
+  ],
+  "phase8_tight_longbench_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "streaming_llm",
+        0.05
+      ],
+      "n": 100,
+      "mean": 0.1910913898579901,
+      "conservation_bad": 0,
+      "seconds": 14.467098918479914
+    },
+    {
+      "cell": [
+        "streaming_llm",
+        0.1
+      ],
+      "n": 100,
+      "mean": 0.21474531879318015,
+      "conservation_bad": 0,
+      "seconds": 13.832332598310131
+    },
+    {
+      "cell": [
+        "streaming_llm",
+        0.15
+      ],
+      "n": 100,
+      "mean": 0.21259269216895185,
+      "conservation_bad": 0,
+      "seconds": 13.919083364140096
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.05
+      ],
+      "n": 100,
+      "mean": 0.24496294690870107,
+      "conservation_bad": 0,
+      "seconds": 14.373698463610125
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.1
+      ],
+      "n": 100,
+      "mean": 0.24071233752197443,
+      "conservation_bad": 0,
+      "seconds": 14.690664206220063
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.15
+      ],
+      "n": 100,
+      "mean": 0.2408554605467099,
+      "conservation_bad": 0,
+      "seconds": 15.19270037084003
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.05
+      ],
+      "n": 100,
+      "mean": 0.23113114062130713,
+      "conservation_bad": 0,
+      "seconds": 15.824181348239945
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.1
+      ],
+      "n": 100,
+      "mean": 0.2388318862507765,
+      "conservation_bad": 0,
+      "seconds": 15.378146379639912
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.15
+      ],
+      "n": 100,
+      "mean": 0.24454918630973682,
+      "conservation_bad": 0,
+      "seconds": 15.974959234260204
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.05
+      ],
+      "n": 100,
+      "mean": 0.22439053942981987,
+      "conservation_bad": 0,
+      "seconds": 14.909508711819909
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.1
+      ],
+      "n": 100,
+      "mean": 0.23952983996602029,
+      "conservation_bad": 0,
+      "seconds": 15.555509123210031
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.15
+      ],
+      "n": 100,
+      "mean": 0.24192242258124808,
+      "conservation_bad": 0,
+      "seconds": 15.429897234809868
+    }
+  ],
+  "phase8_gist_agg_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "snapkv_unified",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 26.288267865399977
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.34,
+      "conservation_bad": 0,
+      "seconds": 26.730903848820027
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 27.34674178050005
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.24,
+      "conservation_bad": 0,
+      "seconds": 27.357854002899984
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.16,
+      "conservation_bad": 0,
+      "seconds": 27.256055925160073
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 27.241873414219953
+    }
+  ],
+  "phase8_gist_agg_full_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "full",
+        1.0
+      ],
+      "n": 50,
+      "mean": 0.92,
+      "conservation_bad": 0,
+      "seconds": 26.89317074634
+    }
+  ],
+  "phase8_gist_attr_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "snapkv_unified",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 20.944981058780005
+    },
+    {
+      "cell": [
+        "snapkv_unified",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.22,
+      "conservation_bad": 0,
+      "seconds": 21.12371690185997
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 21.555874087079964
+    },
+    {
+      "cell": [
+        "centroid_merge",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.18,
+      "conservation_bad": 0,
+      "seconds": 21.655240042440045
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.1
+      ],
+      "n": 50,
+      "mean": 0.28,
+      "conservation_bad": 0,
+      "seconds": 21.558170057880034
+    },
+    {
+      "cell": [
+        "sr_kv",
+        0.15
+      ],
+      "n": 50,
+      "mean": 0.3,
+      "conservation_bad": 0,
+      "seconds": 21.64664969960002
+    }
+  ],
+  "phase8_gist_attr_full_qwen2.5-1.5b.json": [
+    {
+      "cell": [
+        "full",
+        1.0
+      ],
+      "n": 50,
+      "mean": 0.84,
+      "conservation_bad": 0,
+      "seconds": 21.199861401880042
+    }
+  ]
+}

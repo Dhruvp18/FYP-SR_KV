@@ -1,0 +1,42 @@
+[
+  {
+    "page": 1,
+    "title": "1 / The whole project at a glance",
+    "source": "Current src/ implementation; saved attribution, streaming and pilot evidence; supplied 16-slide deck."
+  },
+  {
+    "page": 2,
+    "title": "2 / Foundations and essential formulas",
+    "source": "src/models.py; scoring.py; clustering.py; caches/base.py. Qwen dimensions: official model config."
+  },
+  {
+    "page": 3,
+    "title": "3 / Algorithm, switches and settings",
+    "source": "src/caches/sr_kv.py; src/scoring.py; src/clustering.py; src/rope_positions.py; configs/defaults.yaml."
+  },
+  {
+    "page": 4,
+    "title": "4 / Code, architecture and live demo",
+    "source": "src/; tests/; server/README.md, protocol.py, batch.py; webapp/hooks/useGenerationSocket.ts."
+  },
+  {
+    "page": 5,
+    "title": "5 / Attribution: exact evidence",
+    "source": "eval/gist_mcq.py; PREREGISTRATION.md; results/phase8_gist_attr_srkv_summary.md and underlying JSONL."
+  },
+  {
+    "page": 6,
+    "title": "6 / Streaming: diagnostic, not a win",
+    "source": "experiments/incident_stream_protocol.md; eval/incident_stream.py; results/incident_stream_v1/sanity_analysis.json."
+  },
+  {
+    "page": 7,
+    "title": "7 / Wider results, limits and next steps",
+    "source": "Phase 5/6/8 records; scripts/analyse_phase8.py; conversation, consensus, daily-notes and corroboration result directories."
+  },
+  {
+    "page": 8,
+    "title": "8 / Last-minute speaking and viva sheet",
+    "source": "Companion complete guide; current source, saved records, preregistration and supplied presentation."
+  }
+]

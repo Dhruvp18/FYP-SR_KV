@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import json
+import platform
 import sys
 import time
 from pathlib import Path
@@ -12,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import src  # noqa: F401,E402
 import torch
+import transformers
 import yaml
-from eval import conversation_pilot as dataset
 from eval.gist_mcq import measure
 from scripts.checkpoint_utils import ResultStore, free_cuda_memory, run_key
 from src.caches import make_cache
@@ -34,7 +36,7 @@ def summarize(records):
     } for (m, b, v), rows in groups.items()}
 
 
-def check_records(records, n_samples, budgets):
+def check_records(records, n_samples, budgets, dataset):
     expected = n_samples * 2 * (1 + (len(METHODS) - 1) * len(budgets))
     if len(records) != expected:
         raise ValueError(f"Expected {expected} answers, found {len(records)}")
@@ -59,11 +61,16 @@ def main(argv=None):
     p.add_argument("--stage", choices=("sanity", "pilot"), required=True)
     p.add_argument("--output-dir", default="results/conversation_pilot_v1")
     p.add_argument("--budgets", type=float, nargs="+", default=[0.1, 0.2])
+    p.add_argument("--dataset-module", default="eval.conversation_pilot")
+    p.add_argument("--sanity-seed", type=int, default=260926)
+    p.add_argument("--pilot-seed", type=int, default=260927)
     args = p.parse_args(argv)
+    dataset = importlib.import_module(args.dataset_module)
     budgets = tuple(args.budgets)
     if not budgets or any(not 0 < b < 1 for b in budgets) or len(set(budgets)) != len(budgets):
         raise ValueError("Budgets must be unique values strictly between 0 and 1")
-    n, seed = (5, 260926) if args.stage == "sanity" else (50, 260927)
+    n = 5 if args.stage == "sanity" else 50
+    seed = args.sanity_seed if args.stage == "sanity" else args.pilot_seed
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     if args.stage == "pilot":
@@ -88,7 +95,12 @@ def main(argv=None):
     store = ResultStore(out / f"{args.stage}.json")
     metadata = dict(stage=args.stage, dataset_sha256=data_hash, policy=policy,
                     model="qwen2.5-1.5b", precision="fp16", torch=torch.__version__,
+                    transformers=transformers.__version__, python=platform.python_version(),
                     gpu=torch.cuda.get_device_name(0), seed=seed,
+                    dataset_module=args.dataset_module,
+                    corpus=getattr(dataset, "CORPUS", None),
+                    dataset_code_sha256=hashlib.sha256(
+                        Path(dataset.__file__).read_bytes()).hexdigest(),
                     source_sha256=hashlib.sha256(b"".join(
                         f.read_bytes() for f in sorted((ROOT / "src").rglob("*.py")))).hexdigest())
     # Excluded warmup, on unrelated text and an uncompressed cache.
@@ -112,8 +124,9 @@ def main(argv=None):
                               seed=seed, model="qwen2.5-1.5b", precision="fp16",
                               dataset_sha256=data_hash, context_sha256=sample.context_sha256,
                               expected_letter=sample.answer_letter, options=sample.options,
-                              correction_depth=sample.correction_depth,
-                              constraint_depth=sample.constraint_depth,
+                              **{name: getattr(sample, name) for name in
+                                 ("correction_depth", "constraint_depth") if hasattr(sample, name)},
+                              **getattr(sample, "record_metadata", {}),
                               accuracy=dataset.score(sample, result["generated_text"]), **result)
                 store.append(record)
                 del cache
@@ -121,7 +134,7 @@ def main(argv=None):
                 done = len(store.records)
                 if done % 5 == 0:
                     print(f"[{args.stage}] {done}/{total} answers; {method} b={budget}; elapsed={time.perf_counter()-started:.1f}s", flush=True)
-    checks = check_records(store.records, n, budgets)
+    checks = check_records(store.records, n, budgets, dataset)
     store.finalize(metadata=metadata, summary=summarize(store.records))
     if args.stage == "sanity":
         passed = checks["full_accuracy"] >= 0.9 and min(checks["full_by_variant"].values()) >= 0.8

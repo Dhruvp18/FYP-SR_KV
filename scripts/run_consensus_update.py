@@ -66,8 +66,15 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--stage", choices=("sanity", "pilot"), required=True)
     p.add_argument("--output-dir", default="results/consensus_update_v1")
+    p.add_argument("--budgets", type=float, nargs="+", default=list(BUDGETS))
+    p.add_argument("--sanity-seed", type=int, default=270902)
+    p.add_argument("--pilot-seed", type=int, default=270901)
     args = p.parse_args(argv)
-    n, seed = (5, 270902) if args.stage == "sanity" else (50, 270901)
+    budgets = tuple(args.budgets)
+    if not budgets or any(not 0.0 < b < 1.0 for b in budgets):
+        p.error("--budgets must contain values strictly between 0 and 1")
+    n, seed = ((5, args.sanity_seed) if args.stage == "sanity"
+               else (50, args.pilot_seed))
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
     if args.stage == "pilot":
@@ -103,7 +110,7 @@ def main(argv=None):
     started = time.perf_counter()
     total = n * len(dataset.VARIANTS) * N_CELLS_PER_VARIANT
     for method in METHODS:
-        for budget in ([1.0] if method == "full" else BUDGETS):
+        for budget in ([1.0] if method == "full" else budgets):
             key = run_key(**metadata, method=method, budget=budget)
             for sample in samples:
                 if store.is_done(sample.task_id, key):

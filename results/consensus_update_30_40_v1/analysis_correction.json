@@ -1,0 +1,9 @@
+{
+  "status": "verified_locally_against_unchanged_raw_records",
+  "issue": "The Kaggle analysis summary used the old BUDGETS constant only for the per-budget verdict loop; rankings and paired comparisons were for 0.3/0.4.",
+  "resolution": "Corrected the local analyzer to use its supplied budgets and reran analysis on pilot.jsonl.",
+  "raw_records_changed": false,
+  "original_kaggle_analysis_preserved_as": "pilot_analysis_kaggle.json",
+  "verified_analysis": "pilot_analysis.json",
+  "analyzer_sha256": "94c4e3acf9d43da38f7fa63fcaa22ae6e1be13bc4a9e38a45b86f9129bf8306f"
+}

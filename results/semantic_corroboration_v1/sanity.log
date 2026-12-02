@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:10,  1.77it/s]Loading weights:  37%|███▋      | 125/338 [00:00<00:00, 250.64it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 268.80it/s]Loading weights:  74%|███████▍  | 250/338 [00:01<00:00, 293.64it/s]Loading weights:  88%|████████▊ | 296/338 [00:01<00:00, 298.42it/s]Loading weights: 100%|█████████▉| 337/338 [00:01<00:00, 312.92it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 256.44it/s]
+[sanity] 5/90 answers; full b=1.0; elapsed=14.5s
+[sanity] 10/90 answers; full b=1.0; elapsed=28.5s
+[sanity] 15/90 answers; streaming_llm b=0.3; elapsed=42.7s
+[sanity] 20/90 answers; streaming_llm b=0.3; elapsed=56.9s
+[sanity] 25/90 answers; streaming_llm b=0.4; elapsed=71.0s
+[sanity] 30/90 answers; streaming_llm b=0.4; elapsed=85.7s
+[sanity] 35/90 answers; snapkv_unified b=0.3; elapsed=101.3s
+[sanity] 40/90 answers; snapkv_unified b=0.3; elapsed=117.0s
+[sanity] 45/90 answers; snapkv_unified b=0.4; elapsed=134.3s
+[sanity] 50/90 answers; snapkv_unified b=0.4; elapsed=151.4s
+[sanity] 55/90 answers; recency_hard_evict b=0.3; elapsed=167.7s
+[sanity] 60/90 answers; recency_hard_evict b=0.3; elapsed=183.6s
+[sanity] 65/90 answers; recency_hard_evict b=0.4; elapsed=199.5s
+[sanity] 70/90 answers; recency_hard_evict b=0.4; elapsed=215.8s
+[sanity] 75/90 answers; sr_kv b=0.3; elapsed=234.1s
+[sanity] 80/90 answers; sr_kv b=0.3; elapsed=252.2s
+[sanity] 85/90 answers; sr_kv b=0.4; elapsed=271.2s
+[sanity] 90/90 answers; sr_kv b=0.4; elapsed=289.1s
+SANITY STOP {'full_accuracy': 0.6, 'full_by_variant': {'asset_owner': 0.6, 'handling_rule': 0.6}, 'records': 90}

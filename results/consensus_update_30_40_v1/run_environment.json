@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-13",
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "model": "Qwen2.5-1.5B-Instruct",
+  "precision": "fp16",
+  "decoding": "greedy",
+  "budgets": [0.3, 0.4],
+  "dataset": "eval.consensus_update",
+  "dataset_sha256": "513b35d0965bf4c7d1ad0d6831d10b8b8f469d2ce168963c2415879e5839e6f1",
+  "source_archive_sha256": "66fcbc861ee818d6680180cf51e7283632f889d69fa792ff38c5f537c59de358"
+}

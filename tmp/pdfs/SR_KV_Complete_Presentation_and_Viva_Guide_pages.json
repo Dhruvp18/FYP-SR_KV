@@ -1,0 +1,222 @@
+[
+  {
+    "page": 2,
+    "title": "How to use this guide",
+    "source": "src/; eval/; results/; PREREGISTRATION.md; supplied presentation and paper PDFs."
+  },
+  {
+    "page": 3,
+    "title": "Navigation",
+    "source": ""
+  },
+  {
+    "page": 4,
+    "title": "Your project in one minute",
+    "source": "README.md; src/caches/sr_kv.py; results/phase8_gist_attr_srkv_summary.md; results/incident_stream_v1/sanity_analysis.json."
+  },
+  {
+    "page": 5,
+    "title": "LLM foundations you should know",
+    "source": "src/models.py; src/attn_patch.py; src/caches/base.py; standard causal-attention formulation."
+  },
+  {
+    "page": 6,
+    "title": "Attention, prefill and decoding",
+    "source": "src/attn_patch.py; src/scoring.py::compute_attention_scores; src/caches/base.py::_record_queries."
+  },
+  {
+    "page": 7,
+    "title": "Deriving the memory numbers",
+    "source": "src/models.py::model_kv_bytes_per_token; streaming sanity analysis; Qwen official config: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json"
+  },
+  {
+    "page": 8,
+    "title": "Baselines and the two switches",
+    "source": "src/caches/__init__.py; src/caches/sr_kv.py; tests/test_cache_correctness.py; PREREGISTRATION.md."
+  },
+  {
+    "page": 9,
+    "title": "The research system architecture",
+    "source": "eval/run.py; src/caches/__init__.py; src/attn_patch.py; src/caches/base.py; src/caches/sr_kv.py."
+  },
+  {
+    "page": 10,
+    "title": "One compression step, end to end",
+    "source": "src/caches/base.py::update/post_attention; src/caches/sr_kv.py::_compress/_merge."
+  },
+  {
+    "page": 11,
+    "title": "Budget allocation: a worked example",
+    "source": "src/caches/base.py::_init_budget/should_compress; src/caches/sr_kv.py::_region_sizes/_compress."
+  },
+  {
+    "page": 12,
+    "title": "The importance score, explained",
+    "source": "src/scoring.py; configs/defaults.yaml; src/caches/sr_kv.py::_compress."
+  },
+  {
+    "page": 13,
+    "title": "How centroid merging works",
+    "source": "src/clustering.py::_kmeans_cosine/_fix_empty_clusters/cluster_and_merge; src/caches/sr_kv.py::_merge."
+  },
+  {
+    "page": 14,
+    "title": "RoPE and centroid positions",
+    "source": "src/rope_positions.py; configs/defaults.yaml; results/phase4_rope_*.json. Background: https://arxiv.org/abs/2104.09864"
+  },
+  {
+    "page": 15,
+    "title": "State, accounting and repeated updates",
+    "source": "src/caches/base.py::get_stats/check_conservation/_write_slots; src/caches/sr_kv.py; src/clustering.py."
+  },
+  {
+    "page": 16,
+    "title": "Where the implementation lives",
+    "source": "Inspected current src/, eval/, scripts/, server/ and webapp/ files."
+  },
+  {
+    "page": 17,
+    "title": "Integration details that matter",
+    "source": "src/attn_patch.py; src/caches/base.py; eval/gist_mcq.py::measure; tests/test_cache_correctness.py."
+  },
+  {
+    "page": 18,
+    "title": "Configuration and tuning decisions",
+    "source": "configs/defaults.yaml; phase6_sweep_*.json; phase8_gist_attr_qwen2.5-1.5b.json; experiments/incident_stream_protocol.md."
+  },
+  {
+    "page": 19,
+    "title": "Experimental discipline and datasets",
+    "source": "eval/ task builders; PREREGISTRATION.md; experiments/ protocols; scripts/checkpoint_utils.py."
+  },
+  {
+    "page": 20,
+    "title": "Metrics and statistical reasoning",
+    "source": "scripts/analyse_phase8.py; pilot analysis scripts; eval/longbench.py; eval/perplexity.py; incident-stream protocol."
+  },
+  {
+    "page": 21,
+    "title": "Experiment 1: attribution retrieval",
+    "source": "eval/gist_mcq.py; PREREGISTRATION.md H3a/E3; phase8_gist_attr*_qwen2.5-1.5b.json and JSONL."
+  },
+  {
+    "page": 22,
+    "title": "Attribution: results and interpretation",
+    "source": "results/phase8_gist_attr_srkv_summary.md; raw attribution records; PREREGISTRATION.md; offline re-analysis."
+  },
+  {
+    "page": 23,
+    "title": "Experiment 2: streaming service logs",
+    "source": "experiments/incident_stream_protocol.md; eval/incident_stream.py; results/incident_stream_v1/sanity_analysis.json."
+  },
+  {
+    "page": 24,
+    "title": "Streaming: accuracy, memory and time",
+    "source": "results/incident_stream_v1/sanity_analysis.json; eval/incident_stream.py; frozen streaming protocol."
+  },
+  {
+    "page": 25,
+    "title": "Earlier benchmarks: the wider picture",
+    "source": "phase5_niah*.jsonl; phase6_niah*.jsonl; phase5_longbench_qwen2.5-1.5b.json; PREREGISTRATION.md."
+  },
+  {
+    "page": 26,
+    "title": "Phase 8: what the hypotheses found",
+    "source": "PREREGISTRATION.md; scripts/analyse_phase8.py; phase8_perplexity*, phase8_tight_longbench* and phase8_gist_agg* records."
+  },
+  {
+    "page": 27,
+    "title": "Application pilots beyond the slides",
+    "source": "conversation_pilot*/pilot_analysis.json; consensus_update_30_40_v1/report.md; daily_notes_assistant_v1/sanity_report.md; semantic_corroboration_v1/sanity_gate.json."
+  },
+  {
+    "page": 28,
+    "title": "Runtime and complexity",
+    "source": "src/scoring.py; src/clustering.py; src/caches/base.py::post_attention; eval/memory.py; streaming timing records."
+  },
+  {
+    "page": 29,
+    "title": "Testing and reproducibility",
+    "source": "tests/; server/tests/; pytest.ini; scripts/checkpoint_utils.py; tmp/pdfs/verification_tests.txt; requirements.txt."
+  },
+  {
+    "page": 30,
+    "title": "Cache Lens: application architecture",
+    "source": "server/app.py, config.py, model_singleton.py, decode_loop.py, protocol.py, telemetry.py; webapp/hooks/ and store/."
+  },
+  {
+    "page": 31,
+    "title": "How to run and explain the demo",
+    "source": "server/README.md; server/config.py; server/lanes.py; webapp/package.json; webapp/hooks/useGenerationSocket.ts; webapp/lib/copy.ts."
+  },
+  {
+    "page": 32,
+    "title": "Speaking notes: slides 1-9",
+    "source": "Red Black Bold Pitch Deck Presentation.pdf, slides 1-9; src/attn_patch.py; src/caches/sr_kv.py."
+  },
+  {
+    "page": 33,
+    "title": "Speaking notes: slides 10-16",
+    "source": "Supplied slides 10-16; final research paper (6).pdf; saved attribution and streaming records."
+  },
+  {
+    "page": 34,
+    "title": "Limits, contribution and next steps",
+    "source": "Current implementation; saved results; PREREGISTRATION.md; incident-stream and conversation protocols."
+  },
+  {
+    "page": 35,
+    "title": "Viva 1: fundamentals",
+    "source": "src/models.py; src/caches/base.py; src/scoring.py; project scope."
+  },
+  {
+    "page": 36,
+    "title": "Viva 2: the retention policy",
+    "source": "src/scoring.py; src/caches/sr_kv.py; src/caches/streaming_llm.py. Attention sinks: https://arxiv.org/abs/2309.17453"
+  },
+  {
+    "page": 37,
+    "title": "Viva 3: clustering and positions",
+    "source": "src/clustering.py; src/rope_positions.py; src/caches/sr_kv.py; configs/defaults.yaml."
+  },
+  {
+    "page": 38,
+    "title": "Viva 4: implementation and correctness",
+    "source": "src/attn_patch.py; src/caches/base.py; tests/test_cache_correctness.py; server/model_singleton.py."
+  },
+  {
+    "page": 39,
+    "title": "Viva 5: experiment design",
+    "source": "eval/gist_mcq.py; eval/incident_stream.py; experiments/incident_stream_protocol.md; scripts/checkpoint_utils.py."
+  },
+  {
+    "page": 40,
+    "title": "Viva 6: defending the main results",
+    "source": "Attribution summary; streaming sanity analysis; Phase 5/6 records; PREREGISTRATION.md."
+  },
+  {
+    "page": 41,
+    "title": "Viva 7: difficult follow-up questions",
+    "source": "configs/defaults.yaml; PREREGISTRATION.md; README scope; saved benchmark and pilot results."
+  },
+  {
+    "page": 42,
+    "title": "Viva 8: demo, ownership and scope",
+    "source": "server/; webapp/; saved experiments; supplied team presentation. Individual ownership must be supplied by the presenter."
+  },
+  {
+    "page": 43,
+    "title": "Glossary and comparisons",
+    "source": "Current implementation and experimental protocols; background taxonomy in 8-IJCSE-2026-7546.pdf."
+  },
+  {
+    "page": 44,
+    "title": "Source map and evidence hierarchy",
+    "source": "Repository files inspected for this guide; existing papers and presentation supplied in the workspace."
+  },
+  {
+    "page": 45,
+    "title": "Final rehearsal and reading links",
+    "source": "Primary references linked above; local code, raw results and protocols remain the basis of project-specific claims."
+  }
+]

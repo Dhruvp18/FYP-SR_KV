@@ -1,0 +1,932 @@
+International Journal of Computer Sciences and Engineering
+
+Vol.14, Issue 8, pp.01-05, August 2026
+ISSN: 2347-2693 (Online)
+Available online at: www.ijcseonline.org
+
+Research Article
+
+An Empirical Evaluation of SR-KV for KV Cache Management in Small
+Language Models
+
+Chaitra Samant1* , Dhruv Panchal2 , Kevin Shah3 ,Vidhi Rohira4 ,Pramila Chawan5
+
+1Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0003-6846-2762 )
+2Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0009-1517-0380 )
+3Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0005-4395-3471 )
+4Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0009-5758-3343 )
+5Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0000-9336-0416 )
+
+Email address: cnsamant_b23@ce.vjti.ac.in (Chaitra Samant), dppanchal_b23@ce.vjti.ac.in (Dhruv Panchal), kkshah_b23@ce.vjti.ac.in
+(Kevin Shah), vyrohira_b23@ce.vjti.ac.in (Vidhi Rohira), pmchawan@ce.vjti.ac.in (Pramila Chawan)
+
+*Corresponding Author: cnsamant_b23@ce.vjti.ac.in,
+
+Received: 21/Jul/2026; Accepted: 05/Aug/2026; Published: 31/Aug/2026. DOI: https://doi.org/10.26438/ijcse.v14i8.15
+           Copyright © 2026 by author(s). This is an Open Access article distributed under the terms of the Creative Commons Attribution 4.0 International
+           License which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited & its authors
+           credited.
+
+Abstract-- Large language models store the keys and values of every previous token in a KV cache, which grows linearly with
+context length and quickly becomes the dominant memory cost on limited GPUs. Eviction methods bound this memory but
+discard context permanently, whereas merging methods keep a trace of discarded tokens but disturb the positional structure on
+which rotary embeddings depend. This paper implements and evaluates SR-KV, a training-free method that scores tokens by
+combining attention and recency, keeps the highest scoring tokens, and merges the rest into summary slots whose positions are
+weighted by attention. SnapKV, centroid merging and SR-KV share a single implementation that differs only in two switches,
+merging and recency, to improve comparability and examine the effects of merging and recency weighting under shared
+implementation settings.. Using Qwen2.5-1.5B-Instruct, two tasks are evaluated: multiple-choice retrieval of a fact restated four
+times in an 8,192-token passage at 10 and 15 percent cache budgets, and a streaming service-log task under a fixed 512-slot
+cache. In retrieval, SR-KV reached hit rates of 28 and 30 percent, against 18 and 22 percent for SnapKV and 18 and 18 percent
+for centroid merging. In streaming, SR-KV reached 42 percent against 50 percent for the full cache while using 14 MiB instead
+of 167 MiB. The gain costs time rather than memory, as SR-KV was about twice as slow as SnapKV.
+
+Keywords-- KV Cache; SR-KV; Large Language Models; Token Merging; Token Eviction; Recency Scoring; Rotary Positional
+Embeddings; Memory-Efficient Inference
+
+Graphical Abstract- Architectural comparison between a
+
+standard full cache and the proposed SR-KV cache. During text
+generation, storing every key-value pair quickly consumes memory.
+To solve this, SR-KV selectively merges older tokens based on their
+recency, as shown on the right. SR-KV reduces retained KV-cache
+memory substantially, with a trade-off in retrieval accuracy and
+runtime under the evaluated conditions.
+
+© 2026, IJCSE All Rights Reserved  1
+International Journal of Computer Sciences and Engineering        Vol.14(8), Aug 2026
+
+1. Introduction                                                   remedies fall into three main families. Eviction keeps a scored
+                                                                  subset of entries and discards the rest; merging folds the
+Large language models (LLMs) are increasingly asked to            entries it would have discarded into a smaller number of
+work over long inputs like full documents, multi-turn             representatives; quantization stores every entry at lower
+conversations and streams that never stop growing, such as        numerical precision. Budget allocation across layers and
+service logs. In all of these settings the practical limit on     heads is a further, orthogonal axis. A full taxonomy of these
+inference is set less by the model weights than by the state the  families is given in the authors' earlier survey [1]; the present
+model keeps for the context it has already read. That state, the  work is concerned with the first two.
+key­value (KV) cache, grows with every token and is held
+separately for every request, so it soon decides how long a       1.2 Problem Statement of the Study
+context, and how many concurrent users, a single GPU can
+support. Training-free compression can bound this growth          Consider a decoder-only LLM which uses Rotary Positional
+without touching the model, yet the methods proposed so far       Embeddings (RoPE) and a cache with limited storage
+either delete context permanently or blur the positional          capacity. The cache capacity can be specified as a percentage
+structure on which the model depends [1]. This paper              of the original context or as a fixed number of slots. During
+implements and evaluates SR-KV, a framework that scores           each compression step, the system decides which entries
+cached tokens cheaply, folds low-scoring tokens into              should be kept unchanged, which to store in an approximated
+centroids instead of deleting them, and gives the merged          form, and which to discard. The main challenge is to preserve
+entries an explicit rotary position. All compared policies are    information that may be required by future queries This
+run inside a single implementation on a 1.5B-parameter            decision becomes difficult due to four key challenges.
+model and a 16 GB GPU, so that practitioners who serve
+small models on commodity hardware obtain measured,                    (i) Eviction bounds memory but is irreversible. If an
+rather than assumed, evidence of when merging is worth its                  entry is discarded there is no method to recover it,
+cost.                                                                       So if a token that looked unimportant becomes
+                                                                            relevant to a later question, the information is lost
+1.1 Background                                                              unless the original text is recomputed.
+An LLM generates text autoregressively which produces one
+token per step. At every step each transformer layer forms the         (ii) Merging keeps a trace of discarded tokens but breaks
+newest token into a query, a key and a value and the                        a positional assumption. RoPE [6] encodes position
+self-attention compares the query with the keys of all earlier              by rotating each key through an angle proportional
+tokens before mixing their values. Because attention is causal,             to its index, so attention depends on relative
+the keys and values of past tokens never change once they are               distance. A centroid built from tokens at different
+computed. They are therefore stored and reused rather than                  positions has no single true position, averaging keys
+recomputed, and this store is the KV cache. The saving in                   that were rotated to different positions mixes
+computation is bought with memory: the cache gains one                      incompatible coordinate frames, and any position
+entry per token in every layer, and because each request                    assigned to the centroid misstates its distance to
+carries its own cache, the total is multiplied by the number of             some of its members.
+users being served. Memory management for this state has
+accordingly become a central concern of LLM serving                    (iii) Relevance is unknown at compression time. In
+systems .                                                                   conversations and streams the question arrives after
+                                                                            the context has been compressed. Query-aware
+The retained size of the cache can be written as                            scorers such as SnapKV [7] estimate importance
+                                                                            from the most recent queries, which act as a reliable
+  MKV = 2 · L · B · T · dkv · s, dkv = Hkv · D                              proxy only when those queries already contain the
+                                                                            question.
+where the factor 2 accounts for keys and values, L is the
+                                                                       (iv) No controlled comparison exists. Eviction and
+number of layers, B the batch size, T the number of cached                  merging methods have been implemented in separate
+                                                                            code bases and evaluated on different models,
+tokens, Hkv the number of KV heads, D the head dimension                    budgets and benchmarks, so a measured difference
+and s the bytes per element. The expression is often stated                 cannot be attributed to the mechanism rather than to
+                                                                            the implementation. Evidence is thinnest at tight
+with the model width dmodel in place of dkv, which is exact only            budgets of 10­15% and on small models.
+for multi-head attention, where every query head owns its
+                                                                  The problem addressed in this paper is therefore to determine,
+own KV head. Under grouped-query attention (GQA) [3],             under identical scoring, budget and implementation, whether
+                                                                  merging low-scoring entries with an explicit recency term and
+several query heads share one KV head, so dkv = HkvD is           explicit position handling retains more task-relevant
+smaller than dmodel = HqD. For Qwen2.5-1.5B-Instruct [4], the     information than eviction, and what that retention costs in
+model used in this study, L = 28, Hq = 12, Hkv = 2 and D =        memory and time.
+128, giving dkv = 256 against dmodel = 1536. In 16-bit precision
+the cache therefore costs 28 KiB per token, while the dmodel
+form predicts 168 KiB, a six-fold overestimate. A cache of
+
+512 entries occupies 14 MiB.
+
+GPU memory during inference is the sum of the model
+weights, the KV cache and transient activations. Training-free
+
+© 2026, IJCSE All Rights Reserved                                 2
+International Journal of Computer Sciences and Engineering                                    Vol.14(8), Aug 2026
+
+1.3 Motivation                                                   contribute to the observed performance differences in RQ1
+The earlier survey[1] identified the potential of combining      and RQ2?
+attention-based token selection, recency weighting, centroid
+merging and explicit rotary-position handling, but did not       Together, these research questions provide a structured
+establish the empirical effectiveness of this combination. The   evaluation of SR-KV from four perspectives. RQ1 and RQ2
+present study addresses that gap through a controlled            examine whether the method preserves useful information
+implementation and evaluation of the proposed policy. It         more effectively under fixed memory constraints, while RQ3
+compares attention-based eviction, centroid merging without      evaluates the trade-off between memory savings and
+recency weighting, and the combined SR-KV policy under           computational cost. Finally, RQ4 isolates the effects of
+constrained cache budgets. The evaluation focuses on             merging and recency-based retention to determine which
+retrieval accuracy, retained KV-cache memory and runtime,        mechanisms contribute most to the observed results.
+while also examining the limitations of the method on a
+streaming service-log task.                                      1.5 Organization
+                                                                 This article is organized into the following sections. Section 1
+The deployment setting provides a second motivation.             contains the introduction to the KV cache memory bottleneck,
+Models in the 1­3B range and 16 GB GPUs such as the T4,          the problem statement, the objectives and the contributions of
+which is widely available in cloud notebooks and entry-level     the study. Section 2 contains the related work on eviction,
+inference instances, are common in practice. Memory              merging, quantization and budget allocation, together with
+headroom on this hardware is narrow, so tight budgets are        current evaluation practice. Section 3 contains the theory of
+where the choice of cache policy matters most. Small models      self-attention, attention-based importance scoring, centroid
+also make it possible to see whether a failure is caused by      merging and rotary position assignment. Section 4 contains
+compression or by the limited capacity of the model itself,      the architecture and methodology of SR-KV, including the
+provided that a full-cache reference is always reported.         unified two-switch implementation and the design of both
+Transformer models are now deployed well beyond text             experiments, with algorithm flowchart. Section 5 describes
+generation, for example in clinical diagnosis systems [9],       the results and discussion, covering accuracy, memory and
+which widens the range of settings in which memory-efficient     time. Section 6 concludes the research work with future
+inference matters                                                directions.
+
+1.4 Objective of the Study                                       2. Related Work
+
+This study is structured around four research questions (RQs)    Training-free management of the KV cache has become an
+designed to evaluate the effectiveness, efficiency, and          active research area since 2023. This section follows the
+individual contributions of the proposed SR-KV method.           taxonomy and design rationale set out in the authors' earlier
+                                                                 survey [1], and reviews representative methods from each
+RQ1: Performance under a limited context budget. When only       family before turning to how such methods are evaluated.
+10% or 15% of an 8,192-token context is retained, does           Table 1 summarises the methods discussed.
+SR-KV achieve higher accuracy on delayed multiple-choice
+questions than SnapKV-style eviction and centroid-based          Table 1. Comparison of reviewed KV cache management methods
+merging, given that all three methods use the same
+attention-scoring mechanism and memory budget?                    Method   Problem            Approach             Limitation
+Performance is evaluated using 50 passages for each budget,       Streami  addressed
+with paired bootstrap confidence intervals used to assess the     ngLLM    Unbounded          Keep initial         Middle context is
+results.                                                          H2O      cache in           attention-sink       lost; no
+                                                                           streaming          tokens and a recent  content-based
+RQ2: Performance in long-running streaming tasks. Does            SnapKV   generation         window               scoring
+SR-KV maintain its performance advantage over the baseline                 Recent window      Keep heavy hitters   Needs accumulated
+methods in a streaming setting where the cache is restricted to  D2O       alone drops        by accumulated       attention scores;
+512 slots per layer and attention head, regardless of how long             influential older  attention plus       eviction is
+the input stream becomes?                                         Centroi  tokens             recent tokens        permanent
+                                                                  dKV      Long prompts       Observation-windo    Relies on the
+RQ3: Memory savings and computational overhead. How                        inflate the cache  w voting with        question being in
+much KV-cache memory does SR-KV save compared with                         before decoding    pooling,             the window;
+the full cache, and what additional ingestion and answering                                   compressing once     irreversible
+time does its clustering process introduce compared with hard              Uniform            after prefill
+eviction on the same GPU?                                                  budgets and lost   Layer-level budget   Threshold
+                                                                           evicted tokens     plus token-level     adaptation adds
+RQ4: Contribution of individual mechanisms. When merging                                      merging with EMA     overhead; positions
+and recency-based retention are enabled independently within               Redundant          thresholds           not addressed
+the same implementation, how much does each mechanism                      entries waste      Cluster entries by   Merged tokens from
+                                                                           budget             similarity;          different positions
+                                                                                              degree-weighted      disturb RoPE
+                                                                                              centroids
+
+© 2026, IJCSE All Rights Reserved                                                                                  3
+International Journal of Computer Sciences and Engineering         Vol.14(8), Aug 2026
+
+Ada-KV Uniform          Adaptive head-wise Added complexity;       the same positions, which leaves the number of tokens
+              per-head  budget allocation irregular cache          unchanged.
+              budgets
+                                                    layout         2.3 Quantization and Budget Allocation
+
+2.1 Eviction                                                       Quantization keeps every entry but stores it with fewer bits.
+                                                                   KIVI applies asymmetric 2-bit quantization, quantizing keys
+StreamingLLM [8] observed that the first few tokens of a           per channel and values per token because the two tensors
+sequence absorb a large share of attention regardless of their     have different outlier structure, and keeps the most recent
+content, acting as attention sinks. Keeping these sinks            tokens in full precision. KVQuant quantizes keys per channel
+together with a sliding window of recent tokens allows stable      and before rotary embedding, uses non-uniform data types
+generation over effectively unlimited streams, but every token     and isolates outliers, reaching context lengths in the millions
+that leaves the window is discarded without regard to its          of tokens. Budget-allocation methods redistribute a fixed
+content. H2O adds content-awareness by retaining heavy             budget instead of shrinking each entry: PyramidKV gives
+hitters, tokens that have accumulated the most attention,          lower layers more entries than upper layers, and Ada-KV
+alongside recent ones; collecting that accumulated attention is    allocates budget adaptively across attention heads. Both
+costly with fused attention kernels that never materialise the     families are complementary to eviction and merging and
+full attention matrix. Scissorhands rests on the                   could in principle be stacked with SR-KV; they are not
+persistence-of-importance hypothesis, the assumption that          addressed in this paper.
+tokens which mattered earlier will continue to matter, and
+keeps a fixed-size set of such pivotal tokens. TOVA recasts        2.4 Evaluation Practice
+decoder-only transformers as multi-state RNNs and, at each
+step, evicts the state that receives the least attention from the  Long-context methods are most often evaluated by retrieval.
+current query.                                                     The needle in a haystack test hides a single info at different
+                                                                   depths in filler text and tests the model by repeating it, and
+SnapKV [7] moves scoring to the end of prefill: queries in a       Liu et al. showed that models keep the information from the
+short observation window at the end of the prompt vote on          middle of long inputs less reliable than information near the
+which earlier positions matter, and pooling keeps                  ends. RULER extends this synthetic testing to a multi key
+neighbouring tokens together. Its cost is low because only the     retrieval test with variable tracking and aggregation which
+window's queries are scored, which makes it the natural            finds that effective context is often much shorter than
+eviction baseline for this study, but its estimate is most         claimed. LongBench collects real question-answering,
+reliable when the window already contains the question.            summarisation and code tasks, scored by F1 or ROUGE.
+KVzip addresses that dependence by scoring entries                 Yuan et al. benchmarked KV cache compression and other
+according to how well the model can reconstruct the original       long-context approaches side by side on such task suites.
+context from the cache, yielding a query-agnostic cache that
+can serve many later questions. Despite their different scoring    More recent work questions whether this protocol reflects
+rules, all of these methods share one property: an evicted         deployment. SCBench evaluates methods over the full
+entry is gone and cannot be restored if a later query needs it.    lifecycle of a cache shared across multiple turns, and reports
+                                                                   that methods with sub-linear memory degrade in multi-turn
+2.2 Merging and Compression                                        use. KVzip similarly observes that query-aware eviction loses
+                                                                   accuracy even at large budgets once several queries reuse one
+Merging methods aim to keep part of the information that           compressed context. Agrawal and Mayer shows that
+eviction discards. CaM merges the value vectors of tokens          compression ratio alone predicts end-to-end serving
+about to be evicted into retained tokens, weighting the            performance poorly and the best method for it depends on the
+contribution by attention, but leaves the keys unchanged.          workload given , while KVDiagnosis says that aggregating
+D2O combines layer-level budget allocation with token-level        task scores hides which correct executions fail and why.
+operations in which evicted tokens can be recalled and             Together these studies point to three limitations of common
+merged into similar retained tokens, using an exponential          practice: the question is frequently visible before
+moving average to adapt the merging threshold. CentroidKV          compression, exact-match scoring rewards verbatim retention
+[10] clusters cache entries by similarity and replaces each        and cannot credit information that survives in aggregate form,
+cluster with a degree-weighted centroid, while keeping sink        and results from different papers rest on different models,
+and recent tokens uncompressed. LOOK-M targets                     budgets and implementations.
+multimodal models, where image tokens dominate the cache,
+and merge evicted KV pairs into those that remain.                 3. Theory
+MiniCache works along the depth dimension instead, merging
+the states of adjacent layers that are highly similar.             3.1 KV Cache Memory
+                                                                   When LLM reads or writes text one word at a time, it stores
+These methods show that a trace of discarded content can be        the key and value vectors of previously processed tokens in a
+preserved, but they leave the positional question unresolved.      structure called the KV cache. This avoids recomputing key
+Methods that merge tokens from different positions do not          and value representations for previously processed tokens.
+treat the position assigned to the merged entry as a variable to
+be compared, even though RoPE [6] makes attention depend
+on relative distance. CaM avoids the issue by compressing
+only the values, and MiniCache by merging across layers at
+
+© 2026, IJCSE All Rights Reserved                                  4
+International Journal of Computer Sciences and Engineering                                                                                           Vol.14(8), Aug 2026
+
+Let  be the number of layers in the model,  be the                                                       For an older word  at position  , the basic attention score is
+
+                                                                                                                                                                  
+
+number of key-value attention heads,  be the size of each                                                the average attention given by the window queries:
+
+                                                                                                         ( ) _ =                                              
+                                                                                                                             
+head, S be the total number of tokens in the KV cache,  be                                                  1                                                  , ,             + 
+how many bytes each number takes (for example,  = 2                                                         
+bytes for 16-bit float numbers).                                                                                                                                                       ,
+
+                                                                                                               = -+1 ( )                                         
+                                                                                                                                                
+                                                                                                                                                                     
+
+Because the model needs to save both keys and values for                                                 Here, the symbol 
+every layer and every head, the total memory  () is:                                                     is the group of query heads that belong to the key-value head.
+                                                                                                         The symbol  makes sure words cannot look into the future.
+                                                                                  
+
+ () = 2 ×  ×  ×  ×  × []
+                                                  
+
+This means each new word adds this much memory:                                                          To smooth out sharp spikes and keep full ideas together, we
+                                                                                                         take the biggest score across small groups of words and scale
+           =  2       ×    ×       ×                  ×                                                  them from 0 to 1:
+                                                           
+                                                    
+
+We check this math using the Qwen2.5-1.5B-Instruct model                                                 ~                               1(_ , )
+settings. The number of layers is                                                                                                                     
+                                                                                                         _ =
+                                 = 28                                                                                           max (1(_ , ))+
+                                                                                                                                                      
+
+. The query heads is                                                                                     Next, we find how new the token is. Older tokens fade away
+                                 = 12                                                                    using an exponential drop rule:
+
+                                                
+
+. The key-value heads is
+
+                                 = 2                                                                         = exp(- ( -  ))
+                                                                                                                                              
+                                                
+
+. The total hidden size is
+
+                             = 1536                                                                      We put both parts together to get the final score:
+
+                                          
+
+. The size per head is
+
+                          = 128                                                                                                  =  + 
+                                                                                                                                                   
+                           
+
+. The number size is
+
+                          = 2 bytes.                                                                     Here,  is the normalized attention score after the pooling
+
+                                                                                                                     
+
+Now we do the multiplication to find how much memory one                                                 operation,  is the exponential recency-decay term,  is the
+word uses:
+                                                                                                                             
+
+                                                                                                         attention weight,  is the recency weight, and  is the decay
+
+ = 2 × 28 × 2 × 128 × 2 = 28, 672  28. 7                                                                 rate.
+                                                                                                         Our exact settings are as follows. The window size is
+   
+
+If we keep a small fixed memory box of  = 512 tokens (the                                                                                 = 32
+
+sequence's retained positions), the total memory used is:                                                . The pooling size is
+
+                                                                                                                                     = 7
+                                                                                                                                         
+                                                                  14,680,06
+ (512)  =  28, 672    ×    512  =  14, 680, 064                =     10242                               . The attention weight is
+                                                                                                                                       
+                                                                                                                                         = 2. 0
+
+                                                                                                                                       
+
+When context gets very long (like 8,192 words), the memory . The recency weight is
+
+fills up fast on small computer graphics cards (GPUs). This is                                                                             = 0. 3
+why we must throw away or combine old words to fit in a
+fixed budget.                                                                                            . The decay speed is
+
+                                                                                                                                   = 0. 001
+
+                                                                                .
+3.2 Importance Score
+
+To pick which words to keep as they are and which words to                                               If we turn off recency by setting the recency weight to zero,
+combine, we give every word a score. This score mixes two                                                every word gets a recency multiplier of 1.0. This makes the
+things: how much attention the newest words paid to it, and                                              scoring work just like SnapKV [7], which lets us test if
+how new the word is.                                                                                     recency really helps.
+
+Let  be the number of most recent words in our window,                                                   3.3 Centroid Merging
+                                                                                                         Words that do not get a top score are not thrown away
+                                                                                                         forever. Instead, we group similar leftover words together into
+                                                                                                         summary groups called centroids.
+be the query vector at step 
+
+.
+
+© 2026, IJCSE All Rights Reserved                                                                                                                                              5
+International Journal of Computer Sciences and Engineering                             Vol.14(8), Aug 2026
+
+If our total cache budget is  slots, we save four start slots for  Third, we pick a new spot and rotate it forward again. We
+the very first words. We also save thirty-two end slots for the    find a new position for the summary group by taking a
+newest words. We keep the top-scoring single slots. The rest       weighted average of the old spots:
+are summary slots.
+
+The clustering order of operations is as follows. First,                =     
+candidate keys are unrotated to remove their original RoPE
+positions. Second, the unrotated keys are clustered using                            
+spherical k-means. Third, each cluster's key and value                     
+representations are aggregated.
+                                                                                  
+
+                                                                             +
+
+                                                                                   
+                                                                           
+
+                                                                                 
+
+                                                                   If all the weights are zero, we just pick the middle spot.
+                                                                   Finally, we rotate the summary key to this new position:
+
+The unrotated keys are grouped by matching similar key
+vectors:
+
+                                                  ·µ                = ( )
+                                                                            
+                                                  
+ , ...,  = arg  max                      
+1                                                 µ 
+                              =1                      2
+                                                 2                 Impact of Merge Count Multipliers on Self-Attention
+
+                                      
+
+We run this grouping math 4 times. The clusters group              Each summary slot remembers how many original tokens
+vectors by cosine similarity in key space; this does not           were merged into it. This count is just for record-keeping. It
+guarantee that each cluster corresponds to a complete or           does not change how the attention math works during text
+meaningful human-readable idea.                                    generation.
+
+After grouping, the key and value representations of all           Normal attention math only looks at the query, key, and value
+                                                                   vectors:
+tokens in a cluster are aggregated into a single summary entry
+
+using their non-negative importance weights:
+
+    =        ~                                                        ( ) (, , ) =   
+                                                                                                                                                  
+                                                                                                                                                                                      
+                                   
+                                                                   The summary slots act just like normal rows in the memory
+                                                                   box. The count helps us check that no tokens were lost during
+          ,  =                                                     the process:
+                                      
+                     
+                                             
+                                    
+                 
+                                           
+
+               
+
+(If the sum of the weights is zero, we use a standard
+unweighted mean as a fallback.)
+
+The weight is calculated as:       ~                                                   
+
+    = max (0, _ )                                                   =         +            
+                                                                       
+                                                                                       =1
+
+Here, the unrot symbol means the key vector with its rotary        where
+position encoding (RoPE) removed.                                                                      
+
+3.4 RoPE Position for Merged Slots                                                                                      
+Rotary Position Embedding (RoPE) [6] tells the model where
+a token sits by rotating its numbers by an angle. Because the      is the number of original tokens squished into centroid
+keys in the cache are already rotated, averaging them directly                                          
+mixes up their angles and ruins the meaning. We fix this in
+three simple steps.                                                4. Implementation
+
+First, we undo the rotation. We turn each key back to position     4.1 Research Design and Approach
+zero using the negative of its original position:                  By using two simple on-and-off switches (use_recency and
+                                                                   use_clustering), the unified design reduces implementation
+        = (-  )                                                    differences between the three scoring conditions, though it
+                                                                   does not eliminate every possible source of experimental
+                                                                   variation. StreamingLLM is tested on its own because it is a
+Second, we average the keys. We blend these un-rotated keys        structural baseline, not just a mix of our two switches. Table 2
+using their scores to build a summary key, just like in Section    shows the five ways we test our methods.
+3.3.
+
+© 2026, IJCSE All Rights Reserved                                                                                              6
+International Journal of Computer Sciences and Engineering               Vol.14(8), Aug 2026
+
+   Table 2: Comparative Evaluation Methods within Unified Architectural
+                                        Framework
+
+Method          Merge Switch Recency     Role
+
+                (use_clustering) Switch
+
+                       (use_recency)
+
+SnapKV [7]      False  False             Scored Baseline
+(snapkv_unifie                           (Observation-w
+d)                                       indow hard
+                                         eviction)
+
+Centroid-Merge True    False             Scored Baseline
+[10]                                     (Window
+                                         scoring +
+                                         centroid
+                                         clustering)
+
+SR-KV (Full) True      True              Scored
+
+                                         Proposed
+
+                                         Policy (Scoring
+
+                                         + Recency +
+
+                                         Centroids)
+
+Full Cache      N/A    N/A               Reference
+
+(full)                                   Baseline
+
+                                         (Uncompressed
+
+                                         DynamicCache
+
+                                         )
+
+StreamingLLM False     False             Structural
+[8]                                      Baseline (Sinks
+                                         + sliding
+                                         recency
+                                         window)
+
+4.2 System and Algorithm Design                                               Figure 1: Algorithm for Layer-Wise SR-KV Cache Compression and
+We do the memory clearing using a special hook file called                                                   Centroid Merging
+attn_patch.py. Normally, the computer updates the memory
+before it calculates the attention, so it cannot see the current         Input: The layer number, the question, the keys and values in
+questions. Our hook fixes this by sending the math to                    memory, the word positions, and the memory limit. We also
+PyTorch's SDPA and grabbing the questions right after the                use our settings for the window size, the start words we keep,
+attention scores are made.                                               the number of clusters, the weights, and the on/off switches.
+
+In the first test (Prefill), we clear the memory one time after          Output: The new smaller keys, values, and spots.
+the AI finishes reading the whole story. In the second test
+(Stream), we clear the memory every time it goes over 512                     1. If the memory size is smaller than the limit, just
+slots. We do all this math separately for every layer and every                    return the memory, as it is.
+head so all the sizes stay the same.
+                                                                              2. Save start and end spots
+                                                                              3. Determine how many clusters to create (if we are
+
+                                                                                   clustering).
+                                                                              4. Determine the number of top words to keep.
+                                                                              5. Word scores with window attention.
+                                                                              6. Use a math tool to pool and smooth scores.
+                                                                              7. If recency is on then calculate the decay with the
+
+                                                                                   formula:
+                                                                              8. Decay = exp(-(t_now - t_i))
+                                                                              9. Add the scores and decay together and you get the
+
+                                                                                   Importance score:
+                                                                              10. Importance = (Score) + (Decay)
+                                                                              11. Choose the best words.
+                                                                              12. Save the first words, top words and last words.
+                                                                              13. If clustering is enabled, take the remaining words
+
+                                                                                   and un-spin their positions using:
+                                                                              14. k_unrot = R(-p) k
+                                                                              15. Cluster unspun words.
+
+© 2026, IJCSE All Rights Reserved                                        7
+International Journal of Computer Sciences and Engineering        Vol.14(8), Aug 2026
+
+     16. Compute the average of the words in each cluster.        4.4 Experiment 1: Attribution Retrieval under Tight
+     17. Find a new central position for each cluster.            Cache Budgets
+     18. New cluster words are re-spun into their new spot:
+     19. knew=R(pnew).kunrot                                      This experiment evaluated whether an entity­attribute
+     20. Append the clusters to the words saved.                  association could be retrieved after KV-cache compression.
+     21. If not clustering, the rest of the words are discarded.  Each passage contained approximately 8,192 tokens, with the
+     22. Return new smaller memory.                               target association restated at four distributed locations. Two
+                                                                  statements about other entities served as distractors. The
+4.3 Implementation and Setup                                      inserted statements were surrounded by natural-language
+We use PyTorch 2.4 and HuggingFace Transformers 5.x on a          prose.
+Linux computer with an NVIDIA T4 GPU (16 GB). We use
+the Qwen2.5-1.5B-Instruct model [4] in 16-bit precision. We       Passage processing and question answering were separated
+use a fixed random seed of 1234 across dataset construction       into two passes. The model first processed the passage,
+and stream generation to ensure deterministic behavior.           during which the compressed methods reduced their caches to
+(Note: Minor variations may still occur due to                    the assigned budget. The question and four answer options
+nondeterministic GPU kernel operations).                          were then appended. The model was instructed to return the
+                                                                  letter corresponding to the correct answer. This protocol
+                 Table 3: Complete Hyperparameter Specification   prevented the question from influencing the initial selection
+                                                                  of passage tokens.
+
+Parameter    Symbol /      Value        Notes /                   The comparison included attention-only eviction,
+             Variable                   Description               implemented as SnapKV within the shared framework,
+Observation                                                       centroid merging without recency weighting, and the
+Window       W             32           Trailing query            complete SR-KV policy. An uncompressed full cache
+                                                                  provided the reference. The primary comparison examined
+                                        count for attention       centroid merging against SnapKV; the SR-KV comparison
+                                                                  was secondary.
+                                        mass pooling
+                                                                  Each compressed method was evaluated on 50 questions at
+Sink Slots   n_{sink}      4            Number of initial         both the 10% and 15% cache budgets. Methods received
+                                                                  matched passages and questions. Accuracy was determined
+                                        sequence tokens           by extracting the selected option letter and comparing it with
+                                                                  the reference answer.
+                                        retained
+                                                                  4.5 Experiment 2: Streaming Service-Log Diagnostics
+                                        unconditionally
+                                                                  This experiment evaluated whether cache-management
+Cluster Count C            0.125 × B    Centroid fraction         methods could preserve the information needed to identify
+                                        (12.5% of budget;         incident states as service logs accumulated. The task required
+                                        e.g., 64 at B =           distinguishing unresolved incidents from those followed by
+                                        512)                      recovery, including cases involving persistent failures,
+                                                                  recurrence and handoff between services.
+Attention    _{attn}       1.0          Weight assigned
+Weight                                                            Compressed methods used a fixed capacity of 512 KV
+                                        to pooled                 entries. The comparison included StreamingLLM, SnapKV
+                                                                  within the shared framework, recency-only eviction, centroid
+                                        observation               merging without recency, and SR-KV. Full cache retained the
+                                                                  uncompressed context as a reference.
+                                        attention
+                                                                  The preliminary evaluation contained four log streams, each
+Recency Weight _{recency}  0.3          Weight assigned           assessed at three checkpoints. This produced twelve answers
+                                                                  per method and 72 answers across the six methods. Accuracy
+                                        to exponential            was reported overall and by scenario. Maximum retained KV
+                                                                  memory, mean ingestion time and mean question-answering
+                                        recency decay             time were also recorded.
+
+Decay Rate                 0.001        Temporal                  Before proceeding to the main evaluation, the full-cache
+                                        exponential decay         reference was required to answer at least ten of the twelve
+                                        coefficient (1 ×          questions correctly. It achieved six correct answers and
+                                        10³)
+
+Pooling Kernel k_{pool}    7            1D Max-pooling
+
+                                        kernel size across
+
+                                        candidate tokens
+
+Clustering   --            kmeans       Spherical
+                                        k-means (n_{iter}
+Mode                                    = 4),
+                                        chunk-initialized
+
+RoPE         --            attn_weight  Centroids
+                           ed           re-rotated to
+Assignment                              attention-weighte
+                                        d mean position
+Mode
+
+© 2026, IJCSE All Rights Reserved                                 8
+International Journal of Computer Sciences and Engineering      Vol.14(8), Aug 2026
+
+therefore failed this requirement. The main evaluation did not  contained 8,192 tokens, with an entity's assigned attribute
+proceed, and the reported streaming results are restricted to   restated at four locations. Each method answered 50 questions
+the diagnostic stage.                                           at each cache budget. The comparison covered attention-only
+                                                                hard eviction, implemented as SnapKV in the shared
+4.6 Evaluation Metrics                                          framework, centroid merging without recency weighting, and
+                                                                the complete SR-KV policy. An uncompressed full cache
+The methods were evaluated using answer accuracy, retained      served as the reference.
+KV memory and execution time. Each metric was reported
+separately to distinguish answer quality from storage and
+computational cost.
+
+1. Answer Accuracy
+
+Accuracy was calculated as the proportion of correctly
+answered questions:
+
+Accuracy = (TP + TN) / (TP + TN + FP + FN) * 100%
+
+For attribution retrieval, the extracted option letter was               Figure 2. Attribution accuracy at 10% and 15% cache budgets
+compared with the reference answer. For the streaming
+diagnostic, the predicted incident state was checked against    As shown in Figure 2, SR-KV achieved the highest observed
+the expected answer at each checkpoint. Results were            accuracy among the compressed methods at both cache
+reported as both correct-answer counts and percentages.         budgets. At 10%, it answered 14 of 50 questions correctly
+Paired bootstrap analysis with 10,000 resamples provided        (28%), compared with nine (18%) for both SnapKV and
+95% confidence intervals for the reported attribution accuracy  centroid merging. The ten-percentage-point advantage was
+differences between methods.                                    supported by paired bootstrap analysis, with 95% confidence
+                                                                intervals of 2­20 percentage points against SnapKV and 2­18
+2. Retained KV Memory                                           percentage points against centroid merging. At 15%, SR-KV
+                                                                reached 30%, compared with 22% for SnapKV and 18% for
+Retained KV memory was calculated from the storage              centroid merging. Its twelve-percentage-point advantage over
+occupied by cached key and value tensors:                       centroid merging was also supported by the confidence
+                                                                interval of 4­22 percentage points. The
+                                                                eight-percentage-point difference against SnapKV remained
+                                                                inconclusive, with an interval of -2 to 20 percentage points.
+                      =                                         These intervals were calculated using 10,000 paired bootstrap
+                         10242                                  resamples.
+
+The maximum retained KV memory was reported for each            The results support the complete SR-KV policy as a
+method. This measurement excludes model weights,                promising approach to attribution retrieval under restricted
+temporary allocations and other GPU memory usage.               cache capacity. Centroid merging alone matched SnapKV at
+                                                                10% and scored lower at 15%, whereas SR-KV ranked first at
+3. Execution Time                                               both budgets. This pattern motivates further investigation of
+                                                                the interaction between attention, recency weighting and
+For the streaming diagnostic, mean ingestion and                merging. A recency-only retrieval condition would help
+question-answering times were reported separately in            isolate their individual contributions. The four-option task has
+seconds. Ingestion covered processing incoming log content      a uniform-random baseline of 25%; SR-KV's observed scores
+and the associated cache-management operations.                 exceeded this baseline but remained below the full-cache
+Question-answering time covered processing the checkpoint       accuracy of 84%, leaving substantial scope to strengthen
+question and generating the response. These measurements        information preservation under aggressive compression.
+describe the evaluated implementation and execution setup.
+                                                                Centroid merging matched SnapKV at the smaller budget and
+5. Results and Discussion                                       scored lower at the larger one. These results do not support
+                                                                the primary hypothesis that merging alone improves retrieval.
+5.1 Attribution Retrieval at Restricted Cache Budgets           The better performance of the complete SR-KV policy
+                                                                therefore cannot be attributed solely to merging. Despite this
+We evaluated SR-KV using Qwen2.5-1.5B-Instruct on a             improvement, SR-KV remained well below the full-cache
+synthetic multiple-choice attribution task. Each passage
+
+© 2026, IJCSE All Rights Reserved                               9
+International Journal of Computer Sciences and Engineering                                            Vol.14(8), Aug 2026
+
+reference, showing that aggressive compression still caused a                      SnapKV      14.00  0.708  0.485
+substantial loss in retrieval accuracy.                                            (unified)   14.00  0.733  0.466
+                                                                                Recency-only
+5.2 Streaming Service-Log Diagnostics                                              eviction    14.00  1.647  1.035
+                                                                                               14.00  1.659  0.953
+The streaming experiment tested each method's ability to                       Centroid merge
+identify incident states with a compressed cache of 512 KV
+entries. The preliminary evaluation used four log streams,                         SR-KV
+with questions asked at three checkpoints in each stream. This
+yielded twelve answers per method and 72 answers across the                                 Table 4. Retained KV memory and mean recorded times
+six methods.
+                                                                               SR-KV maintained retained KV storage at 14.00 MiB using a
+Figure 3. Incident-state identification accuracy during preliminary streaming  maximum of 512 entries. The full-cache reference reached
+                                        evaluation.                            166.88 MiB when retaining 6,103 tokens, giving SR-KV a
+                                                                               91.6% reduction in retained KV memory at that measured
+SR-KV achieved joint-highest accuracy among the                                context length. This represents a saving of approximately
+compressed methods, matching recency-only eviction at five                     152.88 MiB, or an 11.9-fold reduction in storage. Each
+correct answers out of twelve (41.7%). It exceeded centroid                    retained entry required 28,672 bytes, equivalent to 28 KiB.
+merging, which answered four correctly (33.3%), and both                       Although all compressed methods shared the same storage
+StreamingLLM and SnapKV, which answered three correctly                        limit, SR-KV combined this bounded footprint with the
+(25%). With a cache limited to 512 entries, SR-KV finished                     highest observed compressed-cache accuracy in attribution
+one correct answer behind the full-cache reference. These                      retrieval and joint-highest accuracy in the streaming
+observations motivate further evaluation of its ability to retain              diagnostic. These measurements cover retained key and value
+incident-state information within a bounded cache. The                         tensors and exclude model weights and temporary allocations.
+full-cache reference achieved six correct answers rather than
+the required ten, so the main evaluation did not proceed. The                  SR-KV's mean ingestion and question-answering times were
+reported scores therefore remain preliminary diagnostic                        1.659 s and 0.953 s, respectively, compared with 0.708 s and
+observations from four independent streams, each containing                    0.485 s for SnapKV. Centroid merging showed a similar
+three checkpoints.                                                             runtime profile, requiring 1.647 s for ingestion and 1.035 s
+                                                                               for question answering. Thus, the evaluated merging
+                                                                               implementations required approximately twice the execution
+                                                                               time of SnapKV. These measurements identify clustering and
+                                                                               centroid maintenance as useful targets for improving
+                                                                               SR-KV's efficiency while preserving its bounded memory
+                                                                               footprint.
+
+5.3 Memory and Runtime Trade-off
+
+The following table summarizes the maximum retained KV
+memory and mean times for log ingestion and question
+answering in the streaming diagnostic. Each compressed
+method used a cache capacity of 512 entries.
+
+Method         Retained KV   Ingestion (s) Question                                       Figure 4. Mean recorded times in the streaming diagnostic
+               memory (MiB)                      answering (s)
+                                                                               5.4 Discussion
+   Full cache  166.88              0.640  0.373
+StreamingLLM    14.00              0.574  0.361                                SR-KV's clearest contribution in this evaluation is its
+                                                                               improved attribution accuracy relative to the compressed
+                                                                               alternatives. It ranked first at both cache budgets, with paired
+                                                                               bootstrap intervals supporting its advantage over centroid
+                                                                               merging at both budgets and over SnapKV at 10%. These
+                                                                               findings provide evidence that the complete policy can
+
+© 2026, IJCSE All Rights Reserved                                                                            10
+International Journal of Computer Sciences and Engineering       Vol.14(8), Aug 2026
+
+improve retrieval under the tested compression protocol. The     however, did not consistently improve accuracy, the
+SR-KV comparison was a secondary finding within the              positional comparison found no clear winner, and clustering
+preregistered evaluation; the primary comparison between         increased processing time. Whether SR-KV is useful in
+centroid merging and SnapKV did not demonstrate the              practice depends on whether these memory savings justify its
+expected improvement.                                            runtime cost on the intended task.
+
+The component comparisons identify opportunities to refine       5.5 Limitations
+the policy further. Merging alone did not reproduce SR-KV's
+attribution performance, making the interaction between          The observed attribution gains provide a foundation for
+recency weighting and merging an important direction for         broader validation of SR-KV. The present evaluation used one
+investigation. Because Experiment 1 did not include              small language model, fixed-seed synthetic workloads and 50
+recency-only eviction, the individual contribution of merging    attribution questions per cache budget. Larger question sets
+within SR-KV remains to be isolated. In the streaming            and repeated runs across multiple seeds would establish the
+diagnostic, SR-KV matched recency-only eviction in both          stability of these improvements. The paired bootstrap
+overall and scenario-level accuracy. This establishes            intervals quantify uncertainty over the evaluated questions
+comparable observed diagnostic performance while leaving         rather than variability across independent runs. The streaming
+the additional accuracy contribution of merging unresolved.      diagnostic comprised four independent streams with three
+                                                                 checkpoints each; checkpoints within a stream share context
+Recency weighting may explain part of the streaming              and cannot be treated as independent samples. A streaming
+performance. Recent ERROR and RECOVERY entries can               task that satisfies the full-cache solvability requirement would
+be important for identifying the current incident state, and     enable a stronger assessment of SR-KV's practical
+assigning them higher scores may help retain that                incident-monitoring performance.
+information. However, SR-KV and recency-only eviction
+produced identical overall and scenario-level scores. Adding     The model uses grouped-query attention [3], which already
+merging therefore provided no observed accuracy gain in this     reduces its KV-cache storage requirement. The measured
+test. Tracing the entries retained during compression would      saving of approximately 153 MiB applies to retained KV
+help determine how they contributed to individual answers.       tensors, not total GPU memory. Different model sizes and
+                                                                 KV-head configurations may produce different absolute
+Centroid merging produced different outcomes across the two      savings.
+tasks. It matched or underperformed SnapKV in attribution
+retrieval but scored higher in the streaming diagnostic.         The clustering implementation was a research prototype and
+Combining representations from different positions may           was not optimized for deployment. The measured slowdown
+weaken a specific entity­attribute association while             reflects this code and test setup; it should not be interpreted as
+preserving some evidence of earlier incidents. This remains a    an unavoidable cost of every merging method. The
+possible explanation rather than an established mechanism.       experiments also did not trace answers back to particular
+The scenario breakdown was also mixed: centroid merging          retained or merged entries, limiting what can be concluded
+handled recovery checkpoints better than SR-KV but               about the causes of individual successes and errors.
+performed worse on persistent and recurring incidents.
+                                                                 RoPE-position ablations and perplexity evaluations exist in
+The attribution protocol introduces another consideration.       the broader project but fall outside the two experiments
+Compression occurred before the question was appended, so        presented here. The earlier positional comparison did not
+SnapKV selected entries using attention from the end of the      establish a statistically preferred strategy. Further evaluation
+passage without access to the later question. A fact needed for  should use fresh held-out tasks, reliable full-cache references,
+the answer could therefore be discarded if it received little    additional model sizes and runtime measurements under
+attention during passage processing. The initial attention       conditions closer to deployment.
+scores used by the other policies had the same limitation.
+                                                                 6. Conclusion and Future Scope
+The streaming results must also be considered alongside the
+weak full-cache performance. The uncompressed model              This study implemented SR-KV to investigate how
+answered only half the questions correctly and failed the        attention-based selection, recency weighting and centroid
+predefined solvability check. Some errors therefore arose        merging can preserve useful context within a bounded KV
+without compression, although their causes were not              cache. On attribution retrieval, SR-KV achieved the highest
+identified. This prevents a reliable ranking of the methods for  observed accuracy among the evaluated compressed methods
+incident monitoring. Full cache remains necessary as an          at both cache budgets. Its accuracies of 28% and 30%
+experimental reference, even though its storage requirement      exceeded SnapKV's 18% and 22% and centroid merging's
+grows with the length of the stream.                             18% at both budgets. Paired bootstrap analysis supported
+                                                                 SR-KV's advantage over both alternatives at the 10% budget
+Some expectations outlined in the survey were supported.         and over centroid merging at 15%. These findings support the
+SR-KV maintained a bounded cache and showed a secondary
+attribution advantage at the smaller budget. Merging alone,
+
+© 2026, IJCSE All Rights Reserved                                11
+International Journal of Computer Sciences and Engineering        Vol.14(8), Aug 2026
+
+complete policy as a promising approach under the evaluated       Data Availability- The study's findings are based on
+retrieval protocol.                                               experiments conducted using the model, evaluation tasks, and
+                                                                  configurations described in the paper. No separate public
+SR-KV also maintained a 512-entry cache requiring 14.00           dataset was created for this work. Details of the experimental
+MiB of retained KV storage, compared with the full-cache          procedure and results are provided in the manuscript.
+maximum of 166.88 MiB at 6,103 tokens. This represents
+approximately 91.6% lower retained KV memory at that              Study Limitation- The evaluation was conducted using a
+context length. In the preliminary streaming diagnostic,          single language model and a limited number of cache
+SR-KV matched the strongest compressed baseline at five           configurations and tasks. The findings may therefore vary
+correct answers out of twelve, one answer behind full cache.      when applied to other models, workloads, or deployment
+The streaming observations remain diagnostic because the          environments. The results should be interpreted within the
+full-cache reference did not satisfy the predefined solvability   scope of the experiments conducted, and further evaluation is
+requirement. Both SR-KV and centroid merging required             needed to establish the generalizability of the approach.
+approximately twice the runtime of SnapKV, identifying
+implementation efficiency as an important development             References
+priority.
+                                                                            [1] C. Samant, D. Panchal, K. Shah, V. Rohira, P. Chawan, "To
+Future work should build on the attribution results through                       Evict or to Merge? A Survey of LLM KV Cache
+larger question sets, multiple seeds and a recency-only                           Management Strategies and the SR-KV Framework,"
+retrieval ablation to clarify the contribution of merging within                  International Journal of Computer Sciences and
+SR-KV. Streaming evaluation should first establish a reliable                     Engineering, Vol.14, Issue.9, pp.64-71, 2026. DOI:
+full-cache reference before comparing compression policies.                       https://doi.org/10.26438/ijcse.v14i9.7546
+Additional model sizes, fresh held-out tasks and tracing of
+retained and merged entries would help establish where the                  [2] W. Kwon, Z. Li, S. Zhuang, Y. Sheng, L. Zheng, C.H. Yu,
+policy is most effective. Faster clustering, less frequent                        J.E. Gonzalez, H. Zhang, I. Stoica, "Efficient Memory
+centroid updates, further RoPE-position ablations, perplexity                     Management for Large Language Model Serving with
+evaluation and adaptive per-head budgets offer opportunities                      PagedAttention," In the Proceedings of the 29th ACM
+to improve the balance between retained memory, execution                         Symposium on Operating Systems Principles (SOSP `23),
+time and answer quality.                                                          ACM, Germany, pp.611-626, 2023.
+
+Author's statements                                                         [3] J. Ainslie, J. Lee-Thorp, M. de Jong, Y. Zemlyanskiy, F.
+                                                                                  Lebrón, S. Sanghai, "GQA: Training Generalized
+Disclosures- The authors declare that no financial, personal,                     Multi-Query Transformer Models from Multi-Head
+or institutional interests influenced the conduct of this                         Checkpoints," In the Proceedings of the 2023 Conference
+research or the interpretation of its findings.                                   on Empirical Methods in Natural Language Processing
+                                                                                  (EMNLP), ACL, Singapore, pp.4895-4901, 2023.
+Acknowledgements- The authors are grateful to the
+Department of Computer Science and Engineering, VJTI,                       [4] A. Yang et al. (Qwen Team), "Qwen2.5 Technical Report,"
+Mumbai, for providing the facilities and infrastructure                           arXiv preprint arXiv:2412.15115, 2024.
+necessary to carry out this work.
+                                                                            [5] H. Touvron et al., "Llama 2: Open Foundation and
+Funding Source- No external funding was received for this                         Fine-Tuned Chat Models," arXiv preprint
+research                                                                          arXiv:2307.09288, 2023.
+
+Authors' Contributions- CChaitra Samant contributed to the                  [6] J. Su, M. Ahmed, Y. Lu, S. Pan, B. Wen, Y. Liu,
+implementation, experimental work, analysis, and manuscript                       "RoFormer: Enhanced Transformer with Rotary Position
+preparation. Kevin Shah contributed to the implementation                         Embedding," Neurocomputing, Vol.568, Art. no.127063,
+and evaluation of the proposed approach. Dhruv Panchal                            2024.
+contributed to the experimental design and analysis of the
+results. Vidhi Rohira contributed to the literature review and              [7] Y. Li, Y. Huang, B. Yang, B. Venkitesh, A. Locatelli, H.
+preparation of the manuscript. Pramila M. Chawan supervised                       Ye, T. Cai, P. Lewis, D. Chen, "SnapKV: LLM Knows
+the research, offered technical guidance, and reviewed the                        What You Are Looking for Before Generation," In the
+manuscript. All authors reviewed and approved the final                           Proceedings of Advances in Neural Information Processing
+manuscript.                                                                       Systems (NeurIPS), Vol.37, pp.22947-22970, 2024.
+
+Conflict of Interest- The authors declare no competing                      [8] G. Xiao, Y. Tian, B. Chen, S. Han, M. Lewis, "Efficient
+interests                                                                         Streaming Language Models with Attention Sinks," In the
+                                                                                  Proceedings of the International Conference on Learning
+                                                                                  Representations (ICLR), 2024.
+
+                                                                            [9] L. Vemavarapu, C.S. Sanaboina, "Maria-X: A Multimodal
+                                                                                  Transformer Aware of Missing Data for Reliable Diagnosis
+                                                                                  and Prognosis of Alzheimer's Disease," International
+                                                                                  Journal of Computer Sciences and Engineering, Vol.14,
+                                                                                  Issue.8, pp.29-38, 2026.
+
+© 2026, IJCSE All Rights Reserved                                 12
+International Journal of Computer Sciences and Engineering                                                     Vol.14(8), Aug 2026
+
+          [10] J. Hu, S. Wang, Y. He, P. Gong, J. Yi, J. Zhang, Y. Bai, R.  Kevin Shah
+                Chen, G. Zhang, C. Li, K. Yuan, "Efficient Long-Context     Final Year B.Tech Computer
+                LLM Inference via KV Cache Clustering (CentroidKV),"        Engineering Student,
+                arXiv preprint arXiv:2506.11418, 2025.                      Dept. of CE and IT,
+                                                                            VJTI, Mumbai, Maharashtra, India.
+AUTHORS PROFILE
+                                                                            Vidhi Rohira
+Prof. Pramila M. Chawan                                                     Final Year B.Tech Computer
+Prof. Pramila M. Chawan is an                                               Engineering Student,
+Associate Professor in the                                                  Dept. of CE and IT,
+Department of Computer                                                      VJTI, Mumbai, Maharashtra,
+Engineering at Veermata Jijabai                                             India.
+Technological Institute (VJTI),
+Mumbai. She holds both B.E.
+and M.E. degrees in Computer
+Engineering from VJTI. With
+over 32 years of academic
+experience, she has supervised
+100+ M.Tech and 150+ B.Tech
+projects and authored more than 181 research papers in
+peer-reviewed journals and international conferences. She has
+contributed to the organization of six faculty development
+programmes and 29 international conferences and serves as a
+consulting editor for nine international research journals. She
+has also received the Innovative & Dedicated Educationalist
+Award in Computer Engineering and IT from SIESRP,
+Chennai.
+
+Chaitra Samant
+Final Year B.Tech Computer
+Engineering Student,
+Dept. of CE and IT,
+VJTI, Mumbai, Maharashtra,
+India.
+
+Dhruv Panchal
+Final Year B.Tech Computer
+Engineering Student,
+Dept. of CE and IT,
+VJTI, Mumbai, Maharashtra, India.
+
+© 2026, IJCSE All Rights Reserved                                                                              13
+

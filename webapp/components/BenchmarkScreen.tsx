@@ -3,8 +3,8 @@
 import { useGenerationSocket } from "@/hooks/useGenerationSocket";
 import { useRunStore } from "@/store/useRunStore";
 import { BENCHMARK_CAVEAT, VARIANT_EXPLAINER } from "@/lib/copy";
-import { LANE_COLOR_VAR, LANE_LABEL } from "@/lib/palette";
 import { BATCH_BUDGET, BATCH_N_PER_CELL, LANE_METHODS, VARIANTS, Variant } from "@/lib/types";
+import { BenchmarkResultsTable } from "./BenchmarkResultsTable";
 import { BenchmarkTrendChart } from "./BenchmarkTrendChart";
 import { GeneratingScreen } from "./GeneratingScreen";
 
@@ -17,11 +17,6 @@ const LETTERS = ["A", "B", "C", "D"] as const;
 
 const TOTAL_SAMPLES = VARIANTS.length * BATCH_N_PER_CELL;
 
-function cellLabel(correct: number, total: number): string {
-  if (total === 0) return "—";
-  return `${correct}/${total} (${Math.round((100 * correct) / total)}%)`;
-}
-
 export function BenchmarkScreen() {
   const { startBatch, cancel } = useGenerationSocket();
   const connection = useRunStore((s) => s.connection);
@@ -31,8 +26,12 @@ export function BenchmarkScreen() {
   const batchProgress = useRunStore((s) => s.batchProgress);
   const batchCancelled = useRunStore((s) => s.batchCancelled);
   const currentBatchCell = useRunStore((s) => s.currentBatchCell);
+  const errorMessage = useRunStore((s) => s.errorMessage);
 
   const started = batchRunning || batchTable !== null;
+  const completed = !batchRunning && !batchCancelled && !errorMessage && batchTable !== null &&
+    batchProgress?.done === TOTAL_SAMPLES &&
+    VARIANTS.every((variant) => LANE_METHODS.every((method) => batchTable[variant][method].total === BATCH_N_PER_CELL));
 
   return (
     <div className="mx-auto flex h-full w-full max-w-6xl min-h-0 flex-col gap-3 overflow-y-auto px-6 py-3">
@@ -109,37 +108,7 @@ export function BenchmarkScreen() {
               )}
 
               {!batchRunning && batchTable && (
-                <div className="shrink-0 rounded-lg border border-border">
-                  <table className="w-full text-[11.5px]">
-                    <thead>
-                      <tr className="text-text-faint">
-                        <th className="px-3 py-1.5 text-left font-medium">method</th>
-                        {VARIANTS.map((variant) => (
-                          <th key={variant} className="px-3 py-1.5 text-right font-medium">
-                            {VARIANT_LABEL[variant]}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {LANE_METHODS.map((method) => (
-                        <tr key={method} className="border-t border-border/60">
-                          <td className="px-3 py-1.5 font-medium" style={{ color: LANE_COLOR_VAR[method] }}>
-                            {LANE_LABEL[method]}
-                          </td>
-                          {VARIANTS.map((variant) => {
-                            const cell = batchTable[variant][method];
-                            return (
-                              <td key={variant} className="px-3 py-1.5 text-right text-text">
-                                {cellLabel(cell.correct, cell.total)}
-                              </td>
-                            );
-                          })}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                <BenchmarkResultsTable table={batchTable} allowIllustration={completed} />
               )}
 
               <div className="min-h-0 flex-1 overflow-y-auto">

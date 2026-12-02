@@ -1,0 +1,5 @@
+Figure 1. Attribution accuracy under tight KV-cache budgets using Qwen2.5-1.5B-Instruct and an 8,192-token passage. Each compressed method-budget cell contains 50 questions. The dashed line shows the same uncompressed reference (42/50, 84%) for both settings. SR-KV achieves the highest observed compressed accuracy at both budgets. The secondary paired SR-KV-minus-SnapKV difference is +10 percentage points at 10% (95% bootstrap CI: +2 to +20) and +8 points at 15% (CI: -2 to +20); the latter includes zero. These intervals describe paired differences, not uncertainty bars for the individual accuracies. The primary centroid-merge-versus-SnapKV hypothesis is not established by the secondary SR-KV result.
+
+Source: results/phase8_gist_attr_qwen2.5-1.5b.jsonl; results/phase8_gist_attr_full_qwen2.5-1.5b.jsonl. Paired intervals: results/phase8_gist_attr_srkv_summary.md.
+
+PNG: 600 dpi, suitable for insertion into Word. SVG: editable vector text and shapes. Figure number should follow the final manuscript's sequence.

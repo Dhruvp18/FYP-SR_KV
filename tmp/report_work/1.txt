@@ -1,0 +1,1102 @@
+PAGE 1
+© 2026, IJCSE All Rights Reserved                                                                                                                                             64 
+ 
+International Journal of Computer Sciences and Engineering  
+Vol.14, Issue 9, pp.64-71, September 2026  
+ISSN: 2347-2693 (Online) 
+Available online at: www.ijcseonline.org                        
+ 
+ 
+Survey Article  
+To Evict or to Merge? A Survey of LLM KV Cache Management 
+Strategies and the SR-KV Framework  
+Chaitra Samant1*
+, Dhruv Panchal2
+, Kevin Shah3
+, Vidhi Rohira4
+, Pramila Chawan5 
+ 
+1,2,3,4,5Dept. of Computer Engineering and Information Technology, VJTI, Mumbai, India 
+ 
+*Corresponding Author: ✉  
+ 
+Received: 20/Sept/2026; Accepted: 25/Sept/2026; Published: 30/Sept/2026. DOI: https://doi.org/10.26438/ijcse.v14i9.7546
+ 
+Copyright © 2026 by author(s). This is an Open Access article distributed under the terms of the Creative Commons Attribution 4.0 International 
+License which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited & its authors credited. 
+Abstract— Large Language Models (LLMs) rely on a Key-Value (KV) Cache to avoid recomputation of attention 
+information for the previously generated tokens, but the cache keeps growing linearly with the sequence length and 
+thus quickly becomes the dominant memory bottleneck during long context inference. This paper presents a survey 
+of training free strategies proposed to manage this bottleneck, organising them into four families: hard token 
+eviction, cache merging and semantic compression, low rank reduction and quantization, and adaptive budget 
+allocation across layers and heads. Across the reviewed literature, eviction based methods bound memory efficiently 
+but discard context irreversibly, while merging based methods preserve information at the cost of disrupting the 
+positional structure that Rotary Positional Embeddings (RoPE) depend on. Few existing frameworks address both 
+limitations simultaneously. Motivated by this gap, the survey proposes SR-KV, a caching framework that combines 
+a lightweight multi-signal importance score, centroid based merging of low importance tokens and a systematic 
+evaluation of RoPE assignment strategies of merged tokens. The design, its constituent components and its 
+positioning relative to existing approaches are described in detail; the reviewed literature is used to justify these 
+design choices and to outline the experimental validation required before SR-KV’s benefits can be empirically 
+confirmed. 
+ 
+Keywords— Large Language Models, KV Cache, Memory Management, Token Eviction, Token Merging, SR-KV, Positional 
+Encoding
+ 
+  
+Graphical Abstract- This image alongside shows the main 
+problem and the solution in our study. When an LLM reads more 
+and more words, its KV Cache becomes bigger and uses more 
+memory. To solve this problem, we study two methods: Hard 
+Eviction, which removes less important words, and Soft 
+Compression, which joins similar words together. We then focus on 
+SR-KV, which tries to keep the important information while using 
+less memory. We also check RoPE, which helps the model keep the 
+correct position and order of words. The main aim is to use less 
+memory while maintaining context and performance. 
+ 
+ 
+1. Introduction 
+ 
+Large Language Models generate text autoregressively, 
+meaning they generate the next token; which is essentially a 
+chunk of characters, sequentially one at a time. To predict the 
+next token, the model uses a self attention mechanism. It 
+looks back at all the past tokens, calculates the attention 
+scores and then uses them to generate the next token. To 
+reduce the repeated computations at each iteration we use a 
+data structure called KV Cache which stores the keys and 
+values of all the past tokens. This optimization solves the 
+speed problem but introduces a memory bottleneck, as the 
+size of KV Cache only grows with the size of the output. 
+ 
+To address this challenge the research community has 
+focused heavily on token eviction, merging and quantization 
+which operate dynamically without requiring expensive 
+retraining of underlying model weights. However these come 
+with distinct drawbacks. Hard Eviction frameworks like 
+
+
+PAGE 2
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             65 
+StreamingLLM[1] or H2O[2] are successful at bounding the 
+memory limit; they permanently delete the historical context, 
+leading to retrieval failures in long documents. Semantic-
+aware merging methods like CentroidKV[3] present a better 
+prospect by clustering similar tokens into centroids but have 
+high upfront computational overhead. Furthermore, during 
+clustering we also lose contextual and positional information 
+since we prioritise similarity making it hard to preserve 
+spatial awareness. 
+ 
+Looking at this landscape, this study aims to implement and 
+evaluate SR-KV, a caching framework which does not 
+require any retraining that scores token cheaply using 
+localized observation window, applies a parameterized decay 
+and clusters evicted states into a centroid while evaluating 
+positional encoding alignments. 
+ 
+1.1 Problem Statement of the Study 
+Modern decoder only large language models which have 
+transformer architectures require caching the key and value 
+(KV) projections of all historical tokens at every sequence 
+layer. This approach causes a memory problem. The physical 
+cache size grows according to the formulation: 
+ 
+𝑀𝑒𝑚𝑜𝑟𝑦= 2𝐿𝑑_𝑚𝑜𝑑𝑒𝑙 𝑇  
+ 
+ 
+        (1) 
+ 
+where L represents the number of layers in the model, dmodel 
+represents the key/value dimension and T is the current 
+sequence length. 
+ 
+A significant chunk of the GPU memory is already occupied 
+by the model weights, adding another data structure which 
+scales linearly in size with the number of tokens generated 
+will immediately trigger Out-Of-Memory (OOM) Failures. 
+ 
+Some training-free eviction policies mitigate these memory 
+problems but since they rely on eviction they lose mid-
+sequence context leading to irreversible retrieval failures 
+during long context tasks. Conversely, semantic merging 
+techniques  like CentroidKV preserve partial context by 
+clustering, collapsing non-contiguous states into single 
+centroid vectors fundamentally disrupts the spatial distance 
+coordinates utilized by Rotary Positional Embeddings 
+(RoPE). This spatial compression introduces misalignments 
+and degrades downstream syntactic integrity of the tokens 
+generated next. There does not exist a method which solves 
+both: cheap prefill time and RoPE alignment issues, a gap this 
+study aims to solve and to fairly compare different memory 
+management frameworks to quantify which method performs 
+best across multiple metrics. 
+ 
+1.2 Objective of the Study 
+The primary objective of this study is to survey and organize 
+the rapidly expanding research landscape of post-hoc LLM 
+cache 
+optimization 
+methods, 
+while 
+proposing 
+and 
+characterizing the design of SR-KV. Furthermore, this study 
+aims to address the linear memory bottleneck and context loss 
+issues of the existing methods through the following goals: 
+ 
+a. 
+Multi-Signal Scoring Mechanism: Implement an 
+additive scoring framework which combines a 
+pooled 
+‘heavy-hitter’ 
+score 
+with 
+an 
+explicit 
+parameterized exponential decay. This heavy-hitter 
+score will be extracted cheaply over a trailing 
+observation window and this mechanism will aim to 
+bypass the computationally intensive full sequence 
+execution. 
+b. Semantic-Aware Centroid Compression: Implement 
+a mechanism which clusters low importance keys via 
+cosine similarity, assessing if soft compression 
+preserves context better than hard eviction. 
+c. 
+Resolve Positional Disruption via RoPE Ablation: 
+Carry out controlled comparison tests across three 
+multiple numbering methods to discover which one 
+keeps sentence order and word relationships the 
+most accurate after compression. 
+ 
+1.3 Contribution of this Study 
+Three things come out of this survey. First, the different KV 
+Cache strategies which are organised into four categories and 
+compared directly against each other in Table 1. Second, the 
+gap that none of these methods close on their own and each 
+have their limitations. Finally, SR-KV is proposed as a design 
+to fill this gap trying to address what the above methods miss, 
+though it has not yet been implemented or benchmarked as 
+stated throughout this paper. 
+ 
+1.4 Organization 
+This article is structured as follows: Section 1 contains the 
+introduction of KV Cache Memory bottleneck and the 
+objectives of our study. Section 2 contains review of the 
+existing literature of current post-hoc KV Cache management 
+strategies, including hard eviction, semantic compression and 
+quantization. Section 3 contains the theory and mathematical 
+foundations related to the topic. Section 4 describes proposed 
+design of SR-KV framework, experimental design and 
+implementation details. Section 5 discusses the reviewed 
+literature comparatively to contextualize this design. Section 
+6 concludes and outlines the next steps to evaluate and 
+validate the results. 
+ 
+2. Related Work  
+ 
+Since 2023, research in optimization and inference-time 
+efficiency 
+has 
+rapidly 
+grown 
+led 
+by 
+the 
+massive 
+computational and memory cost of managing key-value (KV) 
+projections in Transformer-based large language models 
+(LLMs). Our proposed SR-KV framework also falls under the 
+same domain and  that demonstrates where it sits in this 
+rapidly evolving field, it systematically reviews the primary 
+families of post-hoc KV cache management, hard eviction, 
+cache merging and semantic compression, quantization and 
+low-rank compression  and head/layer-wise budget allocation. 
+ 
+2.1 Hard Token Eviction Strategies  
+Hard eviction methods compress the KV cache by scoring 
+cached tokens based on specific importance criteria and it 
+permanently discards those falling below a designated budget. 
+Hence, it is called Hard eviction because the discarded tokens 
+
+
+PAGE 3
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             66 
+are permanently removed from the cache. StreamingLLM[1] 
+is built on the “attention sink” phenomenon where  the initial 
+sequence tokens gather a disproportionate attention weight 
+using softmax normalization. So when the KV cache hits its 
+memory limit,  It permanently retains these initial sink tokens 
+and a sliding window of the most recent tokens which are 
+stored in KV cache but discards everything else. This 
+technique theoretically allows infinite generation on a limited 
+resource but what it does is it permanently deletes the mid 
+sequence context just because that part had appeared a lot 
+before or didn't seem important enough which leads to 
+immediate retrieval failures for answering long context 
+question answering tasks. 
+To preserve these semantically critical tokens outside the 
+sliding window so that the method does not fail, several 
+dynamic scoring mechanisms have been proposed, like:   
+● 
+H2O (Heavy-Hitter Oracle)[2]: H2O takes the token 
+eviction as a dynamic submodular optimization 
+problem, where it keeps a set of “heavy hitter” 
+tokens which have the best score based on their 
+cumulative attention received during decoding. 
+However, H2O is quite computationally heavy 
+because for tracking the attention it requires 
+materializing the full attention matrix during the 
+prefill phase.  
+● 
+Scissorhands[4]: It is built on the “persistence of 
+importance” hypothesis, which is based on thinking 
+that tokens that are pivotal at one step, always 
+remain pivotal in the future.  
+● 
+TOVA[5]: It is simple, it says to look at the attention 
+weights from the current query and to retrieve the 
+tokens receiving the most attention which is highly 
+competitive and has cumulative scoring.  
+● 
+SnapKV[6]: It is mainly based on the prefill case 
+where instead of examining every token equally, 
+SnapKV uses a small observation window near the 
+end of the prompt  which lowers the bottleneck. It 
+uses the last few tokens as a “vote” to find which 
+earlier tokens are important, keeps those tokens, and 
+discards the rest once the prompt has been processed   
+All of these methods are focused on reducing the cache 
+footprint but all of them rely on irreversibly discarding tokens 
+(hard eviction), which has a trade off between memory saving 
+over the information retention. 
+ 
+2.2 Cache Merging and Semantic Compression 
+To overcome this permanent loss of information inherent 
+which was happening in hard eviction, the recent research 
+explore cache merging and semantic compression, where 
+rather than completely evicting the non important tokens, 
+they are merged into the tokens which are kept, using 
+attention to determine its contribution that should be kept, 
+such that the whole context is not deleted completely. 
+● 
+CaM (Cache Merging)[7]: it takes information from 
+the tokens that are going to be removed and merges 
+it into the tokens that are kept, using the attention to 
+determine its context. This just compresses the 
+Value side keeping the Key side uncompressed. 
+● 
+D2O[8]: It uses an exponential moving average 
+(EMA) to adjust the compression thresholds instead 
+of using fixed thresholds. It also operates on both the 
+layer and token levels, merging keys and values via 
+cosine-similarity-weighted averages.  
+● 
+LOOK-M[9]: 
+It 
+is 
+designed 
+specifically 
+for 
+multimodal long context models where it gives more 
+influence to important or pivotal tokens rather than 
+treating all tokens equally.  
+● 
+MiniCache[10]: It follows a new approach merging 
+neighbouring Transformer layers as they must 
+contain redundant information.  
+● 
+CentroidKV[3]: This method is the closest to a 
+centroid-based compression design. It creates 
+clusters of  KV cache entries by similarity and 
+merges each cluster into a single centroid using 
+degree-weighted averaging, while keeping attention 
+sinks and recent tokens uncompressed.  
+The limitation for these merging methods is that collapsing 
+these non-contiguous and spatially separated tokens into a 
+single centroid fundamentally disrupts the spatial coordinate 
+system used by Rotary Positional Embeddings (RoPE) . 
+When tokens from different parts of the sequence are 
+combined, the model can lose track of where those tokens 
+originally appeared which affects its understanding of word 
+order and context leading to poor generation quality.  
+ 
+2.3 Quantization and Low-Rank Reductions  
+Quantization involves reducing the numerical precision of the 
+KV cache such that high precision numbers take up large 
+memory usage, whereas lower precision numbers take up 
+much smaller memory usage. 
+● 
+KIVI[11]: It implements an asymmetric 2-bit 
+quantization scheme. However, as not all parts of 
+KV cache behave in the same way and there can be 
+outliers it processes keys per channel and values per 
+token. It also maintains a full precision for the most 
+recent tokens. 
+● 
+GEAR[12]: It combines low bits with small 
+correction matrices to recover the information lost 
+due to compression. It also handles important 
+outliers by allowing it to achieve high compression 
+while keeping the quantization error minimal.  
+● 
+KVQuant[13]: It uses vector quantization to scale 
+LLM context to millions of tokens on a single GPU. 
+ 
+At the architectural level, strategies like Grouped-Query 
+Attention (GQA)[14] and Multi-Head Latent Attention 
+(MLA)[15] reduce the KV cache size significantly by 
+changing how key and value information is represented in the 
+model design. GQA allows sharing fewer KV heads by 
+multiple query heads and MLA uses a compact latent 
+representation for KV. These methods reduce the base cache 
+size from the beginning and hence can be combined with 
+other strategies to form better compression techniques. 
+ 
+2.4 Adaptive Budget Allocation  
+This method allocates the cache budget based on distributing 
+the space based on the needs between the model’s layers and 
+heads rather than uniformly distributing it. 
+● 
+PyramidKV[16]: It is based on the observation of 
+“pyramidal information funneling,” which states that 
+
+
+PAGE 4
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             67 
+the lower layers require more number of tokens as 
+they contain a broader context and the higher layers 
+require less as they focus on fewer important tokens. 
+● 
+PyramidInfer[17]: This takes the PyramidKV theory 
+further and says that the important tokens can 
+change while the model is generating and 
+dynamically updates the selected tokens. 
+● 
+Ada-KV[18] and DuoAttention[19]: These methods 
+go deeper and instead of allocating memory based 
+on each layer , they allocate memory based on each 
+individual's attention needs. 
+● 
+LKV[20]: It uses a learned approach where it 
+determines how to allocate the available KV cache 
+across attention heads and optimize the head budgets 
+and token selection. 
+ 
+2.5 Summary of the Research Gap 
+After reviewing all these approaches and identifying the gaps 
+across them, we propose the SR-KV framework which is 
+strategically built at the intersection of the idea of cheap 
+token scoring and semantic preserving merging:  
+● 
+Multi-Signal Scoring: It is based on the SnapKv 
+style prefill scoring mechanism where we combine a 
+cheap scoring technique with a parametrized 
+exponential decay for recency as it bypasses the 
+H2O’s expensive full sequence attention tracking.  
+● 
+Semantic Centroid Compression: As we observed 
+the gap in hard eviction of permanently deleting the 
+non-important tokens, SR-KV clusters the low 
+important keys and values and merges the similar 
+token such that the information is still preserved 
+using degree weighted centroids. 
+● 
+RoPE Alignment Evaluation: SR-KV addresses the 
+positional information lost when tokens from 
+different positions are merged. It tests different ways 
+of assigning RoPE positions to the merged tokens 
+and identifies the approach that best preserves the 
+model’s 
+understanding 
+of 
+token 
+order 
+and 
+relationships after compression.  
+ 
+To summarize how SR-KV relates to the methods discussed 
+above, Fig. 1 plots each family along two axes: how much 
+information from the pruned context is retained, and how 
+much implementation or runtime overhead the method 
+introduces. Eviction-based methods sit toward the plot's 
+lower-left, trading low overhead for the least retained context; 
+StreamingLLM lands lowest on both axes since it adds no 
+scoring cost but keeps nothing beyond a fixed window. The 
+merging cluster occupies the upper-middle band, where 
+retention improves but so does the compute spent computing 
+and updating centroids. SR-KV is placed at the upper-right 
+corner deliberately, not as a measured point, it marks the 
+region no reviewed method currently reaches, where retention 
+approaches merging's ceiling without inheriting the full 
+overhead cost that CentroidKV or Look-M carry. 
+ 
+ 
+Figure 1. Conceptual positioning of KV cache compression families by 
+information retention and implementation overhead, based on qualitative 
+synthesis of the reviewed literature. 
+ 
+3. Theory 
+ 
+3.1 Self-Attention and KV Cache 
+The transformer based LLMs generate tokens one at a time 
+while producing outputs, and each newly generated token is a 
+part of the input which goes in the next step. This happens 
+because of the attention mechanism wherein each token is 
+mapped to a set of three unique vectors i.e Query(Q), Key(K) 
+and Value(V). The important thing to note is that the key and 
+value vectors for these tokens do not change at any point in 
+time so there is no need to recompute this again and again as 
+this would become a complete waste of time. A data structure 
+called KV cache is instead used to store these vectors so that 
+they can be looked up simply in the future. This reduces the 
+time complexity of computation from O(T2) to O(T) while 
+adding a linear space complexity to store the KV cache. As 
+the number of tokens increases, the size of the KV cache will 
+increase linearly making it a bottleneck. 
+ 
+3.2 Non-Uniform Importance and Heavy-Hitters 
+The problem is that attention is not distributed in a symmetric 
+way across the tokens which means only a small subset of 
+tokens contribute to the majority of the context that is used in 
+the model’s output and most of the tokens have very little 
+impact on the outputs that are produced. This is because of 
+the softmax function used in attention mechanisms which 
+forces certain tokens to concentrate somewhere because they 
+are genuinely more important than others. 
+ 
+This non-uniformity is an important highlight because it 
+suggests that not only some part of the KV cache is important 
+and useful at any moment. Hence, if the most important 
+tokens can be identified, then the remaining can be either 
+discarded, compressed or approximated without harming the 
+outputs. This is the foundation of the cache compression 
+technique. 
+ 
+ 
+
+
+PAGE 5
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             68 
+3.3 Limitation of Hard Eviction 
+This approach scores every cached token by some criterion 
+and then permanently deletes those which are less than some 
+threshold that was chosen. This approach has far lesser 
+computations but there is a fundamental weakness i.e. it is 
+irreversible. Because once it is deleted we cannot undo the 
+operation, and if later that token is found relevant then we 
+would have no information about it and the output suffers. So 
+this approach gives rise to a different but viable approach: 
+instead of deleting the tokens, we can retain them in a 
+compressed form. 
+ 
+3.4 Merging and Centroid-Based Compression 
+The merging approach solves the irrevocable problem by 
+folding the information from unimportant tokens into the 
+surviving cache rather than just discarding them. An 
+important way of doing this is the centroid-based approach. 
+The tokens which are identified as low-important are grouped 
+together based on similarity and each group constitutes one 
+single vector, called a centroid. It is computed using the 
+weighted average of the key and value vectors within that 
+cluster. This drastically reduces the Key Value pairs while 
+preserving the lost information. 
+ 
+3.5 Dynamic Importance and Recency 
+A further refined approach recognizes that a token’s 
+importance is never fixed at the moment it is generated. It is 
+very possible that a token may appear irrelevant during the 
+immediate next step but it may become important at a later 
+point of time. Most methods make a one shot judgement and 
+never re-consider it, which is a very risky approach. 
+ 
+To solve this, a combination of two methods can be used: (1) 
+Attention based heavy hitter score, which estimates how 
+much attention a token has received over a period. (2) 
+Recency signal, which relies on the fact that the more 
+recently generated tokens are, more likely it is relevant to the 
+immediate continuation of the text. Rather than using a fixed 
+size sliding window representing recency, we can use a 
+smooth, continuously decaying function of how far back a 
+token’s position is relative to current position. Combination 
+of these allows the algorithm to retain the tokens that are 
+attention worthy or recent, instead of just relying on one. 
+ 
+3.6 Positional Encoding for Merged Tokens 
+RoPE [21] encodes position by rotating each token's query 
+and key vectors through an angle set by its index in the 
+sequence, so the dot product between two rotated vectors 
+reflects their relative offset rather than their absolute location. 
+Built into this is a one-to-one assumption: every cached key-
+value pair traces back to exactly one position. Centroid-based 
+merging breaks that assumption outright; a centroid built 
+from tokens at positions 12, 47, and 203, for instance, has no 
+single position it can honestly claim. 
+ 
+There is no agreed answer for what position such a centroid 
+should get. Methods surveyed in Section 2 have anchored it 
+to the earliest token in the cluster, the most recent, an 
+averaged index, or an entirely new position outside the 
+original sequence but these choices have not been tested 
+against each other under controlled conditions. Each carries a 
+different cost: anchoring early loses recency signal, anchoring 
+late overstates how current the merged content actually is, 
+and averaging can land on a position no real token occupied. 
+Because this choice directly shapes how RoPE reconstructs 
+relative distances downstream, getting it wrong can visibly 
+distort word order in generated text; yet the survey in Section 
+2 found it is usually made without justification. Determining 
+which anchoring strategy best preserves positional integrity 
+after compression is one of the two problems Section 4 
+addresses. 
+ 
+4. Proposed Methodology 
+ 
+This section describes the design of SR-KV, a caching 
+framework intended to combine cheap importance scoring, 
+semantic-aware merging, and explicit handling of positional 
+information for merged tokens. The framework’s three 
+components are presented in turn, followed by the evaluation 
+plan intended to validate them. 
+ 
+4.1 Overall Framework 
+SR-KV manages cache in three stages at each compression 
+step. First, every cached token is assigned an importance 
+score combining a windowed attention signal with a recency 
+term. Second a fixed budget of the highest scoring tokens is 
+retained outright, while the remainder is grouped by semantic 
+similarity and merged into a smaller number of centroids 
+rather than discarded. Third, each centroid is assigned a 
+position for the purpose of Rotary Positional Embeddings 
+(RoPE), chosen among several candidate strategies. This 
+design is intended to retain more information than hard 
+eviction while giving explicit treatment to the positional 
+ambiguity that arises under merging, discussed in Section 3.6. 
+ 
+4.2 Multi Signal Importance Scoring 
+Token importance is defined as a weighted combination of an 
+attention based heavy hitter signal and a recency term: 
+ 
+𝑖𝑚𝑝𝑖= 𝛼∗𝑎𝑡𝑡𝑛_𝑠𝑐𝑜𝑟𝑒𝑖+ 𝛽∗𝑟𝑒𝑐𝑒𝑛𝑐𝑦_𝑑𝑒𝑐𝑎𝑦𝑖                (2) 
+ 
+attn_scorei follows a SnapKV style formulation, the attention 
+mass a trailing window of recent query positions assigned to 
+cached position i which keeps scoring cheap by avoiding full 
+sequence length attention tracking that makes approaches like 
+H2O [2] expensive at long context lengths. Setting β to zero 
+recovers a purely attention based score isolating the 
+contribution of recency during evaluation. This additive 
+formulation is chosen over multiplicative formulation because 
+a token can survive on attention alone, multiplying the two 
+would zero out tokens which were not favoured by recency. 
+ 
+4.3 Semantic Centroid Compression 
+Tokens below the retention budget are grouped into a fixed 
+number of clusters by cosine similarity between key vectors 
+and each cluster is collapsed into a single centroid computed 
+as an importance weighted average instead of  simple average 
+of its members, so high scoring tokens dominate the resulting 
+representation. Cluster count remains fixed rather than 
+threshold based since a data dependent count would produce 
+
+
+PAGE 6
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             69 
+caches of uneven lengths across layers and complicate 
+batched attention. Here we use Cosine instead of Euclidean 
+primarily because of how attention mechanisms use dot 
+products and not spatial distance. 
+ 
+4.4 RoPE Aware Position Assignment 
+Because RoPE rotates each key by an angle linear in position 
+moving a key from p to p’ is a rotation by p’ - p: 
+ 
+𝑅(𝑝′) = 𝑅(𝑝′ −𝑝) ⋅𝑅(𝑝)        
+ 
+ 
+        (3) 
+ 
+Merging is handled by undoing each member key’s rotation 
+to a position free representation, computing centroid there 
+and then rotating the result to a target position p’. Three 
+candidate strategies for choosing p’ are considered: the 
+cluster's most recent position, its earliest and importance 
+weighted mean, each trading off differently between recency 
+and positional accuracy. This approach is exact for standard 
+and linear scaled RoPE but does not extend to length 
+dependent scaling schemes, which is treated as out of scope. 
+Averaging happens before rotation specifically because this 
+process is not commutative and hence must follow this order 
+to produce a well defined centroid. 
+ 
+4.5 Evaluation Plan 
+SR-KV is intended to be evaluated on needle-in-a-haystack 
+(NIAH) retrieval and long context question answering to test 
+whether 
+compressed 
+information 
+remains 
+retrievable, 
+alongside a multiple choice diagnostic designed so the 
+required fact is restated redundantly and non locally, since 
+exact match metrics cannot credit information that survives 
+merging in a non literal form. Perplexity over held out long 
+form text will serve as a task agnostic degradation measure. 
+Planned comparisons include StreamingLLM [1] and 
+SnapKV [6] ; H2O [2] is excluded from direct comparison 
+due to its prefill memory cost and will instead be referenced 
+from published results. 
+ 
+4.6 Novelty and Advantages 
+Relative to the methods surveyed in Section 2, SR-KV 
+combines three elements existing work addresses only 
+separately: cheap window based scoring in place of full 
+attention tracking, importance weights rather than uniform 
+centroid merging and explicit compared rather than assumed, 
+RoPE position assignment for merged tokens without 
+requiring any modifications to the underlying model’s 
+weights.Efficiency and compression concerns of this kind 
+extend beyond text generation comparable trade-offs appear 
+in transformer-based diagnostic systems [22] and multi-task 
+recommendation architectures [23], suggesting the underlying 
+design questions are not unique to language models alone.  
+ 
+5. Results and Discussion 
+ 
+This paper’s contribution is the design of SR-KV rather than 
+a trained and benchmarked implementation; this section does 
+not report experimental results for SR-KV itself, no accuracy, 
+retention or memory figures are claimed for it at this stage. 
+Instead, the section discusses the reviewed literature 
+comparatively, using it to justify the design decisions made in 
+Section 4. 
+ 
+Table 1. Comparative Summary of KV Cache Management Strategies 
+reviewed in Section 2. 
+Ref
+. 
+Method 
+Category 
+Reported 
+Strength 
+Primary 
+Limitation 
+[1] 
+StreamingLL
+M  
+Hard 
+Eviction 
+Bounded 
+memory, 
+unlimited 
+generation 
+length 
+Mid-
+sequence 
+context 
+permanently 
+discarded 
+[2] 
+H2O  
+Hard 
+Eviction 
+Formal 
+submodular 
+treatment 
+of eviction 
+Full attention 
+matrix 
+materialized 
+at prefill 
+[6] 
+SnapKV  
+Hard 
+Eviction 
+Cheap 
+observation 
+window 
+scoring 
+Discarded 
+tokens 
+unrecoverabl
+e 
+[3] 
+CentroidKV 
+Merging/ 
+Centroid 
+Degree 
+weighted 
+clustering 
+preserving 
+partial 
+context 
+Disrupts 
+RoPE 
+positional 
+structure 
+[7] 
+CaM 
+Merging/ 
+Centroid 
+Attention 
+weighted 
+merge into 
+retained 
+tokens 
+Only the 
+value side is 
+compressed 
+[8] 
+D2O 
+Merging/ 
+Centroid 
+EMA 
+adaptive 
+thresholds 
+(layer and 
+token level) 
+Threshold 
+adaptation 
+adds runtime 
+overhead 
+[11] 
+KIVI 
+Quantizatio
+n 
+Token 
+aware 2-bit 
+quantizatio
+n 
+Independent 
+of eviction/ 
+merging 
+trade-offs 
+[13] 
+KVQuant 
+Quantizatio
+n 
+Scales 
+context to 
+millions of 
+tokens 
+Error 
+compounds 
+if stacked 
+with other 
+methods 
+[16] 
+PyramidKV 
+Budget 
+Allocation 
+Empirical 
+layer 
+budget 
+Fixed 
+Allocation 
+[18] 
+Ada-KV 
+Budget 
+Allocation 
+Per head 
+budgeting 
+Added 
+complexity 
+ 
+StreamingLLM [1] set the template that most later eviction 
+work still follows: keep a handful of sink tokens plus a 
+sliding window, discard everything else. It works well but the 
+discard tokens are gone for good. If something mid sequence 
+turns out to be important, there is no way back. H2O [2] and 
+SnapKV [6] both try to be smarter about what gets kept, 
+scoring tokens instead of relying on position alone, but this 
+doesn't change the underlying trade-off, just changes the 
+algorithm deciding what stays and what gets discarded. 
+ 
+Merging methods keep more of the discarded information 
+around, in compressed form, which is the whole appeal of 
+CentroidKV [3], CaM[7] and D2O[8]. The cost shows up 
+
+
+PAGE 7
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             70 
+somewhere else. All three collapse tokens from different 
+positions into one representation and none of them try to 
+maintain the positional encoding. CentroidKV keeps sink and 
+recent tokens uncompressed specifically to find a workaround 
+and side step the problem rather than solve it, and CaM only 
+compresses the Value side for similar reasons. 
+ 
+Quantization [11][13] and budget allocation [16][18] are 
+doing something different, reducing numerical precision or 
+redistributing a fixed budget across layers and heads and both 
+are compatible in principle with either eviction or merging. 
+Neither addresses what happens to a token’s content once it’s 
+been evicted or merged, which is the axis this survey is 
+concerned with. 
+ 
+None of the ten methods in Table 1 combine cheap window 
+based scoring with merging that preserves information and 
+treats the resulting RoPE misalignment as something to be 
+tested. This combination is what Section 4 proposes. Whether 
+it actually closes the gap is an empirical question this survey 
+does not answer, it would require testing centroid merged 
+output on tasks that credit information surviving in non literal 
+form, since the retrieval style benchmarks used across most of 
+the reviewed work are not built to do that. Two problems, 
+solved separately across these methods; eviction loses 
+information and merging loses position, that’s the gap SR-KV 
+aims to solve. 
+ 
+6. Conclusion and Future Scope 
+ 
+This paper surveyed post-hoc strategies for managing KV 
+Cache memory in large language models. The survey covered 
+hard eviction, cache merging and semantic compression, 
+quantization and adaptive budget allocation. A consistent 
+pattern emerged across the reviewed literature. Eviction 
+bounds memory reliably but throws away context for good, 
+while merging keeps that context around but disrupts the 
+structure RoPE relies on. None of the surveyed methods treat 
+the disruption as something worth testing. This drawback is 
+quietly ignored or gets built around. 
+ 
+SR-KV is proposed to close that gap. It scores tokens using a 
+cheap attention and recency signal, merges low-scoring 
+tokens into importance weighted centroids rather than 
+discarding them and treats the resulting position assignment 
+as a design decision to be compared rather than assumed. 
+None of the three pieces is new on its own, keeping all three 
+together with the RoPE question addressed is the gap this 
+survey is targeting. 
+ 
+SR-KV has not been implemented or benchmarked at the 
+time of writing. The comparison is built entirely from the 
+reviewed literature, and its purpose is to motivate the design 
+not to stand in for results the design does not have. What is to 
+be done next is as follows, implement SR-KV, run it against 
+eviction baselines like StreamingLLM and SnapKV on long 
+context retrieval and question answering, and test whether 
+centroid merged content can still be useful on tasks that don’t 
+require it to survive verbatim. The three RoPE position 
+assignment strategies need to be compared directly rather 
+than left as open candidates, and the recency term’s actual 
+contribution needs isolating through ablation before any 
+claim about SR-KV’s effectiveness can be made. 
+ 
+Author’s statements   
+Disclosures- The authors declare that there are no financial, 
+personal, or institutional conflicts that could have influenced 
+the results or interpretation of this study. 
+  
+Acknowledgements- The authors are grateful to the 
+Department of Computer Science and Engineering, VJTI, 
+Mumbai, for the resources and infrastructure provided to 
+carry out this literature review, and to the reviewers for their 
+valuable comments. 
+  
+Funding Source- This review received no external funding. 
+  
+Authors' Contributions- Chaitra Samant led the literature 
+search and drafting of Sections 1 and did preliminary study. 
+Kevin Shah contributed Sections 3 and 5. Dhruv Panchal 
+contributed Section 2 and the positioning discussion. Vidhi 
+Rohira contributed Sections 4 and drafting of paper abstracts. 
+Pramila M. Chawan supervised the review, provided 
+technical guidance, and reviewed the manuscript. All authors 
+reviewed, edited, and approved the final version of the 
+manuscript. 
+  
+Conflict of Interest- The authors declare that they have no 
+conflict of interest. 
+  
+Data Availability- This is a literature review; no new dataset 
+was generated. All surveyed papers are cited in the 
+References section and are publicly available via their 
+respective publishers or arXiv. 
+ 
+Study Limitation- This is a survey and SR-KV has not been 
+experimentally implemented or validated. All claims are 
+based on the literature discussed in Section 5. 
+ 
+References 
+ 
+[1] G. Xiao, Y. Tian, B. Chen, S. Han, and M. Lewis, “Efficient 
+streaming language models with attention sinks,” in Proc. Int. 
+Conf. Learn. Represent. (ICLR), 2024. 
+[2] Z. Zhang, Y. Sheng, T. Zhou, T. Chen, L. Zheng, R. Cai, Z. Song, Y. 
+Tian, C. Ré, C. Barrett, Z. Wang, and B. Chen, “H2O: Heavy-hitter 
+oracle for efficient generative inference of large language models,” 
+in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 36, pp. 34661–
+34710, 2023. 
+[3] J. Hu, S. Wang, Y. He, P. Gong, J. Yi, J. Zhang, Y. Bai, R. Chen, G. 
+Zhang, C. Li, and K. Yuan, “CentroidKV: Efficient long-context 
+LLM inference via KV cache clustering,” arXiv preprint 
+arXiv:2506.11418, 2025. 
+[4] Z. Liu, A. Desai, F. Liao, W. Wang, V. Xie, Z. Xu, A. Kyrillidis, and 
+A. Shrivastava, “Scissorhands: Exploiting the persistence of 
+importance hypothesis for LLM KV cache compression at test 
+time,” in Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 36, pp. 
+52342–52364, 2023. 
+[5] M. Oren, M. Hassid, Y. Adi, and R. Schwartz, “Transformers are 
+multi-state RNNs,” in Proc. Conf. Empirical Methods Nat. Lang. 
+Process. (EMNLP), 2024. 
+
+
+PAGE 8
+International Journal of Computer Sciences and Engineering                                                                           Vol.14(9), Sept 2026 
+© 2026, IJCSE All Rights Reserved                                                                                                                                             71 
+[6] Y. Li, Y. Huang, B. Yang, B. Venkitesh, A. Locatelli, H. Ye, T. Cai, 
+P. Lewis, and D. Chen, “SnapKV: LLM knows what you are 
+looking for before generation,” in Adv. Neural Inf. Process. Syst. 
+(NeurIPS), vol. 37, pp. 22947–22970, 2024. 
+[7] Y. Zhang, Y. Du, G. Luo, Y. Zhong, Z. Zhang, S. Liu, and R. Ji, 
+“CaM: Cache merging for memory-efficient LLMs inference,” in 
+Proc. Int. Conf. Mach. Learn. (ICML), 2024. 
+[8] Z. Wan, X. Wu, Y. Zhang, Y. Xin, C. Tao, Z. Zhu, X. Wang, S. Luo, 
+J. Xiong, and M. Zhang, “D2O: Dynamic discriminative operations 
+for efficient long-context inference of large language models,” in 
+Proc. Int. Conf. Learn. Represent. (ICLR), 2025. 
+[9] Z. Wan, Z. Wu, C. Liu, J. Huang, Z. Zhu, P. Jin, L. Wang, and L. 
+Yuan, “LOOK-M: Look-once optimization in KV cache for 
+efficient multimodal long-context inference,” in Findings Assoc. 
+Comput. Linguist.: EMNLP 2024, pp. 4065–4078, 2024. 
+[10] A. Liu, J. Liu, Z. Pan, Y. He, G. Haffari, and B. Zhuang, 
+“MiniCache: KV cache compression in depth dimension for large 
+language models,” in Adv. Neural Inf. Process. Syst. (NeurIPS), 
+vol. 37, 2024. 
+[11] Z. Liu, J. Yuan, H. Jin, S. Zhong, Z. Xu, V. Braverman, B. Chen, 
+and X. Hu, “KIVI: A tuning-free asymmetric 2bit quantization for 
+KV cache,” in Proc. Int. Conf. Mach. Learn. (ICML), 2024. 
+[12] H. Kang, Q. Zhang, S. Kundu, G. Jeong, Z. Liu, T. Krishna, and T. 
+Zhao, “GEAR: An efficient error reduction framework for KV 
+cache compression in LLM inference,” in Proc. 4th NeurIPS 
+Efficient Nat. Lang. Speech Process. Workshop, PMLR, vol. 262, 
+pp. 305–321, 2024. 
+[13] C. Hooper, S. Kim, H. Mohammadzadeh, M. W. Mahoney, Y. S. 
+Shao, K. Keutzer, and A. Gholami, “KVQuant: Towards 10 million 
+context length LLM inference with KV cache quantization,” in 
+Adv. Neural Inf. Process. Syst. (NeurIPS), vol. 37, 2024. 
+[14] J. Ainslie, J. Lee-Thorp, M. de Jong, Y. Zemlyanskiy, F. Lebrón, 
+and S. Sanghai, “GQA: Training generalized multi-query 
+transformer models from multi-head checkpoints,” in Proc. Conf. 
+Empirical Methods Nat. Lang. Process. (EMNLP), 2023. 
+[15] A. Liu, B. Feng, B. Wang, B. Wang, B. Liu, C. Zhao, C. Deng, C. 
+Ruan, D. Dai, D. Guo, et al., “DeepSeek-V2: A strong, economical, 
+and efficient mixture-of-experts language model,” arXiv preprint 
+arXiv:2405.04434, 2024. 
+[16] Z. Cai, Y. Zhang, B. Gao, Y. Liu, T. Liu, K. Lu, W. Xiong, Y. 
+Dong, B. Chang, J. Hu, and W. Xiao, “PyramidKV: Dynamic KV 
+cache compression based on pyramidal information funneling,” in 
+Proc. Conf. Lang. Model. (COLM), 2025. 
+[17] D. Yang, X. Han, Y. Gao, Y. Hu, S. Zhang, and H. Zhao, 
+“PyramidInfer: Pyramid KV cache compression for high-
+throughput LLM inference,” in Findings Assoc. Comput. Linguist.: 
+ACL 2024, pp. 3258–3270, 2024. 
+[18] Y. Feng, J. Lv, Y. Cao, X. Xie, and S. K. Zhou, “Ada-KV: 
+Optimizing KV cache eviction by adaptive budget allocation for 
+efficient LLM inference,” in Adv. Neural Inf. Process. Syst. 
+(NeurIPS), 2025. 
+[19] G. Xiao, J. Tang, J. Zuo, J. Guo, S. Yang, H. Tang, Y. Fu, and S. 
+Han, “DuoAttention: Efficient long-context LLM inference with 
+retrieval and streaming heads,” in Proc. Int. Conf. Learn. 
+Represent. (ICLR), 2025. 
+[20] E. Zhou, Y. Hao, C. Wang, R. Zhang, D. Huang, J. Guo, X. Hu, Z. 
+Du, Q. Guo, and Y. Chen, “LKV: End-to-end learning of head-wise 
+budgets and token selection for LLM KV cache eviction,” arXiv 
+preprint arXiv:2605.06676, 2026. 
+[21] J. Su, M. Ahmed, Y. Lu, S. Pan, B. Wen, and Y. Liu, “RoFormer: 
+Enhanced 
+transformer 
+with 
+rotary 
+position 
+embedding,” 
+Neurocomputing, vol. 568, Art. no. 127063, 2024. 
+[22] L. Vemavarapu and C. S. Sanaboina, “Maria-X: A multimodal 
+transformer aware of missing data for reliable diagnosis and 
+prognosis of Alzheimer's disease,” Int. J. Comput. Sci. Eng., vol. 
+14, no. 8, pp. 29–38, 2026. 
+[23] A. Tallur and A. Batra, “Multi-task deep learning for joint rating 
+prediction 
+and 
+sentiment 
+classification 
+in 
+e-commerce 
+recommendation systems,” Int. J. Comput. Sci. Eng., vol. 14, no. 8, 
+pp. 22–28, 2026. 
+AUTHORS PROFILE  
+Prof. Pramila M. Chawan is an 
+Associate Professor in the Department of 
+Computer 
+Engineering 
+at 
+Veermata 
+Jijabai Technological Institute (VJTI), 
+Mumbai. She holds both B.E. and M.E. 
+degrees in Computer Engineering from 
+VJTI. With over 32 years of academic 
+experience, she has supervised 100+ 
+M.Tech and 150+ B.Tech projects and authored more than 
+181 research 
+papers 
+in 
+peer-reviewed 
+journals 
+and 
+international conferences. She has contributed to the 
+organization of six faculty development programmes and 29 
+international conferences and serves as a consulting editor for 
+nine international research journals. She has also received the 
+Innovative & Dedicated Educationalist Award in Computer 
+Engineering and IT from SIESRP, Chennai. 
+ 
+ 
+Chaitra Samant Final Year B.Tech 
+Computer Engineering Student, Dept. of 
+CE and IT, VJTI, Mumbai, Maharashtra, 
+India. 
+ 
+ 
+ 
+ 
+ 
+ 
+Dhruv Panchal Final Year B.Tech 
+Computer Engineering Student, Dept. of 
+CE and IT, VJTI, Mumbai, Maharashtra, 
+India. 
+ 
+ 
+ 
+ 
+ 
+ 
+Kevin Shah Final Year B.Tech Computer 
+Engineering Student, Dept. of CE and IT, 
+VJTI, Mumbai, Maharashtra, India. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Vidhi 
+Rohira 
+Final 
+Year 
+B.Tech 
+Computer Engineering Student, Dept. of 
+CE and IT, VJTI, Mumbai, Maharashtra, 
+India. 

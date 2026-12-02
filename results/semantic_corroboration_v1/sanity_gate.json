@@ -1,0 +1,13 @@
+{
+  "pass": false,
+  "budgets": [
+    0.3,
+    0.4
+  ],
+  "full_accuracy": 0.6,
+  "full_by_variant": {
+    "asset_owner": 0.6,
+    "handling_rule": 0.6
+  },
+  "records": 90
+}

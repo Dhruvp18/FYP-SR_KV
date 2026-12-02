@@ -1,0 +1,532 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:43,  3.24it/s]Loading weights:  22%|██▏       | 76/338 [00:00<00:01, 230.54it/s]Loading weights:  34%|███▍      | 116/338 [00:00<00:00, 267.30it/s]Loading weights:  47%|████▋     | 159/338 [00:00<00:00, 298.25it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 316.46it/s]Loading weights:  69%|██████▉   | 234/338 [00:00<00:00, 316.16it/s]Loading weights:  80%|███████▉  | 269/338 [00:00<00:00, 320.97it/s]Loading weights:  90%|█████████ | 305/338 [00:01<00:00, 328.31it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 291.85it/s]
+[pilot] 5/1650 answers; full b=1.0; elapsed=15.5s
+[pilot] 10/1650 answers; full b=1.0; elapsed=31.6s
+[pilot] 15/1650 answers; full b=1.0; elapsed=48.0s
+[pilot] 20/1650 answers; full b=1.0; elapsed=63.5s
+[pilot] 25/1650 answers; full b=1.0; elapsed=78.9s
+[pilot] 30/1650 answers; full b=1.0; elapsed=94.4s
+[pilot] 35/1650 answers; full b=1.0; elapsed=110.4s
+[pilot] 40/1650 answers; full b=1.0; elapsed=126.1s
+[pilot] 45/1650 answers; full b=1.0; elapsed=141.5s
+[pilot] 50/1650 answers; full b=1.0; elapsed=156.9s
+[pilot] 55/1650 answers; full b=1.0; elapsed=172.6s
+[pilot] 60/1650 answers; full b=1.0; elapsed=188.3s
+[pilot] 65/1650 answers; full b=1.0; elapsed=204.1s
+[pilot] 70/1650 answers; full b=1.0; elapsed=219.5s
+[pilot] 75/1650 answers; full b=1.0; elapsed=235.1s
+[pilot] 80/1650 answers; full b=1.0; elapsed=250.6s
+[pilot] 85/1650 answers; full b=1.0; elapsed=266.4s
+[pilot] 90/1650 answers; full b=1.0; elapsed=282.0s
+[pilot] 95/1650 answers; full b=1.0; elapsed=297.5s
+[pilot] 100/1650 answers; full b=1.0; elapsed=313.0s
+[pilot] 105/1650 answers; full b=1.0; elapsed=328.6s
+[pilot] 110/1650 answers; full b=1.0; elapsed=344.3s
+[pilot] 115/1650 answers; full b=1.0; elapsed=359.9s
+[pilot] 120/1650 answers; full b=1.0; elapsed=375.5s
+[pilot] 125/1650 answers; full b=1.0; elapsed=391.2s
+[pilot] 130/1650 answers; full b=1.0; elapsed=407.0s
+[pilot] 135/1650 answers; full b=1.0; elapsed=422.7s
+[pilot] 140/1650 answers; full b=1.0; elapsed=438.4s
+[pilot] 145/1650 answers; full b=1.0; elapsed=453.9s
+[pilot] 150/1650 answers; full b=1.0; elapsed=469.5s
+[pilot] 155/1650 answers; streaming_llm b=0.3; elapsed=485.3s
+[pilot] 160/1650 answers; streaming_llm b=0.3; elapsed=501.0s
+[pilot] 165/1650 answers; streaming_llm b=0.3; elapsed=516.9s
+[pilot] 170/1650 answers; streaming_llm b=0.3; elapsed=532.9s
+[pilot] 175/1650 answers; streaming_llm b=0.3; elapsed=548.8s
+[pilot] 180/1650 answers; streaming_llm b=0.3; elapsed=564.6s
+[pilot] 185/1650 answers; streaming_llm b=0.3; elapsed=580.3s
+[pilot] 190/1650 answers; streaming_llm b=0.3; elapsed=596.1s
+[pilot] 195/1650 answers; streaming_llm b=0.3; elapsed=611.7s
+[pilot] 200/1650 answers; streaming_llm b=0.3; elapsed=627.5s
+[pilot] 205/1650 answers; streaming_llm b=0.3; elapsed=643.4s
+[pilot] 210/1650 answers; streaming_llm b=0.3; elapsed=659.2s
+[pilot] 215/1650 answers; streaming_llm b=0.3; elapsed=675.2s
+[pilot] 220/1650 answers; streaming_llm b=0.3; elapsed=691.0s
+[pilot] 225/1650 answers; streaming_llm b=0.3; elapsed=706.8s
+[pilot] 230/1650 answers; streaming_llm b=0.3; elapsed=722.5s
+[pilot] 235/1650 answers; streaming_llm b=0.3; elapsed=738.2s
+[pilot] 240/1650 answers; streaming_llm b=0.3; elapsed=754.0s
+[pilot] 245/1650 answers; streaming_llm b=0.3; elapsed=769.8s
+[pilot] 250/1650 answers; streaming_llm b=0.3; elapsed=785.7s
+[pilot] 255/1650 answers; streaming_llm b=0.3; elapsed=801.3s
+[pilot] 260/1650 answers; streaming_llm b=0.3; elapsed=817.3s
+[pilot] 265/1650 answers; streaming_llm b=0.3; elapsed=833.0s
+[pilot] 270/1650 answers; streaming_llm b=0.3; elapsed=848.8s
+[pilot] 275/1650 answers; streaming_llm b=0.3; elapsed=864.7s
+[pilot] 280/1650 answers; streaming_llm b=0.3; elapsed=880.5s
+[pilot] 285/1650 answers; streaming_llm b=0.3; elapsed=896.4s
+[pilot] 290/1650 answers; streaming_llm b=0.3; elapsed=912.3s
+[pilot] 295/1650 answers; streaming_llm b=0.3; elapsed=928.2s
+[pilot] 300/1650 answers; streaming_llm b=0.3; elapsed=944.0s
+[pilot] 305/1650 answers; streaming_llm b=0.4; elapsed=960.2s
+[pilot] 310/1650 answers; streaming_llm b=0.4; elapsed=976.3s
+[pilot] 315/1650 answers; streaming_llm b=0.4; elapsed=992.4s
+[pilot] 320/1650 answers; streaming_llm b=0.4; elapsed=1008.5s
+[pilot] 325/1650 answers; streaming_llm b=0.4; elapsed=1024.5s
+[pilot] 330/1650 answers; streaming_llm b=0.4; elapsed=1040.3s
+[pilot] 335/1650 answers; streaming_llm b=0.4; elapsed=1056.3s
+[pilot] 340/1650 answers; streaming_llm b=0.4; elapsed=1072.2s
+[pilot] 345/1650 answers; streaming_llm b=0.4; elapsed=1088.0s
+[pilot] 350/1650 answers; streaming_llm b=0.4; elapsed=1103.7s
+[pilot] 355/1650 answers; streaming_llm b=0.4; elapsed=1119.6s
+[pilot] 360/1650 answers; streaming_llm b=0.4; elapsed=1135.5s
+[pilot] 365/1650 answers; streaming_llm b=0.4; elapsed=1151.6s
+[pilot] 370/1650 answers; streaming_llm b=0.4; elapsed=1167.5s
+[pilot] 375/1650 answers; streaming_llm b=0.4; elapsed=1183.5s
+[pilot] 380/1650 answers; streaming_llm b=0.4; elapsed=1199.4s
+[pilot] 385/1650 answers; streaming_llm b=0.4; elapsed=1215.4s
+[pilot] 390/1650 answers; streaming_llm b=0.4; elapsed=1231.3s
+[pilot] 395/1650 answers; streaming_llm b=0.4; elapsed=1247.3s
+[pilot] 400/1650 answers; streaming_llm b=0.4; elapsed=1263.2s
+[pilot] 405/1650 answers; streaming_llm b=0.4; elapsed=1279.3s
+[pilot] 410/1650 answers; streaming_llm b=0.4; elapsed=1295.3s
+[pilot] 415/1650 answers; streaming_llm b=0.4; elapsed=1311.2s
+[pilot] 420/1650 answers; streaming_llm b=0.4; elapsed=1327.1s
+[pilot] 425/1650 answers; streaming_llm b=0.4; elapsed=1343.2s
+[pilot] 430/1650 answers; streaming_llm b=0.4; elapsed=1359.3s
+[pilot] 435/1650 answers; streaming_llm b=0.4; elapsed=1375.3s
+[pilot] 440/1650 answers; streaming_llm b=0.4; elapsed=1391.4s
+[pilot] 445/1650 answers; streaming_llm b=0.4; elapsed=1407.3s
+[pilot] 450/1650 answers; streaming_llm b=0.4; elapsed=1423.3s
+[pilot] 455/1650 answers; snapkv_unified b=0.3; elapsed=1440.2s
+[pilot] 460/1650 answers; snapkv_unified b=0.3; elapsed=1456.7s
+[pilot] 465/1650 answers; snapkv_unified b=0.3; elapsed=1473.5s
+[pilot] 470/1650 answers; snapkv_unified b=0.3; elapsed=1490.4s
+[pilot] 475/1650 answers; snapkv_unified b=0.3; elapsed=1507.3s
+[pilot] 480/1650 answers; snapkv_unified b=0.3; elapsed=1524.0s
+[pilot] 485/1650 answers; snapkv_unified b=0.3; elapsed=1540.5s
+[pilot] 490/1650 answers; snapkv_unified b=0.3; elapsed=1557.1s
+[pilot] 495/1650 answers; snapkv_unified b=0.3; elapsed=1573.6s
+[pilot] 500/1650 answers; snapkv_unified b=0.3; elapsed=1590.3s
+[pilot] 505/1650 answers; snapkv_unified b=0.3; elapsed=1606.9s
+[pilot] 510/1650 answers; snapkv_unified b=0.3; elapsed=1623.6s
+[pilot] 515/1650 answers; snapkv_unified b=0.3; elapsed=1640.4s
+[pilot] 520/1650 answers; snapkv_unified b=0.3; elapsed=1656.9s
+[pilot] 525/1650 answers; snapkv_unified b=0.3; elapsed=1673.7s
+[pilot] 530/1650 answers; snapkv_unified b=0.3; elapsed=1690.4s
+[pilot] 535/1650 answers; snapkv_unified b=0.3; elapsed=1707.2s
+[pilot] 540/1650 answers; snapkv_unified b=0.3; elapsed=1723.8s
+[pilot] 545/1650 answers; snapkv_unified b=0.3; elapsed=1740.4s
+[pilot] 550/1650 answers; snapkv_unified b=0.3; elapsed=1757.0s
+[pilot] 555/1650 answers; snapkv_unified b=0.3; elapsed=1773.6s
+[pilot] 560/1650 answers; snapkv_unified b=0.3; elapsed=1790.3s
+[pilot] 565/1650 answers; snapkv_unified b=0.3; elapsed=1806.8s
+[pilot] 570/1650 answers; snapkv_unified b=0.3; elapsed=1823.4s
+[pilot] 575/1650 answers; snapkv_unified b=0.3; elapsed=1840.2s
+[pilot] 580/1650 answers; snapkv_unified b=0.3; elapsed=1856.9s
+[pilot] 585/1650 answers; snapkv_unified b=0.3; elapsed=1873.6s
+[pilot] 590/1650 answers; snapkv_unified b=0.3; elapsed=1890.4s
+[pilot] 595/1650 answers; snapkv_unified b=0.3; elapsed=1907.0s
+[pilot] 600/1650 answers; snapkv_unified b=0.3; elapsed=1923.6s
+[pilot] 605/1650 answers; snapkv_unified b=0.4; elapsed=1940.4s
+[pilot] 610/1650 answers; snapkv_unified b=0.4; elapsed=1957.1s
+[pilot] 615/1650 answers; snapkv_unified b=0.4; elapsed=1973.9s
+[pilot] 620/1650 answers; snapkv_unified b=0.4; elapsed=1990.7s
+[pilot] 625/1650 answers; snapkv_unified b=0.4; elapsed=2007.5s
+[pilot] 630/1650 answers; snapkv_unified b=0.4; elapsed=2024.3s
+[pilot] 635/1650 answers; snapkv_unified b=0.4; elapsed=2040.8s
+[pilot] 640/1650 answers; snapkv_unified b=0.4; elapsed=2057.3s
+[pilot] 645/1650 answers; snapkv_unified b=0.4; elapsed=2073.9s
+[pilot] 650/1650 answers; snapkv_unified b=0.4; elapsed=2090.6s
+[pilot] 655/1650 answers; snapkv_unified b=0.4; elapsed=2107.3s
+[pilot] 660/1650 answers; snapkv_unified b=0.4; elapsed=2123.9s
+[pilot] 665/1650 answers; snapkv_unified b=0.4; elapsed=2140.7s
+[pilot] 670/1650 answers; snapkv_unified b=0.4; elapsed=2157.3s
+[pilot] 675/1650 answers; snapkv_unified b=0.4; elapsed=2174.1s
+[pilot] 680/1650 answers; snapkv_unified b=0.4; elapsed=2190.6s
+[pilot] 685/1650 answers; snapkv_unified b=0.4; elapsed=2207.5s
+[pilot] 690/1650 answers; snapkv_unified b=0.4; elapsed=2224.1s
+[pilot] 695/1650 answers; snapkv_unified b=0.4; elapsed=2240.6s
+[pilot] 700/1650 answers; snapkv_unified b=0.4; elapsed=2257.2s
+[pilot] 705/1650 answers; snapkv_unified b=0.4; elapsed=2273.8s
+[pilot] 710/1650 answers; snapkv_unified b=0.4; elapsed=2290.5s
+[pilot] 715/1650 answers; snapkv_unified b=0.4; elapsed=2307.1s
+[pilot] 720/1650 answers; snapkv_unified b=0.4; elapsed=2323.7s
+[pilot] 725/1650 answers; snapkv_unified b=0.4; elapsed=2340.4s
+[pilot] 730/1650 answers; snapkv_unified b=0.4; elapsed=2357.1s
+[pilot] 735/1650 answers; snapkv_unified b=0.4; elapsed=2373.8s
+[pilot] 740/1650 answers; snapkv_unified b=0.4; elapsed=2390.7s
+[pilot] 745/1650 answers; snapkv_unified b=0.4; elapsed=2407.2s
+[pilot] 750/1650 answers; snapkv_unified b=0.4; elapsed=2423.8s
+[pilot] 755/1650 answers; recency_hard_evict b=0.3; elapsed=2440.6s
+[pilot] 760/1650 answers; recency_hard_evict b=0.3; elapsed=2457.1s
+[pilot] 765/1650 answers; recency_hard_evict b=0.3; elapsed=2473.8s
+[pilot] 770/1650 answers; recency_hard_evict b=0.3; elapsed=2490.6s
+[pilot] 775/1650 answers; recency_hard_evict b=0.3; elapsed=2507.4s
+[pilot] 780/1650 answers; recency_hard_evict b=0.3; elapsed=2524.1s
+[pilot] 785/1650 answers; recency_hard_evict b=0.3; elapsed=2540.7s
+[pilot] 790/1650 answers; recency_hard_evict b=0.3; elapsed=2557.2s
+[pilot] 795/1650 answers; recency_hard_evict b=0.3; elapsed=2573.8s
+[pilot] 800/1650 answers; recency_hard_evict b=0.3; elapsed=2590.5s
+[pilot] 805/1650 answers; recency_hard_evict b=0.3; elapsed=2607.1s
+[pilot] 810/1650 answers; recency_hard_evict b=0.3; elapsed=2623.9s
+[pilot] 815/1650 answers; recency_hard_evict b=0.3; elapsed=2640.7s
+[pilot] 820/1650 answers; recency_hard_evict b=0.3; elapsed=2657.4s
+[pilot] 825/1650 answers; recency_hard_evict b=0.3; elapsed=2674.1s
+[pilot] 830/1650 answers; recency_hard_evict b=0.3; elapsed=2690.8s
+[pilot] 835/1650 answers; recency_hard_evict b=0.3; elapsed=2707.5s
+[pilot] 840/1650 answers; recency_hard_evict b=0.3; elapsed=2724.1s
+[pilot] 845/1650 answers; recency_hard_evict b=0.3; elapsed=2740.6s
+[pilot] 850/1650 answers; recency_hard_evict b=0.3; elapsed=2757.1s
+[pilot] 855/1650 answers; recency_hard_evict b=0.3; elapsed=2773.8s
+[pilot] 860/1650 answers; recency_hard_evict b=0.3; elapsed=2790.6s
+[pilot] 865/1650 answers; recency_hard_evict b=0.3; elapsed=2807.3s
+[pilot] 870/1650 answers; recency_hard_evict b=0.3; elapsed=2823.8s
+[pilot] 875/1650 answers; recency_hard_evict b=0.3; elapsed=2840.6s
+[pilot] 880/1650 answers; recency_hard_evict b=0.3; elapsed=2857.3s
+[pilot] 885/1650 answers; recency_hard_evict b=0.3; elapsed=2874.1s
+[pilot] 890/1650 answers; recency_hard_evict b=0.3; elapsed=2890.9s
+[pilot] 895/1650 answers; recency_hard_evict b=0.3; elapsed=2907.5s
+[pilot] 900/1650 answers; recency_hard_evict b=0.3; elapsed=2924.1s
+[pilot] 905/1650 answers; recency_hard_evict b=0.4; elapsed=2941.1s
+[pilot] 910/1650 answers; recency_hard_evict b=0.4; elapsed=2957.8s
+[pilot] 915/1650 answers; recency_hard_evict b=0.4; elapsed=2974.6s
+[pilot] 920/1650 answers; recency_hard_evict b=0.4; elapsed=2991.4s
+[pilot] 925/1650 answers; recency_hard_evict b=0.4; elapsed=3008.3s
+[pilot] 930/1650 answers; recency_hard_evict b=0.4; elapsed=3025.2s
+[pilot] 935/1650 answers; recency_hard_evict b=0.4; elapsed=3041.9s
+[pilot] 940/1650 answers; recency_hard_evict b=0.4; elapsed=3058.5s
+[pilot] 945/1650 answers; recency_hard_evict b=0.4; elapsed=3075.1s
+[pilot] 950/1650 answers; recency_hard_evict b=0.4; elapsed=3091.9s
+[pilot] 955/1650 answers; recency_hard_evict b=0.4; elapsed=3108.6s
+[pilot] 960/1650 answers; recency_hard_evict b=0.4; elapsed=3125.3s
+[pilot] 965/1650 answers; recency_hard_evict b=0.4; elapsed=3142.3s
+[pilot] 970/1650 answers; recency_hard_evict b=0.4; elapsed=3158.9s
+[pilot] 975/1650 answers; recency_hard_evict b=0.4; elapsed=3175.7s
+[pilot] 980/1650 answers; recency_hard_evict b=0.4; elapsed=3192.4s
+[pilot] 985/1650 answers; recency_hard_evict b=0.4; elapsed=3209.3s
+[pilot] 990/1650 answers; recency_hard_evict b=0.4; elapsed=3226.0s
+[pilot] 995/1650 answers; recency_hard_evict b=0.4; elapsed=3242.6s
+[pilot] 1000/1650 answers; recency_hard_evict b=0.4; elapsed=3259.2s
+[pilot] 1005/1650 answers; recency_hard_evict b=0.4; elapsed=3275.8s
+[pilot] 1010/1650 answers; recency_hard_evict b=0.4; elapsed=3292.6s
+[pilot] 1015/1650 answers; recency_hard_evict b=0.4; elapsed=3309.2s
+[pilot] 1020/1650 answers; recency_hard_evict b=0.4; elapsed=3325.9s
+[pilot] 1025/1650 answers; recency_hard_evict b=0.4; elapsed=3342.7s
+[pilot] 1030/1650 answers; recency_hard_evict b=0.4; elapsed=3359.4s
+[pilot] 1035/1650 answers; recency_hard_evict b=0.4; elapsed=3376.2s
+[pilot] 1040/1650 answers; recency_hard_evict b=0.4; elapsed=3393.1s
+[pilot] 1045/1650 answers; recency_hard_evict b=0.4; elapsed=3409.8s
+[pilot] 1050/1650 answers; recency_hard_evict b=0.4; elapsed=3426.3s
+[pilot] 1055/1650 answers; centroid_merge b=0.3; elapsed=3446.4s
+[pilot] 1060/1650 answers; centroid_merge b=0.3; elapsed=3466.0s
+[pilot] 1065/1650 answers; centroid_merge b=0.3; elapsed=3485.8s
+[pilot] 1070/1650 answers; centroid_merge b=0.3; elapsed=3505.8s
+[pilot] 1075/1650 answers; centroid_merge b=0.3; elapsed=3525.9s
+[pilot] 1080/1650 answers; centroid_merge b=0.3; elapsed=3545.5s
+[pilot] 1085/1650 answers; centroid_merge b=0.3; elapsed=3564.9s
+[pilot] 1090/1650 answers; centroid_merge b=0.3; elapsed=3584.3s
+[pilot] 1095/1650 answers; centroid_merge b=0.3; elapsed=3603.5s
+[pilot] 1100/1650 answers; centroid_merge b=0.3; elapsed=3623.2s
+[pilot] 1105/1650 answers; centroid_merge b=0.3; elapsed=3642.7s
+[pilot] 1110/1650 answers; centroid_merge b=0.3; elapsed=3662.1s
+[pilot] 1115/1650 answers; centroid_merge b=0.3; elapsed=3681.9s
+[pilot] 1120/1650 answers; centroid_merge b=0.3; elapsed=3701.2s
+[pilot] 1125/1650 answers; centroid_merge b=0.3; elapsed=3721.0s
+[pilot] 1130/1650 answers; centroid_merge b=0.3; elapsed=3740.4s
+[pilot] 1135/1650 answers; centroid_merge b=0.3; elapsed=3760.2s
+[pilot] 1140/1650 answers; centroid_merge b=0.3; elapsed=3779.5s
+[pilot] 1145/1650 answers; centroid_merge b=0.3; elapsed=3798.6s
+[pilot] 1150/1650 answers; centroid_merge b=0.3; elapsed=3818.0s
+[pilot] 1155/1650 answers; centroid_merge b=0.3; elapsed=3837.3s
+[pilot] 1160/1650 answers; centroid_merge b=0.3; elapsed=3856.6s
+[pilot] 1165/1650 answers; centroid_merge b=0.3; elapsed=3875.8s
+[pilot] 1170/1650 answers; centroid_merge b=0.3; elapsed=3895.1s
+[pilot] 1175/1650 answers; centroid_merge b=0.3; elapsed=3914.7s
+[pilot] 1180/1650 answers; centroid_merge b=0.3; elapsed=3934.2s
+[pilot] 1185/1650 answers; centroid_merge b=0.3; elapsed=3953.8s
+[pilot] 1190/1650 answers; centroid_merge b=0.3; elapsed=3973.4s
+[pilot] 1195/1650 answers; centroid_merge b=0.3; elapsed=3992.6s
+[pilot] 1200/1650 answers; centroid_merge b=0.3; elapsed=4011.9s
+[pilot] 1205/1650 answers; centroid_merge b=0.4; elapsed=4031.7s
+[pilot] 1210/1650 answers; centroid_merge b=0.4; elapsed=4051.2s
+[pilot] 1215/1650 answers; centroid_merge b=0.4; elapsed=4070.9s
+[pilot] 1220/1650 answers; centroid_merge b=0.4; elapsed=4090.9s
+[pilot] 1225/1650 answers; centroid_merge b=0.4; elapsed=4110.9s
+[pilot] 1230/1650 answers; centroid_merge b=0.4; elapsed=4130.7s
+[pilot] 1235/1650 answers; centroid_merge b=0.4; elapsed=4150.0s
+[pilot] 1240/1650 answers; centroid_merge b=0.4; elapsed=4169.4s
+[pilot] 1245/1650 answers; centroid_merge b=0.4; elapsed=4188.8s
+[pilot] 1250/1650 answers; centroid_merge b=0.4; elapsed=4208.6s
+[pilot] 1255/1650 answers; centroid_merge b=0.4; elapsed=4228.2s
+[pilot] 1260/1650 answers; centroid_merge b=0.4; elapsed=4247.6s
+[pilot] 1265/1650 answers; centroid_merge b=0.4; elapsed=4267.5s
+[pilot] 1270/1650 answers; centroid_merge b=0.4; elapsed=4286.8s
+[pilot] 1275/1650 answers; centroid_merge b=0.4; elapsed=4306.7s
+[pilot] 1280/1650 answers; centroid_merge b=0.4; elapsed=4326.3s
+[pilot] 1285/1650 answers; centroid_merge b=0.4; elapsed=4346.2s
+[pilot] 1290/1650 answers; centroid_merge b=0.4; elapsed=4365.7s
+[pilot] 1295/1650 answers; centroid_merge b=0.4; elapsed=4385.1s
+[pilot] 1300/1650 answers; centroid_merge b=0.4; elapsed=4404.6s
+[pilot] 1305/1650 answers; centroid_merge b=0.4; elapsed=4423.9s
+[pilot] 1310/1650 answers; centroid_merge b=0.4; elapsed=4443.5s
+[pilot] 1315/1650 answers; centroid_merge b=0.4; elapsed=4462.8s
+[pilot] 1320/1650 answers; centroid_merge b=0.4; elapsed=4482.2s
+[pilot] 1325/1650 answers; centroid_merge b=0.4; elapsed=4501.9s
+[pilot] 1330/1650 answers; centroid_merge b=0.4; elapsed=4521.8s
+[pilot] 1335/1650 answers; centroid_merge b=0.4; elapsed=4541.6s
+[pilot] 1340/1650 answers; centroid_merge b=0.4; elapsed=4561.5s
+[pilot] 1345/1650 answers; centroid_merge b=0.4; elapsed=4580.9s
+[pilot] 1350/1650 answers; centroid_merge b=0.4; elapsed=4600.4s
+[pilot] 1355/1650 answers; sr_kv b=0.3; elapsed=4620.3s
+[pilot] 1360/1650 answers; sr_kv b=0.3; elapsed=4639.6s
+[pilot] 1365/1650 answers; sr_kv b=0.3; elapsed=4659.3s
+[pilot] 1370/1650 answers; sr_kv b=0.3; elapsed=4679.0s
+[pilot] 1375/1650 answers; sr_kv b=0.3; elapsed=4698.7s
+[pilot] 1380/1650 answers; sr_kv b=0.3; elapsed=4718.4s
+[pilot] 1385/1650 answers; sr_kv b=0.3; elapsed=4738.0s
+[pilot] 1390/1650 answers; sr_kv b=0.3; elapsed=4757.3s
+[pilot] 1395/1650 answers; sr_kv b=0.3; elapsed=4776.6s
+[pilot] 1400/1650 answers; sr_kv b=0.3; elapsed=4796.0s
+[pilot] 1405/1650 answers; sr_kv b=0.3; elapsed=4815.5s
+[pilot] 1410/1650 answers; sr_kv b=0.3; elapsed=4834.9s
+[pilot] 1415/1650 answers; sr_kv b=0.3; elapsed=4854.7s
+[pilot] 1420/1650 answers; sr_kv b=0.3; elapsed=4874.1s
+[pilot] 1425/1650 answers; sr_kv b=0.3; elapsed=4893.6s
+[pilot] 1430/1650 answers; sr_kv b=0.3; elapsed=4913.1s
+[pilot] 1435/1650 answers; sr_kv b=0.3; elapsed=4932.7s
+[pilot] 1440/1650 answers; sr_kv b=0.3; elapsed=4951.9s
+[pilot] 1445/1650 answers; sr_kv b=0.3; elapsed=4971.3s
+[pilot] 1450/1650 answers; sr_kv b=0.3; elapsed=4990.6s
+[pilot] 1455/1650 answers; sr_kv b=0.3; elapsed=5009.9s
+[pilot] 1460/1650 answers; sr_kv b=0.3; elapsed=5029.7s
+[pilot] 1465/1650 answers; sr_kv b=0.3; elapsed=5049.0s
+[pilot] 1470/1650 answers; sr_kv b=0.3; elapsed=5068.3s
+[pilot] 1475/1650 answers; sr_kv b=0.3; elapsed=5087.9s
+[pilot] 1480/1650 answers; sr_kv b=0.3; elapsed=5107.4s
+[pilot] 1485/1650 answers; sr_kv b=0.3; elapsed=5127.1s
+[pilot] 1490/1650 answers; sr_kv b=0.3; elapsed=5147.0s
+[pilot] 1495/1650 answers; sr_kv b=0.3; elapsed=5166.5s
+[pilot] 1500/1650 answers; sr_kv b=0.3; elapsed=5185.9s
+[pilot] 1505/1650 answers; sr_kv b=0.4; elapsed=5205.8s
+[pilot] 1510/1650 answers; sr_kv b=0.4; elapsed=5225.2s
+[pilot] 1515/1650 answers; sr_kv b=0.4; elapsed=5245.0s
+[pilot] 1520/1650 answers; sr_kv b=0.4; elapsed=5265.0s
+[pilot] 1525/1650 answers; sr_kv b=0.4; elapsed=5284.7s
+[pilot] 1530/1650 answers; sr_kv b=0.4; elapsed=5304.5s
+[pilot] 1535/1650 answers; sr_kv b=0.4; elapsed=5324.2s
+[pilot] 1540/1650 answers; sr_kv b=0.4; elapsed=5343.7s
+[pilot] 1545/1650 answers; sr_kv b=0.4; elapsed=5363.1s
+[pilot] 1550/1650 answers; sr_kv b=0.4; elapsed=5382.9s
+[pilot] 1555/1650 answers; sr_kv b=0.4; elapsed=5402.6s
+[pilot] 1560/1650 answers; sr_kv b=0.4; elapsed=5422.0s
+[pilot] 1565/1650 answers; sr_kv b=0.4; elapsed=5441.9s
+[pilot] 1570/1650 answers; sr_kv b=0.4; elapsed=5461.3s
+[pilot] 1575/1650 answers; sr_kv b=0.4; elapsed=5481.2s
+[pilot] 1580/1650 answers; sr_kv b=0.4; elapsed=5500.8s
+[pilot] 1585/1650 answers; sr_kv b=0.4; elapsed=5520.7s
+[pilot] 1590/1650 answers; sr_kv b=0.4; elapsed=5540.1s
+[pilot] 1595/1650 answers; sr_kv b=0.4; elapsed=5559.6s
+[pilot] 1600/1650 answers; sr_kv b=0.4; elapsed=5579.1s
+[pilot] 1605/1650 answers; sr_kv b=0.4; elapsed=5598.6s
+[pilot] 1610/1650 answers; sr_kv b=0.4; elapsed=5618.5s
+[pilot] 1615/1650 answers; sr_kv b=0.4; elapsed=5638.0s
+[pilot] 1620/1650 answers; sr_kv b=0.4; elapsed=5657.5s
+[pilot] 1625/1650 answers; sr_kv b=0.4; elapsed=5677.3s
+[pilot] 1630/1650 answers; sr_kv b=0.4; elapsed=5696.9s
+[pilot] 1635/1650 answers; sr_kv b=0.4; elapsed=5716.7s
+[pilot] 1640/1650 answers; sr_kv b=0.4; elapsed=5736.6s
+[pilot] 1645/1650 answers; sr_kv b=0.4; elapsed=5756.0s
+[pilot] 1650/1650 answers; sr_kv b=0.4; elapsed=5775.5s
+{
+  "full/b1.0/consensus_n1": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9073818082999923,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "full/b1.0/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9054044229800047,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "full/b1.0/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9071348886399893,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "streaming_llm/b0.3/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.08,
+    "mean_seconds": 2.9069295667199824,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.3/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.923729310420017,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.3/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9332261065800047,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.4/consensus_n1": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9304035315000054,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "streaming_llm/b0.4/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.933232425379974,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "streaming_llm/b0.4/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9394431637200795,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "snapkv_unified/b0.3/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.84,
+    "mean_seconds": 3.0681403097800195,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.3/consensus_n3": {
+    "n": 50,
+    "accuracy": 0.92,
+    "mean_seconds": 3.093829219199961,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.3/consensus_n5": {
+    "n": 50,
+    "accuracy": 0.98,
+    "mean_seconds": 3.0640293513800407,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.4/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.9,
+    "mean_seconds": 3.064524166699939,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "snapkv_unified/b0.4/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.072673722239979,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "snapkv_unified/b0.4/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.064380335199994,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.3/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.46,
+    "mean_seconds": 3.07039701943997,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.3/consensus_n3": {
+    "n": 50,
+    "accuracy": 0.96,
+    "mean_seconds": 3.08329908728002,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.3/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.073270253999981,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.4/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.78,
+    "mean_seconds": 3.080524749820006,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.4/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0746961460199147,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.4/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.07874135332002,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.3/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.84,
+    "mean_seconds": 3.653269863000005,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.3/consensus_n3": {
+    "n": 50,
+    "accuracy": 0.98,
+    "mean_seconds": 3.6442843469199397,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.3/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.637588914680018,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.4/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.9,
+    "mean_seconds": 3.656795327459968,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.4/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.652895494960012,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.4/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6528351638599634,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.3/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.4,
+    "mean_seconds": 3.646146714779952,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.3/consensus_n3": {
+    "n": 50,
+    "accuracy": 0.94,
+    "mean_seconds": 3.648780064399998,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.3/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6472254083600273,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.4/consensus_n1": {
+    "n": 50,
+    "accuracy": 0.62,
+    "mean_seconds": 3.6575830613799187,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.4/consensus_n3": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6638055631800306,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.4/consensus_n5": {
+    "n": 50,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6625225932200194,
+    "peak_gpu_gib": 5.1711907386779785
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "stage": "sanity",
+  "state": "stopped",
+  "budgets": [
+    0.3,
+    0.4
+  ],
+  "dataset": "eval.daily_notes",
+  "seeds": {
+    "sanity": 261013,
+    "pilot": 261014
+  },
+  "returncode": 2
+}

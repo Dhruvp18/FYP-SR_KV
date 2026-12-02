@@ -1,0 +1,19 @@
+{
+  "last_success_utc": "2026-10-13T15:49:59Z",
+  "record_count": 0,
+  "pilot_answers": 0,
+  "pipeline": {
+    "stage": "sanity",
+    "state": "stopped",
+    "returncode": 2,
+    "budgets": [
+      0.3,
+      0.4
+    ],
+    "dataset": "eval.semantic_corroboration",
+    "seeds": {
+      "sanity": 261013,
+      "pilot": 261014
+    }
+  }
+}

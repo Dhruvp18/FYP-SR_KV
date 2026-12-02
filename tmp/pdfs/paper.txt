@@ -1,0 +1,312 @@
+International Journal of Computer Sciences and Engineering
+
+Vol.14, Issue 8, pp.01-05, August 2026
+ISSN: 2347-2693 (Online)
+Available online at: www.ijcseonline.org
+
+Research/Review/Survey/Short Communication/Technical Article
+
+Evict, Merge or Both? An Empirical Evaluation of SR-KV for KV Cache
+Management in Small Language Models
+
+Chaitra Samant1* , Dhruv Panchal2 , Kevin Shah3 ,Vidhi Rohira4 ,Pramila Chawan5
+
+1Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0003-6846-2762 )
+2Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0009-1517-0380 )
+3Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0005-4395-3471 )
+4Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0009-5758-3343 )
+5Dept. of Computer Engineering and Information Technology , VJTI, Mumbai, India (Orcid ID: https://orcid.org/0009-0000-9336-0416 )
+
+Email address: cnsamant_b23@ce.vjti.ac.in (Chaitra Samant), dppanchal_b23@ce.vjti.ac.in (Dhruv Panchal), kkshah_b23@ce.vjti.ac.in
+(Kevin Shah), vyrohira_b23@ce.vjti.ac.in (Vidhi Rohira), pmchawan@ce.vjti.ac.in (Pramila Chawan)
+
+*Corresponding Author: cnsamant_b23@ce.vjti.ac.in,
+
+Received: 21/Jul/2026; Accepted: 05/Aug/2026; Published: 31/Aug/2026. DOI: https://doi.org/10.26438/ijcse.v14i8.15
+           Copyright © 2026 by author(s). This is an Open Access article distributed under the terms of the Creative Commons Attribution 4.0 International
+           License which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited & its authors
+           credited.
+
+Abstract-- Large language models store the keys and values of every previous token in a KV cache, which grows linearly with
+context length and quickly becomes the dominant memory cost on limited GPUs. Eviction methods bound this memory but
+discard context permanently, whereas merging methods keep a trace of discarded tokens but disturb the positional structure on
+which rotary embeddings depend. This paper implements and evaluates SR-KV, a training-free method that scores tokens by
+combining attention and recency, keeps the highest scoring tokens, and merges the rest into summary slots whose positions are
+weighted by attention. SnapKV, centroid merging and SR-KV share a single implementation that differs only in two switches,
+merging and recency, so that differences in results can be traced to a specific switch. Using Qwen2.5-1.5B-Instruct, two tasks are
+evaluated: multiple-choice retrieval of a fact restated four times in an 8,192-token passage at 10 and 15 percent cache budgets,
+and a streaming service-log task under a fixed 512-slot cache. In retrieval, SR-KV reached hit rates of 28 and 30 percent, against
+18 and 22 percent for SnapKV and 18 and 18 percent for centroid merging. In streaming, SR-KV reached 42 percent against 50
+percent for the full cache while using 14 MiB instead of 167 MiB. The gain costs time rather than memory, as SR-KV was about
+twice as slow as SnapKV.
+
+Keywords-- KV Cache; SR-KV; Large Language Models; Token Merging; Token Eviction; Recency Scoring; Rotary Positional
+Embeddings; Memory-Efficient Inference
+
+Graphical Abstract- Architectural comparison between a
+
+standard full cache and the proposed SR-KV cache. During text
+generation, storing every key-value pair quickly consumes memory.
+To solve this, SR-KV selectively merges older tokens based on their
+recency, as shown on the right. This approach successfully shrinks
+the overall memory requirements for the model without causing a
+noticeable drop in the quality of the final output.
+
+© 2026, IJCSE All Rights Reserved  1
+International Journal of Computer Sciences and Engineering          Vol.14(8), Aug 2026
+
+1. Introduction (Size 12 Bold)                                      ............. and Section 8 concludes research work with future
+                                                                    directions).
+Introduction (Size 10 Normal) should lead the reader to the
+importance of the study; tie-up published literature with the       1.1 Subheading-1 (Size 10 Bold)
+aims of the study and clearly states the rationale behind the       There should be at least 2 subheadings but no more than 10
+investigation. It should state the purpose and summarize the        subheadings under one heading.
+rationale for the study and gives a concise background [1].
+The literature review should logically lead to the statement of     1.2 Subheading-2 (Size 10 Bold)
+the aims of the proposed project and end with the aims and
+objectives of the study[1]. The review should include the           Page Setup
+most recent publications in the field and the topic of the                    Page type- A4 Page
+research is selected only after completing the literature review
+and finding some gaps in it. The last sentence should               Margin
+concisely state your purpose for carrying out the study or a                  Top=Bottom: 0.5"
+summary of the results and it is concluded by explaining how                  Left=Right= 0.55"
+the present study will benefit the community [3].
+                                                                    2. Related Work
+Use references to provide the most salient background rather
+than an exhaustive review. The last sentence should concisely       This section should present an analysis of what has already
+state your purpose for carrying out the study or a summary of       been published about your chosen topic[2]. It should
+the results [3].                                                    demonstrate show how your research question fits into the
+                                                                    context of your field[1,2]. Avoid duplicating information
+In the Background provides the foundational context,                already discussed in the Introduction [3]. You should review
+explaining what's known, relevant history, and existing             at least 10 to 16 latest articles in the related work section, cite
+literature to set the stage, while Motivation (or                   them properly, and list references in the reference section[4].
+rationale/justification) explains why the study is necessary,
+highlighting the gap in knowledge, the problem, and the             3. Theory or Calculation
+importance of addressing it to convince the reader of its
+value. Background gives context, Motivation provides                In this section should extend, not repeat the information
+the reason.                                                         discussed in Introduction [4]. In contrast, a Calculation
+                                                                    Section represents a practical development from a theoretical
+1.1 Problem Statement of the Study                                  basis [5].
+To clarify, in this section, the author should clearly highlight
+the problem of the research study in a scientific manner.           4. Proposed Methodology or Experimental
+                                                                    Design or Proposed Algorithm or
+1.2 Objective of the Study                                          Implementation
+To clarify, in this section, the author should clearly highlight
+the objectives, purpose and specific goals of the research          This section provides a detailed, step-by-step description of
+study in a scientific manner. It should also outline what the       the proposed work, organized with subheadings. It includes
+research aims to achieve and why it's being conducted. It           details on the experimental setup, algorithms, flowcharts,
+should also specify how the research intends to address the         proposed models or techniques, and other proposed works [6,
+problem statement. This information will help the editor and        7].
+reviewer in the review process, ensure clarity in the article,      Example for Subheading
+and make the content more engaging for other authors. Please        4.1 Research Design & Approach
+ensure that the sentences are not repeated.                         ............................
+
+1.3 Organization                                                    4.2 System/Algorithm Design
+In the following manner the author should provide the               ............................
+organization of the paper/article in the last paragraph of the
+introduction. Which should be organized as follows:                 4.3 Data Collection & Sampling
+                                                                    ............................
+This article is organized into the following sections which are
+as follows; Section 1 contains the introduction of                  4.4 Experimental Setup & Evaluation
+................... , Section 2 contain the related work of         ............................
+..............., Section 3 contain the some measures of
+................, Section 4 contain the architecture and essential  4.5 Data Analysis & Interpretation
+steps of .................., section 5 explain the ..............   ............................
+methodology with flow chart, Section 6 describes results and        etc
+discussion ......., Section 7 contain the recommendation of
+                                                                    5. Results and Discussion
+
+© 2026, IJCSE All Rights Reserved                                   2
+International Journal of Computer Sciences and Engineering           Vol.14(8), Aug 2026
+
+Presents the findings from experiments or simulations, often       Equation/Formula should be in MathType so that it will be
+with tables and graphs. Results should be presented in a           formatted. The Equation/Formula should be editable with no
+logical sequence in the text, tables and figures. Repetitive       image format. Do not give scanned equation/formula. Write
+presentation of the same data in tables and figures should be      numbers (1,2,3,4,5...) and caption outside of
+avoided. The results should not contain material appropriate       equation/formula. All equation/formula should be typed in
+to the Discussion. All tables, graphs, statistical analyses        Times New Roman, Font size - 10 point. Do not give bold
+and sample calculations should be presented in this section.       and italic equation/formula.
+Figures/ Tables/ Flowcharts/ Equations/ Formulas should
+draw the pictures himself. Please do not give scanned                (1)
+equation/formula/Table.
+                                                                   (2)
+The results should be discussed in relation to any hypotheses
+advanced in the Introduction. Comment on results and               (3)
+indicate possible sources of error. Place the study in the
+context of other work reported in literature. Only in              6. Conclusion and Future Scope
+exceptional cases should the "Results and Discussion"
+sections be combined. Refer to graphs, tables and figures by       Each manuscript should contain a conclusion section within
+number. This helps tie the data into the text in a very effective  250-450 words which may contain the major outcome of the
+manner. Authors should also take future research and               work, highlighting its importance, limitation, relevance,
+limitations into account in the Discussion section.                application and recommendation. Conclusion should be
+                                                                   written in continuous manner with running sentences which
+Figures and Tables                                                 normally includes main outcome of the research work, its
+All figures in the manuscript should be numbered                   application, limitation and recommendation. Do not use any
+sequentially using Arabic numerals (e.g., Figure 1, Figure 2),     subheading, citation, references to other part of the
+and each figure should have a descriptive title. The figure        manuscript, or point list within the conclusion. In last
+number and title should be typed with single-spaced, and           paragraph author describes the future Scope for improvement.
+centered across the bottom of the figure, in 8-point Times
+New Roman, as shown below. The figure captions should be
+editable and be written below the figures.
+
+         Figure 1. The caption of the figure (Size 8 Normal)       Author's statements
+
+Tables should be numbered sequentially editable using Arabic       Disclosures- Disclosures play an important role in every
+numerals (e.g., Table 1, Table 2), and each table should have a    article, because where authors clearly mention potential
+descriptive title. The table number and title should be typed      conflicts of interest, sources of funding or other relevant
+in normal type, single-spaced, and centered across the top of      information that may influence the interpretation of the
+the table, in 8-point Times New Roman, as shown below.             presented research, transparency for readers is ensured and
+                                                                   ethical standards are maintained, especially in academic
+         Table 1. Type Styles (Size 8 Normal)                      publications. All authors must add the following statements to
+                                                                   their research articles. Articles should never be submitted
+Column1           Column2          Column3                         without disclosures.
+
+Row1*             Row1             Row1                            Acknowledgements-This section should describe recognition
+                                                                   of personal assistance: people who contributed to the work,
+Row2              Row2             Row2                            but do not fit the criteria for authors should be listed along
+                                                                   with their contributions. You must ensure that anyone named
+Row3              Row3             Row3                            in the acknowledgments agrees to being so named.
+                                                                   Acknowledgements: The authors are grateful for the
+Row4              Row4             Row4                            reviewer's valuable comments that improved the manuscript.
+
+Row5              Row5             Row5                            Funding Source- Provide funding source, supporting grants
+                                                                   with grant number. The name of funding agencies should be
+Row6              Row6             Row6                            written in full. for example: "This work was supported by the
+                                                                   ISROSET Research laboratory [grant numbers xxxx, yyyy];
+Row7              Row7             Row7                            the National Science laboratory [grant number zzzz". If no
+                                                                   funding source exists, write, none.
+Equation/Formula
+
+© 2026, IJCSE All Rights Reserved                                    3
+International Journal of Computer Sciences and Engineering         Vol.14(8), Aug 2026
+
+Authors' Contributions- Authors are required to include a          Cloud Computing Environment," International Journal of
+statement of responsibility in the manuscript that specifies the   Scientific Research in Biological Sciences, Vol.4, No.12, pp.1-5,
+contribution of every author. The level of detail varies; some     2014.
+disciplines produce manuscripts that comprise discrete efforts
+readily articulated in detail, whereas other fields operate as     Format for Book
+group efforts at all stages.                                       Author/s, "Title of His Published Book," xth edition, Publisher
+                                                                   Name, Country, pp. xx-xx, Year. ISBN: XXXXXXXXXXXXX
+For Example- Author-1 researched literature and conceived
+the study. Author-2 involved in protocol development,              Example- K. Gupta, "Advances in Cloud Ocean," First Edition,
+gaining ethical approval, patient recruitment, and data            ISROSET Publisher, India, pp.542-545, 2016.
+analysis. Author-3 wrote the first draft of the manuscript. All
+authors reviewed and edited the manuscript and approved the        Format for Book Chapter
+final version of the manuscript.                                   Author/s, "Title of chapter in the book," <Title of His Published
+                                                                   Book>, xth edition, Publisher Name, Country, pp. xx-xx, Year.
+Conflict of Interest- All authors are requested to disclose any    ISBN: XXXXXXXXXXXXX
+actual or potential conflict of interest including any financial,
+personal or other relationships with other people or               Example: K. Gupta, "A Proposed New Approach for Cloud
+organizations that could inappropriately influence, or be          Environment using Cryptic rules," Advances in Cloud
+perceived to influence, their work. Otherwise, Authors             Ocean-First Edition, ISROSET Publisher, India, pp.542-545,
+declare that they do not have any conflict of interest.            2016.
+
+Data Availability- This statement should describe how              Format for Conference Paper
+readers can access the data supporting the conclusions of the      Author/s Name, "<Paper title>," <conference Title>, <Publisher
+study and clearly outline the reasons why unavailable data         Name>, <Publisher location >, pp.<page no>, <Year>.
+cannot be released. Study Limitations Provide all possible
+limitation faced in the study which might significantly affect     Example: S.L. Mewada, "A Proposed New Approach for Cloud
+research outcome, If not applicable write, none.                   Environment using Cryptic Techniques," In the Proceedings of
+                                                                   the 2016 International Conference on Physical Sciences,
+References (In IEEE Format)                                        ISROSET, India, pp.542-545, 2016.
+
+Author(s) are responsible for ensuring that the information in     Format for Patents
+each reference is complete and accurate. Do not uses grey          Author/s, "Title of patent," U.S. Patent x xxx xxx, Abbrev.
+literature (unauthentic website, news portal, social media,        Month, day, year.
+Wikipedia etc.) as reference, only scholarly literature
+(Journal, online books, proceedings, patents, authentic            Example: G. Brandli and M. Dick, "Alternating current fed
+websites with permanent archival policy) are acceptable            power supply," U.S. Patent 4084 217, Nov .4, 2022.
+references. Author should include sufficient recent (last 2
+years) references in the article. All references must be           Format for: Thesis of M.S./Ph.D.
+numbered consecutively and citations of references in the text     Author/s, "Title of M.S./Ph.D. dissertation," Ph.D. dissertation,
+should be identified using numbers in square brackets [1].         Abbrev. Dept., Abbrev. Univ., City of Univ., Abbrev. State, year.
+The sentence punctuation follows the bracket [2]. Refer            Example: Hee Williams, "A Proposed New Approach for Cloud
+simply to the reference number, as in [3]--do not use "Ref.        Environment using Cryptic Techniques," Ph.D. Thesis, Dept.
+[3]" or "reference [3]" except at the beginning of a sentence:     Science, Harvard Univ., Cambridge, USA, 2022.
+"Reference [3] was the first . . . so son" and continuing in an
+ascending numerical order, from the lowest number to the           Invalid (website URLs) references are removed or replaced by
+highest. All references should be properly cited within the        journal references.
+text; do not add only list of references without citation within
+the text.                                                          References
+
+Format for Journal Paper                                           [1] S. Willium, "Biological Sciences," International Journal of
+Author/s Name, "<Paper title>," <Journal Name>, Vol.<X>,                 Scientific Research in Computer Science and Engineering, Vol.31,
+Issue <Y>, pp.<page no>, <Year>. DOI:XXXXXX                              Issue.4, pp.123-141, 2012. http://dx.doi.org/xx.xxx/yyyy
+
+Example:1- S.K. Sharma, L. Gupta, "A Novel Approach for            [2] R. Solanki, "Principle of Data Mining," McGraw-Hill Publication,
+Cloud Computing Environment," International Journal of                   India, pp.386-398, 1998.
+Scientific Research in Biological Sciences, Vol.4, Issue.12,
+pp.1-5, 2014. http://dx.doi.org/xx.xxx/yyyyy                       [3] M. Mohammad, "Performance Impact of Addressing Modes on
+                                                                         Encryption Algorithms," In the Proceedings of the 2001 IEEE
+Example:2- S.K. Sharma, L. Gupta, "A Novel Approach for                  International Conference on Computer Design (ICCD 2001),
+                                                                         Indore, USA, pp.542-545, 2001.
+
+                                                                   [4] S.K. Sharma, "Performance Analysis of Reactive and Proactive
+                                                                         Routing Protocols for Mobile Ad-hoc N/W," World Academics
+                                                                         Journal of Engineering Sciences, Vol.1, No.5, pp.1-4, 2013.
+
+                                                                   [5] S.L. Mewada, "Exploration of Efficient Symmetric AES
+                                                                         Algorithm," Journal of Physics and Chemistry of Matierials, Vol.4,
+                                                                         Issue.11, pp.111-117, 2015.
+
+© 2026, IJCSE All Rights Reserved                                  4
+International Journal of Computer Sciences and Engineering               Vol.14(8), Aug 2026
+                                                                                            5
+[6] A. Mardin, T. Anwar, B. Anwer, "Image Compression:
+      Combination of Discrete Transformation and Matrix Reduction,"
+      International Journal of Scientific Research Biological Sciences,
+      Vol.5, No.1, pp.1-6, 2017.
+
+[7] H.R. Singh, "Randomly Generated Algorithms and Dynamic
+      Connections," International Journal of Scientific Research in
+      Biological Sciences, Vol.2, Issue.1, pp.231-238, 2014.
+
+[8] S. Xerox, "Performance Impact of Addressing Modes on
+      Encryption Algorithms," In the Proceedings of the 1991 IEEE
+      International Conference on Computer Design), Indore, India,
+      pp.215-219, 1991
+
+[9] C. Todeka, "Principle of Data Securing," IJCSE Publication, India,
+      pp.03-05, 2022.
+
+[10] S.T. Tanwar, "Dive in Market of Crypto Currencies," Journal of
+      Computer Science and Engineering, Vol.13, Issue.1, pp.12-20,
+      2024.
+
+AUTHORS PROFILE (All authro profiles are mandateory)
+Author Name-1 earned his B. Tech., M.
+Tech., and Ph.D. in physical science from
+IIT Bombay in 1998, 2002, and 2008,
+respectively. He is currently working as
+Professor in Department of Physical
+Science from IITRS, Bombay since 2010.
+He is a member of ISROSET since 2013,
+Life member of ACM since 2011 and a
+life member of the IIT Research Spectrum since 2015. He has
+published more than 50 research papers in reputed
+international journals including Thomson Reuters (SCI &
+Web of Science) and conferences including IEEE and it's also
+available online. His main research work focuses on
+Cryptography Algorithms, Network Security, Cloud Security
+and Privacy, Big Data Analytics, Data Mining, IoT and
+Computational Intelligence based education. He has 15 years
+of teaching experience and 10 years of research experience.
+
+Author Name-2 earned his B. Tech., M.
+Tech., and Ph.D. in physical science from
+IIT Bombay in 1998, 2002, and 2008,
+respectively. He is currently working as
+Professor in Department of Physical
+Science from IITRS, Bombay since 2010.
+He is a member of ISROSET since 2013,
+Life member of ACM since 2011 and a
+life member of the IIT Research Spectrum since 2015. He has
+published more than 50 research papers in reputed
+international journals including Thomson Reuters (SCI &
+Web of Science) and conferences including IEEE and it's also
+available online. His main research work focuses on Data
+Mining. He has 15 years of teaching experience and 10 years
+of research experience.
+
+© 2026, IJCSE All Rights Reserved
+

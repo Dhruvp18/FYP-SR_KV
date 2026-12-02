@@ -1,0 +1,38 @@
+{
+  "SR_KV_Complete_Presentation_and_Viva_Guide": {
+    "pages": 45,
+    "words": 12715,
+    "bytes": 204099,
+    "sha256": "bce9e74c30b9a7ebab1bd0b7dce584491b37544ffb00bbf2be7f31046e629594",
+    "outline_entries": 45,
+    "links": 5,
+    "bounds_issues": [],
+    "contact_sheets": [
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-01.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-02.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-03.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-04.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-05.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-06.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-07.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Complete_Presentation_and_Viva_Guide\\contact-08.png"
+    ],
+    "visual_review": "All rendered pages reviewed; no clipping, overlap or missing glyphs observed.",
+    "review_date": "2026-12-01"
+  },
+  "SR_KV_Consolidated_Revision_Summary": {
+    "pages": 8,
+    "words": 2274,
+    "bytes": 81530,
+    "sha256": "21b6def603ed4428e0355d087e85299920e7b6d0fe990df88d64dac5b70097ba",
+    "outline_entries": 8,
+    "links": 0,
+    "bounds_issues": [],
+    "contact_sheets": [
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Consolidated_Revision_Summary\\contact-01.png",
+      "C:\\Users\\Kevin Shah\\OneDrive\\Desktop\\FYP-SR_KV\\tmp\\pdfs\\SR_KV_Consolidated_Revision_Summary\\contact-02.png"
+    ],
+    "visual_review": "All rendered pages reviewed; no clipping, overlap or missing glyphs observed.",
+    "review_date": "2026-12-01"
+  }
+}

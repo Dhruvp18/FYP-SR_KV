@@ -1,0 +1,19 @@
+{
+    "python":  "3.13.15",
+    "torch":  "2.11.0+cu128",
+    "transformers":  "5.16.1",
+    "gpu":  "Tesla T4",
+    "dataset_module":  "eval.semantic_corroboration",
+    "corpus":  "pg",
+    "dataset_sha256":  "de497b756ad094a717f1a01c5e74f09b020fa6e23b03159e03cec0f76b8e5393",
+    "dataset_code_sha256":  "65212d428a8294e9aedea22def8ad02adccdd0636dc22540206cf42a6433dbea",
+    "sanity_gate_pass":  false,
+    "full_accuracy":  0.6,
+    "status":  "stopped_before_pilot_per_preregistered_gate",
+    "full_by_variant":  {
+                            "asset_owner":  0.6,
+                            "handling_rule":  0.6
+                        },
+    "sanity_records":  90,
+    "repository_tests_passed":  true
+}

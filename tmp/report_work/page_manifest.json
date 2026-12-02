@@ -1,0 +1,477 @@
+[
+  {
+    "body_page": 1,
+    "physical_page": 19,
+    "title": "Introduction and Background"
+  },
+  {
+    "body_page": 2,
+    "physical_page": 20,
+    "title": "1.1 Introduction"
+  },
+  {
+    "body_page": 3,
+    "physical_page": 21,
+    "title": "1.2 Background and motivation"
+  },
+  {
+    "body_page": 4,
+    "physical_page": 22,
+    "title": "1.3 The cache memory problem"
+  },
+  {
+    "body_page": 5,
+    "physical_page": 23,
+    "title": "1.4 Previous approaches and present challenge"
+  },
+  {
+    "body_page": 6,
+    "physical_page": 24,
+    "title": "1.5 Problem statement"
+  },
+  {
+    "body_page": 7,
+    "physical_page": 25,
+    "title": "1.6 Objectives and scope"
+  },
+  {
+    "body_page": 8,
+    "physical_page": 26,
+    "title": "1.7 Contributions and report organization"
+  },
+  {
+    "body_page": 9,
+    "physical_page": 27,
+    "title": "Literature Review"
+  },
+  {
+    "body_page": 10,
+    "physical_page": 28,
+    "title": "2.1 Transformer inference and cached state"
+  },
+  {
+    "body_page": 11,
+    "physical_page": 29,
+    "title": "2.2 Prefill and decoding workloads"
+  },
+  {
+    "body_page": 12,
+    "physical_page": 30,
+    "title": "2.3 Taxonomy of cache management"
+  },
+  {
+    "body_page": 13,
+    "physical_page": 31,
+    "title": "2.4 Attention sinks and StreamingLLM"
+  },
+  {
+    "body_page": 14,
+    "physical_page": 32,
+    "title": "2.5 Heavy hitters and persistent importance"
+  },
+  {
+    "body_page": 15,
+    "physical_page": 33,
+    "title": "2.6 SnapKV style observation scoring"
+  },
+  {
+    "body_page": 16,
+    "physical_page": 34,
+    "title": "2.7 Recency as an importance prior"
+  },
+  {
+    "body_page": 17,
+    "physical_page": 35,
+    "title": "2.8 Why merge discarded states"
+  },
+  {
+    "body_page": 18,
+    "physical_page": 36,
+    "title": "2.9 Centroid based compression"
+  },
+  {
+    "body_page": 19,
+    "physical_page": 37,
+    "title": "2.10 Related merging strategies"
+  },
+  {
+    "body_page": 20,
+    "physical_page": 38,
+    "title": "2.11 Quantization and low rank reduction"
+  },
+  {
+    "body_page": 21,
+    "physical_page": 39,
+    "title": "2.12 Architectural and adaptive reductions"
+  },
+  {
+    "body_page": 22,
+    "physical_page": 40,
+    "title": "2.13 Rotary positional embeddings"
+  },
+  {
+    "body_page": 23,
+    "physical_page": 41,
+    "title": "2.14 Position conventions for merged keys"
+  },
+  {
+    "body_page": 24,
+    "physical_page": 42,
+    "title": "2.15 Query awareness and causal validity"
+  },
+  {
+    "body_page": 25,
+    "physical_page": 43,
+    "title": "2.16 Benchmarks and task alignment"
+  },
+  {
+    "body_page": 26,
+    "physical_page": 44,
+    "title": "2.17 Metrics and paired uncertainty"
+  },
+  {
+    "body_page": 27,
+    "physical_page": 45,
+    "title": "2.18 Literature comparison and research gap"
+  },
+  {
+    "body_page": 28,
+    "physical_page": 46,
+    "title": "2.19 Chapter summary"
+  },
+  {
+    "body_page": 29,
+    "physical_page": 47,
+    "title": "System Analysis and Design"
+  },
+  {
+    "body_page": 30,
+    "physical_page": 48,
+    "title": "3.1 System overview"
+  },
+  {
+    "body_page": 31,
+    "physical_page": 49,
+    "title": "3.2 Functional requirements"
+  },
+  {
+    "body_page": 32,
+    "physical_page": 50,
+    "title": "3.3 Nonfunctional requirements"
+  },
+  {
+    "body_page": 33,
+    "physical_page": 51,
+    "title": "3.4 Use case model"
+  },
+  {
+    "body_page": 34,
+    "physical_page": 52,
+    "title": "3.5 Inference sequence"
+  },
+  {
+    "body_page": 35,
+    "physical_page": 53,
+    "title": "3.6 Activity and stopping logic"
+  },
+  {
+    "body_page": 36,
+    "physical_page": 54,
+    "title": "3.7 Component design"
+  },
+  {
+    "body_page": 37,
+    "physical_page": 55,
+    "title": "3.8 Cache data model"
+  },
+  {
+    "body_page": 38,
+    "physical_page": 56,
+    "title": "3.9 Budget partition design"
+  },
+  {
+    "body_page": 39,
+    "physical_page": 57,
+    "title": "3.10 Importance scoring design"
+  },
+  {
+    "body_page": 40,
+    "physical_page": 58,
+    "title": "3.11 Clustering and aggregation design"
+  },
+  {
+    "body_page": 41,
+    "physical_page": 59,
+    "title": "3.12 Position and mask design"
+  },
+  {
+    "body_page": 42,
+    "physical_page": 60,
+    "title": "3.13 Experiment data design"
+  },
+  {
+    "body_page": 43,
+    "physical_page": 61,
+    "title": "3.14 Attribution experiment design"
+  },
+  {
+    "body_page": 44,
+    "physical_page": 62,
+    "title": "3.15 Conversation and consensus design"
+  },
+  {
+    "body_page": 45,
+    "physical_page": 63,
+    "title": "3.16 Incident stream and sanity gates"
+  },
+  {
+    "body_page": 46,
+    "physical_page": 64,
+    "title": "3.17 Record schema and reproducibility"
+  },
+  {
+    "body_page": 47,
+    "physical_page": 65,
+    "title": "3.18 Development stages and risk management"
+  },
+  {
+    "body_page": 48,
+    "physical_page": 66,
+    "title": "3.19 Design summary"
+  },
+  {
+    "body_page": 49,
+    "physical_page": 67,
+    "title": "Implementation and Comparison"
+  },
+  {
+    "body_page": 50,
+    "physical_page": 68,
+    "title": "4.1 Implementation overview"
+  },
+  {
+    "body_page": 51,
+    "physical_page": 69,
+    "title": "4.2 Working environment"
+  },
+  {
+    "body_page": 52,
+    "physical_page": 70,
+    "title": "4.3 Shared cache conditions"
+  },
+  {
+    "body_page": 53,
+    "physical_page": 71,
+    "title": "4.4 Scoring and centroid workflow"
+  },
+  {
+    "body_page": 54,
+    "physical_page": 72,
+    "title": "4.5 Attention integration and correction"
+  },
+  {
+    "body_page": 55,
+    "physical_page": 73,
+    "title": "4.6 Configuration and phase provenance"
+  },
+  {
+    "body_page": 56,
+    "physical_page": 74,
+    "title": "4.7 Correctness checks and evidence levels"
+  },
+  {
+    "body_page": 57,
+    "physical_page": 75,
+    "title": "4.8 Source extract for condition selection"
+  },
+  {
+    "body_page": 58,
+    "physical_page": 76,
+    "title": "4.9 Source extract for budget partitioning"
+  },
+  {
+    "body_page": 59,
+    "physical_page": 77,
+    "title": "4.10 Source extract for candidate scoring"
+  },
+  {
+    "body_page": 60,
+    "physical_page": 78,
+    "title": "4.11 Source extract for scoring utilities"
+  },
+  {
+    "body_page": 61,
+    "physical_page": 79,
+    "title": "4.12 Source extract for clustering"
+  },
+  {
+    "body_page": 62,
+    "physical_page": 80,
+    "title": "4.13 Source extract for rotary positions"
+  },
+  {
+    "body_page": 63,
+    "physical_page": 81,
+    "title": "4.14 Source extract for attention integration"
+  },
+  {
+    "body_page": 64,
+    "physical_page": 82,
+    "title": "4.15 Source extract for record handling"
+  },
+  {
+    "body_page": 65,
+    "physical_page": 83,
+    "title": "4.16 Published study and implementation stage"
+  },
+  {
+    "body_page": 66,
+    "physical_page": 84,
+    "title": "4.17 Retrieval and position study"
+  },
+  {
+    "body_page": 67,
+    "physical_page": 85,
+    "title": "4.18 Attribution results at tight budgets"
+  },
+  {
+    "body_page": 68,
+    "physical_page": 86,
+    "title": "4.19 Attribution interpretation"
+  },
+  {
+    "body_page": 69,
+    "physical_page": 87,
+    "title": "4.20 Conversation results at 10 and 20 percent"
+  },
+  {
+    "body_page": 70,
+    "physical_page": 88,
+    "title": "4.21 Conversation results at 30 and 40 percent"
+  },
+  {
+    "body_page": 71,
+    "physical_page": 89,
+    "title": "4.22 Conversation quality and runtime trade off"
+  },
+  {
+    "body_page": 72,
+    "physical_page": 90,
+    "title": "4.23 Consensus update results"
+  },
+  {
+    "body_page": 73,
+    "physical_page": 91,
+    "title": "4.24 Consensus integrity and corrected analysis"
+  },
+  {
+    "body_page": 74,
+    "physical_page": 92,
+    "title": "4.25 Incident stream diagnostic results"
+  },
+  {
+    "body_page": 75,
+    "physical_page": 93,
+    "title": "4.26 Incident memory and latency"
+  },
+  {
+    "body_page": 76,
+    "physical_page": 94,
+    "title": "4.27 Stopped practical task pilots"
+  },
+  {
+    "body_page": 77,
+    "physical_page": 95,
+    "title": "4.28 Presentation snapshots and their role"
+  },
+  {
+    "body_page": 78,
+    "physical_page": 96,
+    "title": "4.29 Cross experiment comparison"
+  },
+  {
+    "body_page": 79,
+    "physical_page": 97,
+    "title": "4.30 Threats to validity"
+  },
+  {
+    "body_page": 80,
+    "physical_page": 98,
+    "title": "4.31 Implementation and comparison summary"
+  },
+  {
+    "body_page": 81,
+    "physical_page": 99,
+    "title": "Conclusion"
+  },
+  {
+    "body_page": 82,
+    "physical_page": 100,
+    "title": "5.1 Conclusions"
+  },
+  {
+    "body_page": 83,
+    "physical_page": 101,
+    "title": "5.2 Issues and limitations"
+  },
+  {
+    "body_page": 84,
+    "physical_page": 102,
+    "title": "5.3 Advantages and lessons learned"
+  },
+  {
+    "body_page": 85,
+    "physical_page": 103,
+    "title": "5.4 Future scope"
+  },
+  {
+    "body_page": 86,
+    "physical_page": 104,
+    "title": "References"
+  },
+  {
+    "body_page": 87,
+    "physical_page": 105,
+    "title": "References"
+  },
+  {
+    "body_page": 88,
+    "physical_page": 106,
+    "title": "Published paper 1"
+  },
+  {
+    "body_page": 89,
+    "physical_page": 107,
+    "title": "Published paper 2"
+  },
+  {
+    "body_page": 90,
+    "physical_page": 108,
+    "title": "Published paper 3"
+  },
+  {
+    "body_page": 91,
+    "physical_page": 109,
+    "title": "Published paper 4"
+  },
+  {
+    "body_page": 92,
+    "physical_page": 110,
+    "title": "Published paper 5"
+  },
+  {
+    "body_page": 93,
+    "physical_page": 111,
+    "title": "Published paper 6"
+  },
+  {
+    "body_page": 94,
+    "physical_page": 112,
+    "title": "Published paper 7"
+  },
+  {
+    "body_page": 95,
+    "physical_page": 113,
+    "title": "Published paper 8"
+  }
+]

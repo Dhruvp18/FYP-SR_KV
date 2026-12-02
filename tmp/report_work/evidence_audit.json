@@ -1,0 +1,399 @@
+{
+  "conversation_pilot_v1": {
+    "path": "results/conversation_pilot_v1/pilot.jsonl",
+    "records": 900,
+    "cells": {
+      "('full', 1.0)": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.1)": {
+        "n": 100,
+        "accuracy": 0.27
+      },
+      "('streaming_llm', 0.2)": {
+        "n": 100,
+        "accuracy": 0.4
+      },
+      "('snapkv_unified', 0.1)": {
+        "n": 100,
+        "accuracy": 0.68
+      },
+      "('snapkv_unified', 0.2)": {
+        "n": 100,
+        "accuracy": 0.85
+      },
+      "('recency_hard_evict', 0.1)": {
+        "n": 100,
+        "accuracy": 0.46
+      },
+      "('recency_hard_evict', 0.2)": {
+        "n": 100,
+        "accuracy": 0.62
+      },
+      "('sr_kv', 0.1)": {
+        "n": 100,
+        "accuracy": 0.45
+      },
+      "('sr_kv', 0.2)": {
+        "n": 100,
+        "accuracy": 0.73
+      }
+    },
+    "sha256": "2ab40231370f284c3cc1120438ff26672bc7e8f1acb1c2fea4ddcc2c15630611"
+  },
+  "conversation_pilot_30_40_v1": {
+    "path": "results/conversation_pilot_30_40_v1/pilot.jsonl",
+    "records": 900,
+    "cells": {
+      "('full', 1.0)": {
+        "n": 100,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.3)": {
+        "n": 100,
+        "accuracy": 0.52
+      },
+      "('streaming_llm', 0.4)": {
+        "n": 100,
+        "accuracy": 0.62
+      },
+      "('snapkv_unified', 0.3)": {
+        "n": 100,
+        "accuracy": 0.93
+      },
+      "('snapkv_unified', 0.4)": {
+        "n": 100,
+        "accuracy": 0.98
+      },
+      "('recency_hard_evict', 0.3)": {
+        "n": 100,
+        "accuracy": 0.79
+      },
+      "('recency_hard_evict', 0.4)": {
+        "n": 100,
+        "accuracy": 0.91
+      },
+      "('sr_kv', 0.3)": {
+        "n": 100,
+        "accuracy": 0.88
+      },
+      "('sr_kv', 0.4)": {
+        "n": 100,
+        "accuracy": 0.97
+      }
+    },
+    "sha256": "b97cc7ad486f55828d9155eaf29885c73cdaacdfffb90adb31f2c10ee4681eba"
+  },
+  "consensus_update_30_40_v1": {
+    "path": "results/consensus_update_30_40_v1/pilot.jsonl",
+    "records": 1650,
+    "cells": {
+      "('full', 1.0, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('full', 1.0, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('full', 1.0, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.3, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.08
+      },
+      "('streaming_llm', 0.3, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.3, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.4, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.4, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('streaming_llm', 0.4, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('snapkv_unified', 0.3, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.84
+      },
+      "('snapkv_unified', 0.3, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 0.92
+      },
+      "('snapkv_unified', 0.3, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 0.98
+      },
+      "('snapkv_unified', 0.4, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.9
+      },
+      "('snapkv_unified', 0.4, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('snapkv_unified', 0.4, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('recency_hard_evict', 0.3, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.46
+      },
+      "('recency_hard_evict', 0.3, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 0.96
+      },
+      "('recency_hard_evict', 0.3, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('recency_hard_evict', 0.4, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.78
+      },
+      "('recency_hard_evict', 0.4, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('recency_hard_evict', 0.4, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('centroid_merge', 0.3, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.84
+      },
+      "('centroid_merge', 0.3, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 0.98
+      },
+      "('centroid_merge', 0.3, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('centroid_merge', 0.4, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.9
+      },
+      "('centroid_merge', 0.4, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('centroid_merge', 0.4, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('sr_kv', 0.3, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.4
+      },
+      "('sr_kv', 0.3, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 0.94
+      },
+      "('sr_kv', 0.3, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('sr_kv', 0.4, 'consensus_n1')": {
+        "n": 50,
+        "accuracy": 0.62
+      },
+      "('sr_kv', 0.4, 'consensus_n3')": {
+        "n": 50,
+        "accuracy": 1.0
+      },
+      "('sr_kv', 0.4, 'consensus_n5')": {
+        "n": 50,
+        "accuracy": 1.0
+      }
+    },
+    "sha256": "8ffbe15a77404f6cc9d7a5ef80a1956678f8d12f36b12d3285e4441a69a7d4a5"
+  },
+  "attribution": {
+    "('snapkv_unified', 0.1)": {
+      "n": 50,
+      "accuracy": 0.18
+    },
+    "('snapkv_unified', 0.15)": {
+      "n": 50,
+      "accuracy": 0.22
+    },
+    "('centroid_merge', 0.1)": {
+      "n": 50,
+      "accuracy": 0.18
+    },
+    "('centroid_merge', 0.15)": {
+      "n": 50,
+      "accuracy": 0.18
+    },
+    "('sr_kv', 0.1)": {
+      "n": 50,
+      "accuracy": 0.28
+    },
+    "('sr_kv', 0.15)": {
+      "n": 50,
+      "accuracy": 0.3
+    }
+  },
+  "incident": {
+    "full": {
+      "n": 12,
+      "accuracy": 0.5,
+      "macro_f1": 0.37333333333333335,
+      "missed_alert_rate": 0.6,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.5,
+        "1": 0.5,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.3333333333333333,
+        "persistent": 0.3333333333333333,
+        "recovery": 0.3333333333333333,
+        "recurrence": 1.0
+      },
+      "mean_ingest_seconds": 0.6397748580000098,
+      "mean_probe_seconds": 0.3728027695833589,
+      "peak_gpu_gib": 3.3383522033691406,
+      "max_retained_kv_mib": 166.87890625
+    },
+    "streaming_llm": {
+      "n": 12,
+      "accuracy": 0.25,
+      "macro_f1": 0.16153846153846155,
+      "missed_alert_rate": 0.9,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.0,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.0,
+        "persistent": 0.0,
+        "recovery": 0.3333333333333333,
+        "recurrence": 0.6666666666666666
+      },
+      "mean_ingest_seconds": 0.5739227805833025,
+      "mean_probe_seconds": 0.36062481941670893,
+      "peak_gpu_gib": 2.9231114387512207,
+      "max_retained_kv_mib": 14.0
+    },
+    "snapkv_unified": {
+      "n": 12,
+      "accuracy": 0.25,
+      "macro_f1": 0.16153846153846155,
+      "missed_alert_rate": 0.9,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.0,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.0,
+        "persistent": 0.0,
+        "recovery": 0.3333333333333333,
+        "recurrence": 0.6666666666666666
+      },
+      "mean_ingest_seconds": 0.7081472148333129,
+      "mean_probe_seconds": 0.48545645108322333,
+      "peak_gpu_gib": 2.956294059753418,
+      "max_retained_kv_mib": 14.0
+    },
+    "recency_hard_evict": {
+      "n": 12,
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.3127272727272728,
+      "missed_alert_rate": 0.7,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.5,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.0,
+        "persistent": 0.3333333333333333,
+        "recovery": 0.3333333333333333,
+        "recurrence": 1.0
+      },
+      "mean_ingest_seconds": 0.7334514846666783,
+      "mean_probe_seconds": 0.4659954840833507,
+      "peak_gpu_gib": 2.956294059753418,
+      "max_retained_kv_mib": 14.0
+    },
+    "centroid_merge": {
+      "n": 12,
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.29999999999999993,
+      "missed_alert_rate": 0.8,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.0,
+        "persistent": 0.0,
+        "recovery": 0.6666666666666666,
+        "recurrence": 0.6666666666666666
+      },
+      "mean_ingest_seconds": 1.6468778986666166,
+      "mean_probe_seconds": 1.034926627416591,
+      "peak_gpu_gib": 2.956294536590576,
+      "max_retained_kv_mib": 14.0
+    },
+    "sr_kv": {
+      "n": 12,
+      "accuracy": 0.4166666666666667,
+      "macro_f1": 0.3127272727272728,
+      "missed_alert_rate": 0.7,
+      "false_alert_rate": 0.0,
+      "wrong_service_rate": 0.0,
+      "invalid_rate": 0.0,
+      "per_checkpoint": {
+        "0": 0.5,
+        "1": 0.25,
+        "2": 0.5
+      },
+      "per_scenario": {
+        "handoff": 0.0,
+        "persistent": 0.3333333333333333,
+        "recovery": 0.3333333333333333,
+        "recurrence": 1.0
+      },
+      "mean_ingest_seconds": 1.6590332925833309,
+      "mean_probe_seconds": 0.9526399410000295,
+      "peak_gpu_gib": 2.956294536590576,
+      "max_retained_kv_mib": 14.0
+    }
+  }
+}

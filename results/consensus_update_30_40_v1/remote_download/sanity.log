@@ -1,0 +1,236 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:32,  3.63it/s]Loading weights:  20%|█▉        | 66/338 [00:00<00:01, 224.20it/s]Loading weights:  31%|███       | 105/338 [00:00<00:00, 264.24it/s]Loading weights:  42%|████▏     | 142/338 [00:00<00:00, 284.65it/s]Loading weights:  52%|█████▏    | 177/338 [00:00<00:00, 284.62it/s]Loading weights:  62%|██████▏   | 210/338 [00:00<00:00, 295.87it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 297.43it/s]Loading weights:  83%|████████▎ | 280/338 [00:01<00:00, 315.45it/s]Loading weights:  93%|█████████▎| 315/338 [00:01<00:00, 321.37it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 278.96it/s]
+[sanity] 5/165 answers; full b=1.0; elapsed=14.1s
+[sanity] 10/165 answers; full b=1.0; elapsed=28.0s
+[sanity] 15/165 answers; full b=1.0; elapsed=42.2s
+[sanity] 20/165 answers; streaming_llm b=0.3; elapsed=56.9s
+[sanity] 25/165 answers; streaming_llm b=0.3; elapsed=71.2s
+[sanity] 30/165 answers; streaming_llm b=0.3; elapsed=86.0s
+[sanity] 35/165 answers; streaming_llm b=0.4; elapsed=101.6s
+[sanity] 40/165 answers; streaming_llm b=0.4; elapsed=117.5s
+[sanity] 45/165 answers; streaming_llm b=0.4; elapsed=134.0s
+[sanity] 50/165 answers; snapkv_unified b=0.3; elapsed=150.8s
+[sanity] 55/165 answers; snapkv_unified b=0.3; elapsed=166.9s
+[sanity] 60/165 answers; snapkv_unified b=0.3; elapsed=183.2s
+[sanity] 65/165 answers; snapkv_unified b=0.4; elapsed=200.5s
+[sanity] 70/165 answers; snapkv_unified b=0.4; elapsed=217.1s
+[sanity] 75/165 answers; snapkv_unified b=0.4; elapsed=233.5s
+[sanity] 80/165 answers; recency_hard_evict b=0.3; elapsed=250.2s
+[sanity] 85/165 answers; recency_hard_evict b=0.3; elapsed=266.7s
+[sanity] 90/165 answers; recency_hard_evict b=0.3; elapsed=283.3s
+[sanity] 95/165 answers; recency_hard_evict b=0.4; elapsed=300.1s
+[sanity] 100/165 answers; recency_hard_evict b=0.4; elapsed=316.5s
+[sanity] 105/165 answers; recency_hard_evict b=0.4; elapsed=333.0s
+[sanity] 110/165 answers; centroid_merge b=0.3; elapsed=353.0s
+[sanity] 115/165 answers; centroid_merge b=0.3; elapsed=372.2s
+[sanity] 120/165 answers; centroid_merge b=0.3; elapsed=391.5s
+[sanity] 125/165 answers; centroid_merge b=0.4; elapsed=411.7s
+[sanity] 130/165 answers; centroid_merge b=0.4; elapsed=431.1s
+[sanity] 135/165 answers; centroid_merge b=0.4; elapsed=450.3s
+[sanity] 140/165 answers; sr_kv b=0.3; elapsed=470.4s
+[sanity] 145/165 answers; sr_kv b=0.3; elapsed=489.7s
+[sanity] 150/165 answers; sr_kv b=0.3; elapsed=509.1s
+[sanity] 155/165 answers; sr_kv b=0.4; elapsed=529.1s
+[sanity] 160/165 answers; sr_kv b=0.4; elapsed=548.5s
+[sanity] 165/165 answers; sr_kv b=0.4; elapsed=567.9s
+SANITY PASS {'full_accuracy': 1.0, 'full_by_variant': {'consensus_n1': 1.0, 'consensus_n3': 1.0, 'consensus_n5': 1.0}, 'records': 165}
+{
+  "full/b1.0/consensus_n1": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.6212269546000018,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "full/b1.0/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.5604976469999654,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "full/b1.0/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.572621158200036,
+    "peak_gpu_gib": 4.917342185974121
+  },
+  "streaming_llm/b0.3/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.0,
+    "mean_seconds": 2.6536658085999987,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.3/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.6673836328000107,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.3/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.700191821999988,
+    "peak_gpu_gib": 4.841794013977051
+  },
+  "streaming_llm/b0.4/consensus_n1": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9358964644000025,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "streaming_llm/b0.4/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.9310683502000074,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "streaming_llm/b0.4/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 2.967034758199998,
+    "peak_gpu_gib": 4.852582931518555
+  },
+  "snapkv_unified/b0.3/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.0460730920000287,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.3/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0111245236000057,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.3/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.027550763399995,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "snapkv_unified/b0.4/consensus_n1": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0803644920000126,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "snapkv_unified/b0.4/consensus_n3": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.0860383693999665,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "snapkv_unified/b0.4/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0859976023999933,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.3/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.6,
+    "mean_seconds": 3.0755241406000096,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.3/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.061972186199978,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.3/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0628983223999966,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "recency_hard_evict/b0.4/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.071536306000007,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.4/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.0588637862000043,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "recency_hard_evict/b0.4/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.05147531460002,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.3/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.6876854628000273,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.3/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6423735041999863,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.3/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6386976183999877,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "centroid_merge/b0.4/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.672410861199978,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.4/consensus_n3": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.672464049599989,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "centroid_merge/b0.4/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6429807199999686,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.3/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.6,
+    "mean_seconds": 3.6852543138000327,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.3/consensus_n3": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.6807008744000087,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.3/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.648800852000022,
+    "peak_gpu_gib": 5.160401821136475
+  },
+  "sr_kv/b0.4/consensus_n1": {
+    "n": 5,
+    "accuracy": 0.8,
+    "mean_seconds": 3.6849014584000086,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.4/consensus_n3": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6590794167999774,
+    "peak_gpu_gib": 5.1711907386779785
+  },
+  "sr_kv/b0.4/consensus_n5": {
+    "n": 5,
+    "accuracy": 1.0,
+    "mean_seconds": 3.6539730498000154,
+    "peak_gpu_gib": 5.1711907386779785
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "state": "complete",
+  "budgets": [
+    0.3,
+    0.4
+  ],
+  "dataset": "eval.consensus_update",
+  "dataset_sha256": "513b35d0965bf4c7d1ad0d6831d10b8b8f469d2ce168963c2415879e5839e6f1",
+  "seeds": {
+    "sanity": 261017,
+    "pilot": 261018
+  },
+  "gpu": "Tesla T4",
+  "sanity_gate_pass": true,
+  "sanity_records": 165,
+  "sanity_full_accuracy": 1.0,
+  "pilot_answers": 1650,
+  "pilot_cells": 33,
+  "answers_per_cell": 50,
+  "cache_accounting_valid": true,
+  "compressed_caches_within_budget": true,
+  "paired_contexts_identical": true,
+  "source_archive_sha256": "66fcbc861ee818d6680180cf51e7283632f889d69fa792ff38c5f537c59de358",
+  "analysis_supported": false
+}

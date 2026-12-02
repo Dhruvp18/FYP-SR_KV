@@ -1,0 +1,292 @@
+PAGE 1
+SR - KV  CACHE
+MANAGEMENT 
+IN  LLMS
+FINAL YEAR PROJECT PRESENTATION
+OCT 18, 2026
+CHAITRA SAMANT 
+KEVIN SHAH
+DHRUV PANCHAL 
+VIDHI ROHIRA 
+- 231070055
+- 231070060
+- 231070038
+- 231071052
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+UNDER GUIDANCE OF PROF. PRAMILA M. CHAWAN 
+
+
+PAGE 2
+CONCLUSION
+RESULTS
+EXPERIMENT
+BACKGROUND
+THE PROBLEM
+SR - KV APPROACH
+TABLE OF 
+CONTENT
+
+
+PAGE 3
+LLMs write one token at a time
+Attention: Each new token looks back at all previous
+tokens
+Every token is stored as a Key ("what I contain") and a
+Value ("what I offer")
+Past Keys and Values never change, so we save them
+instead of recomputing
+That saved memory is the KV cache
+THEPROBLEMWITH LLMS
+
+
+PAGE 4
+The cache grows with every token, and it never
+shrinks
+GPU Memory = Model Weights + KV Cache
+Longer context means more GPU memory used
+Every user needs their own cache, so memory
+multiplies
+Reading a huge cache at every step also slows
+generation
+THEPROBLEMWITH LLMS
+
+
+PAGE 5
+Keep only a budget of the cache, such as
+40% of the full size
+For everything else there are two options: 
+evict it (delete it) 
+merge it (fold it into one summary slot)
+WHAT  CAN
+WE  DO ?
+The hard part: which tokens matter? We can't know until the next question arrives
+Our goal: a smaller cache with answers that stay good, on a 16 GB GPU
+
+
+PAGE 6
+APPROACHES
+Full cache and StreamingLLM are our reference
+points
+SnapKV, centroid-merge and SR-KV are one
+method with two switches
+Switch 1: merge dropped tokens, don't delete them
+Switch 2: favour recent tokens
+Same code for all three, so any difference comes
+from one switch, not different implementations
+1.Reference Methods (Full Cache & StreamingLLM)
+2.Scored Methods (SnapKV & Centroid-merge)
+3.SR-KV
+
+
+PAGE 7
+FULL CACHE
+Keeps every token's Key and Value
+Best possible quality, our upper reference
+Memory grows without limit
+STREAMINGLLM
+Keeps only the first few "sink" tokens plus a
+window of recent ones
+A fixed rule, with no scoring
+Everything in the middle is forgotten
+REFERENCE  METHODS
+
+
+PAGE 8
+SNAPKV
+The last few tokens look back and vote on
+what matters
+Keep the top-scored tokens, delete the rest
+Cheap: never builds the full attention matrix
+CENTROID - MERGE
+Same scoring as SnapKV
+Instead of deleting, similar dropped tokens
+fold into one summary slot
+Same budget, but a trace of what was
+removed is kept
+SCORED  METHODS
+
+
+PAGE 9
+Builds on centroid-merge by adding recency
+importance = α · attention + β · recency
+Keep the top-scored tokens and merge the
+rest into summary slots
+Merged slots get a RoPE position, weighted by
+attention
+Same code as centroid-merge, with one
+switch turned on
+SR - KV
+
+
+PAGE 10
+THEEXPERIMENT
+Model: Qwen2.5-1.5B-Instruct
+Passage: 8,192 tokens of essay text, with a fact hidden
+inside
+The fact: one person's team, restated 4 times at
+scattered points, plus 2 decoys
+The question comes after compression, so no
+method can peek at it
+Answer: a single letter (A–D), scored right or wrong,
+not on wording
+Cache budgets: 10% and 15%
+Methods: SnapKV, centroid-merge and SR-KV, with
+full cache as the reference
+Size: 50 passages per budget, per question type
+
+
+PAGE 11
+The most obvious difference between real essays and the things one has to write in school is
+that real essays are not exclusively about English literature. … And so all over the country
+students are writing not about how Marcus Whitfield was formally assigned to the Yellow
+team at the start of the project. a baseball team with a small budget might compete with the
+Yankees … but about symbolism in Dickens. Ericsson was asked to lead the Blue Team
+… by 1350 someone who wanted to learn about science could find better teachers than Aristotle
+in his own era. Priya Osei briefly consulted with the Red team on an unrelated matter. But
+schools change slower than scholarship. …
+… Oxford not till 1885 During the mid-project review, Marcus Whitfield's contributions were
+logged under the Yellow team's workstream. (Oxford had a chair of Chinese before it had one
+of English.) …
+… medieval universities were The Yellow team's final report specifically credited Marcus
+Whitfield for the initial design draft. mostly seminaries. …
+… the aim is never to be convincing per Marcus Whitfield later confirmed in an internal memo
+that the Yellow team had approved the change. se. …
+THEEXPERIMENT
+BASED ON THE PASSAGE ABOVE, WHICH TEAM WAS MARCUS WHITFIELD ASSIGNED TO? ANSWER WITH A
+SINGLE LETTER AND NOTHING ELSE.
+A) RED
+B) YELLOW
+C) GREEN
+D) BLUE
+DECOYS
+KEY FACTS
+
+
+PAGE 12
+10% Budget
+15% Budget
+0
+5
+10
+15
+20
+25
+30
+SnapKV
+C-merge
+SR - KV
+RESULTS
+At tighter budgets SR - KV performs the best
+At 10%, SR - KV = 28% Hit Rate compared to
+SnapKV and Centroid merging tied at 18%
+At 15%, SR - KV  = 30% Hit Rate compared
+to 22% (SnapKV) and 18% (Centroid
+Merge)
+INFERENCE
+Centroid - merging is consistently the worst
+performing appraoch
+Why such low accuracies?
+Was LLM the bottleneck?
+
+
+PAGE 13
+EXPERIMENT02
+Model: Qwen2.5-1.5B-Instruct
+Stream: service logs fed in time order
+Cache: fixed at 512 slots per layer and head, whatever
+the stream length
+Question asked 3 times during each stream
+Task: name the service with an unresolved failure.
+Only an explicit RECOVERY closes one
+4 scenarios: hand-off, recovery, recurrence,
+persistence
+Methods: full cache, StreamingLLM, SnapKV, recency-
+only, centroid-merge, SR-KV
+BASED ONLY ON THE LOGS SO FAR, WHICH SERVICE CURRENTLY HAS AN UNRESOLVED FAILURE? 
+A) database: investigate database connectivity      B) payments: investigate the payment gateway 
+C) auth: investigate authentication                             D) queue: investigate queue workers 
+E) NONE: no unresolved failure
+
+
+PAGE 14
+Accuracy (%)
+0
+10
+20
+30
+40
+50
+Full cache
+SR-KV
+C - merge
+SnapKV
+StreamingLLM
+RESULTS
+The database errors are scattered among
+dozens of harmless INFO lines, and nothing ever
+closes them. A model that forgets the ERROR
+lines, or reads the later "request completed
+successfully" lines as a fix, gets it wrong.
+WHY DID WE DO THIS
+Even the full cache scored only 50%, so the 1.5B
+model, not cache compression, was the
+limiting factor in this task
+A full cache is not realistic because it grows
+without limit as the stream continues.
+With only 512 slots (14 MiB vs 167 MiB), SR-KV
+reached 42% against the full cache's 50% 
+WAS LLM THE BOTTLENECK?
+
+
+PAGE 15
+At very tight budgets (10-15%) SR - KV was the
+strongest method
+In the streaming application, SR -KV was the best
+amongst its peers only behind Full Cache.
+The advantage in performance comes at a cost which
+is not memory but time.
+Full Cache required 167MiB compared to SR - KV
+with 14MiB
+SR - KV was  2.3× slower than recency-only on
+ingestion, and about 2× slower on QnA
+CONCLUSION
+Ingestion
+QnA
+Full cache
+StreamingLLM
+SnapKV
+Centroid-Merge
+SR - KV
+0
+50
+100
+150
+200
+Larger models (7B and up): a stronger model may handle tight budgets and the streaming task
+better, and the full-cache ceiling would rise above 50%
+Tasks the model can already solve in full, so that any accuracy lost to compression is measurable
+Faster clustering, since merging was about 2–4× slower than eviction
+FUTURE  SCOPE
+
+
+PAGE 16
+THANK YOU
+FINAL YEAR PROJECT PRESENTATION
+OCT 18, 2026
+CHAITRA SAMANT 
+KEVIN SHAH
+DHRUV PANCHAL 
+VIDHI ROHIRA 
+- 231070055
+- 231070060
+- 231070038
+- 231071052
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+- LY B.TECH COMPUTER ENGG
+UNDER GUIDANCE OF PROF. PRAMILA M. CHAWAN 
+SR-KV    CACHE      MANAEGEMENT      IN      LLMS

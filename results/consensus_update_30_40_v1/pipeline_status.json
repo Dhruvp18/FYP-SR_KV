@@ -1,0 +1,13 @@
+{
+  "stage": "analysis",
+  "state": "complete",
+  "budgets": [
+    0.3,
+    0.4
+  ],
+  "dataset": "eval.consensus_update",
+  "seeds": {
+    "sanity": 261017,
+    "pilot": 261018
+  }
+}

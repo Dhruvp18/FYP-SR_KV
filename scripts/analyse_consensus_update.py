@@ -33,7 +33,7 @@ def paired_interval(treatment, control, *, seed=270903):
     return dict(n=len(ids), difference=float(d.mean()), ci_low=float(lo), ci_high=float(hi))
 
 
-def analyse(rows):
+def analyse(rows, budgets=BUDGETS):
     groups = defaultdict(list)
     identities = defaultdict(set)
     for row in rows:
@@ -56,8 +56,30 @@ def analyse(rows):
             peak_gpu_gib=max(r["max_memory_allocated"] for r in records) / 1024**3,
         )
 
+    rankings = {}
+    compressed_methods = ("streaming_llm", "snapkv_unified",
+                         "recency_hard_evict", "centroid_merge", "sr_kv")
+    for budget in budgets:
+        for variant in VARIANTS:
+            present = [(method, summary[f"{method}/b{budget}/{variant}"]["accuracy"])
+                       for method in compressed_methods
+                       if f"{method}/b{budget}/{variant}" in summary]
+            if present:
+                ordered = sorted(present, key=lambda item: (-item[1], item[0]))
+                sr_score = summary.get(f"sr_kv/b{budget}/{variant}", {}).get("accuracy")
+                top_score = ordered[0][1]
+                top_count = sum(score == top_score for _, score in ordered)
+                rankings[f"b{budget}/{variant}"] = {
+                    "ordered_methods": [method for method, _ in ordered],
+                    "accuracy": {method: score for method, score in ordered},
+                    "sr_kv_competition_rank": (1 + sum(score > sr_score for _, score in ordered)
+                                                if sr_score is not None else None),
+                    "sr_kv_strictly_first": sr_score == top_score and top_count == 1,
+                    "sr_kv_tied_for_first": sr_score == top_score and top_count > 1,
+                }
+
     comparisons = {}
-    for budget in BUDGETS:
+    for budget in budgets:
         for variant in VARIANTS:
             treatment = scores.get(("sr_kv", budget, variant))
             if treatment is None:
@@ -84,7 +106,7 @@ def analyse(rows):
         return c is not None and c["ci_low"] <= 0 <= c["ci_high"], c
 
     per_budget_verdict = {}
-    for budget in BUDGETS:
+    for budget in budgets:
         n1_ok, c_n1 = control_collapsed(budget, "consensus_n1")
         n3_ok, c_n3 = win(budget, "consensus_n3")
         n5_ok, c_n5 = win(budget, "consensus_n5")
@@ -95,7 +117,8 @@ def analyse(rows):
             supported=bool(n1_ok and n3_ok and n5_ok and dose_shape),
         )
 
-    overall_supported = all(v["supported"] for v in per_budget_verdict.values())
+    overall_supported = bool(per_budget_verdict) and all(
+        v["supported"] for v in per_budget_verdict.values())
 
     # Diagnostic flag, not part of the verdict (protocol: report, don't
     # silently fold into the headline): does clustering alone explain a
@@ -105,14 +128,18 @@ def analyse(rows):
         if k.startswith("centroid_merge minus snapkv_unified/") and c["ci_low"] > 0
     )
 
+    protocol = ("experiments/consensus_update_30_40_protocol.md"
+                if set(budgets) == {0.3, 0.4}
+                else "experiments/consensus_update_protocol.md")
     return dict(
         summary=summary,
+        compressed_method_rankings=rankings,
         paired_comparisons=comparisons,
         per_budget_verdict=per_budget_verdict,
         supported=bool(overall_supported),
         clustering_alone_significant_wins=clustering_alone_hits,
         note=("Exploratory pilot, deliberately designed to favour SR-KV "
-              "(experiments/consensus_update_protocol.md). Not evidence of "
+              f"({protocol}). Not evidence of "
               "general or production superiority even if SUPPORTED."),
     )
 
@@ -120,9 +147,10 @@ def analyse(rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("results", type=Path)
+    p.add_argument("--budgets", type=float, nargs="+", default=list(BUDGETS))
     args = p.parse_args()
     rows = [json.loads(line) for line in args.results.read_text().splitlines() if line.strip()]
-    result = analyse(rows)
+    result = analyse(rows, budgets=tuple(args.budgets))
     path = args.results.with_name(args.results.stem + "_analysis.json")
     path.write_text(json.dumps(result, indent=2))
     print(json.dumps(result, indent=2))

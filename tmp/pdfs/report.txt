@@ -1,0 +1,2647 @@
+                                                 Dissertation Titled
+
+"FINANCIAL DATA ANALYSIS USING DATA
+              MINING TECHNIQUES"
+
+   Submitted in partial fulfillment of the requirements of the degree of Master of Technology
+                                                        By
+
+                                     ABHIJIT SAWANT
+                                          (112050007)
+                                         M. Tech. (CS)
+                                             2012-13
+
+                                    Under the guidance of
+                                   Mrs. P. M. CHAWAN
+
+            Department of Computer Science and Information Technology
+                         Veermata Jijabai Technological Institute
+
+            (An Autonomous institute affiliated to University of Mumbai)
+                                        Mumbai-400019
+                                             2012-13
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+             STATEMENT OF CANDIDATE
+
+I state that work embodied in this Project entitled "FINANCIAL DATA
+ANALYSIS USING DATA MINING TECHNIQUES" forms my own
+contribution of work under the guidance Mrs. P. M. Chawan at the Department of
+Computer Engg. and Information Technology, Veermata Jijabai Technological
+Institute. The report reflects the work done during the period of candidature but
+may include related preliminary material provided that it has not contributed to an
+award of previous degree. No part of this work has been used by me for the
+requirement of another degree except where explicitly stated in the body of the text
+and the attached statement.
+
+                                                                                  (Signature)
+                                                                               Abhijit Sawant
+                                                                             Roll No 112050007
+
+Date: _________
+
+VJTI, Mumbai  Page i
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                     APPROVAL SHEET
+
+The dissertation entitled "FINANCIAL DATA ANALYSIS USING DATA
+MINING TECHNIQUES" by Abhijit Sawant (112050007) is found to be
+satisfactory and is approved for the degree of Master of Technology.
+
+                                                                             ________________
+                                                                             ________________
+
+                                                                                          Examiner
+
+                                                                             ________________
+                                                                              Mrs. P. M. Chawan
+
+                                                                                     Project Guide
+
+Date: ______________
+Place: VJTI, MUMBAI
+
+VJTI, Mumbai  Page ii
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                         CERTIFICATE
+
+This is to certify that Mr Abhijit Sawant [112050007], a student of M. Tech. II
+(Computer Engineering), Veermata Jijabai Technological Institute (VJTI), Mumbai
+has successfully completed the Master of Technology Dissertation entitled
+"Financial Data Analysis Using Data Mining Techniques" under the guidance
+of Mrs. P. M. Chawan.
+
+_________________  ________________
+Mrs. P. M. Chawan  ________________
+Project Guide
+                              Examiner
+
+                            ________________
+                             Dr. B. B. Meshram
+                   Head, CS & IT Department
+
+VJTI, Mumbai       Page iii
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                 ACKNOWLEDGEMENT
+
+I would like to thank all those people whose support and cooperation has been an
+invaluable asset during the course of this Project. I would also like to thank our
+Guide Mrs. P. M. Chawan for guiding me throughout this project and giving it the
+present shape. It would have been impossible to complete the project without their
+support, valuable suggestions, criticism, encouragement and guidance.
+
+I convey my gratitude also to Dr. B. B. Meshram, Head of Department for his
+motivation and providing various facilities, which helped us greatly in the whole
+process of this project.
+
+I am also grateful for all other teaching and non-teaching staff members of the
+Computer Technology for directly or indirectly helping us for the completion of
+this project and the resources provided.
+
+                                                                                   Abhijit Sawant
+
+VJTI, Mumbai  Page iv
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              SYNOPSIS
+
+INTRODUCTION
+
+In Banking Sectors and other such leading organization the accurate assessment of consumer is
+of uttermost importance. Credit loans and finances have risk of being defaulted. These loans
+involve large amounts of capital and their non-retrieval can lead to major loss for the financial
+institution. Therefore, the accurate assessment of the risk involved is a crucial matter for banks
+and other such organizations. Not only is it important to minimize risk in granting credit but also
+the errors in declining any valid customer. This is to save the banks from lawsuits.
+
+Increasing the demand for consumer credit has led to the competition in credit industry. In India,
+there are an increasing number of people opting for loans for houses and cars and there is also a
+large demand for credit cards. Such credits can be defaulted upon and have a great impact on the
+economy of the country. Thus, assessing loan default risk is important for our economy.
+
+PROBLEM STATEMENT
+
+Lending organizations such as banks are perpetually risking loss while granting loans. In order to
+minimize this loss, banks assess the capability of the customer to payback the loans. The
+accurate assessment of the risk level involved is a major issue. Data mining is one of the
+techniques used for this analysis. The problem in this process is not only the accurate assessment
+to minimize the loss but also avoiding errors so that the banks can protect themselves from
+lawsuits.
+
+The main issue is identifying the different classes of customers and their differentiating
+characteristics. To perform Financial data analysis for a bank with respect to a customer using
+different data mining algorithms and developing an algorithm to perform financial data analysis.
+Another aim of this project is to display the comparison of the previous techniques and the new
+one with respect to their prediction proficiency and accuracy.
+
+VJTI, Mumbai            Page v
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+Report Orientation
+
+The report will compromise of four chapters with different content and scenarios providing the
+complete details about the project. The report is completed in such a way that it first provides the
+background Knowledge about the project and then gives the thorough details about it. It also has
+methodology and the conclusion. The different chapters of the report are as follows.
+
+Chapter 1: Background and Motivation
+
+This chapter will provide introduction to the project and motivation for performing it. This
+chapter describes current scenario, previous attempts, approach, and Problem statement.
+
+Chapter 2: Literature Review
+
+This chapter will provide literature studied of the project. The focus would be on the technology
+going to be used. In this we give detailed explanation of credit score, data warehouse, data
+mining, Decision Tree, Boosting, Other data mining Algorithms like neural network, genetic
+algorithm, Bayesian classification and support vector machine.
+
+Chapter 3: System Analysis and Design
+
+This chapter is basically divided into System analysis and System Design. In this chapter we
+have UML diagram like Use case, sequence diagram, collaboration diagram, activity diagram
+and component diagram. In it we also focus on detail information of the data sets and we also
+have time line chart.
+
+VJTI, Mumbai  Page vi
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+Chapter 4: Implementation and Comparison
+
+This chapter will tell about different techniques used for financial data analysis and there result.
+In this comparison of these techniques is also given to see which is better. Finally we also show
+modified algorithm result and its comparison with the previous one.
+
+Chapter 5: Conclusion
+
+This chapter gives the conclusion and the issues, advantages of the techniques to be used and the
+future Scope
+
+VJTI, Mumbai  Page vii
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                           ABSTRACT
+
+With the increase in number of persons taking loans there is a need for accurate
+assessment of consumer loan default risk in banking sector and other such leading
+organization. Since loans and finance have risk of being defaulted. It is not only
+important to minimize risk in granting credit but also the errors in declining any
+valid customer.
+
+For this Data mining techniques can be used. A lot of research has been done to
+develop model based on data mining techniques such as artificial neural network
+but not so much research is done on boosted decision tree technique.
+
+In this project we are performing financial data analysis using different data
+mining algorithm and developing efficient algorithm based on boosted decision
+tree to perform financial data analysis. The new designed algorithm would be easy
+to implement and have high accuracy. Another aim would be to compare the
+previous techniques and the new one with respect to their prediction, proficiency
+and accuracy.
+
+VJTI, Mumbai  Page viii
+                                               Financial Data Analysis Using Data Mining Techniques 2013
+
+     Arrangement of contents of project report
+
+1. Title sheet
+2. Statement of the Candidate
+3. Approval Sheet
+4. Certificate Sheet
+5. Acknowledgement
+6. Synopsis
+7. Abstract
+8. Table of contents
+9. List of figures
+10. List of screenshots
+11. List of Tables
+12. Content
+13. References
+14. Paper Published
+
+VJTI, Mumbai  Page ix
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Table of Content
+
+ABSTRACT ........................................................................................................................... viii
+
+1. Introduction and Background ..............................................................................................2
+   1.1 Introduction.......................................................................................................................2
+   1.2 Background .......................................................................................................................2
+      1.2.1 Previous Attempts.......................................................................................................3
+      1.2.2 Current Scenario .........................................................................................................3
+      1.2.3 Approach ....................................................................................................................4
+   1.3 Problem Statement ............................................................................................................4
+      1.3.1 Elaboration .................................................................................................................5
+      1.3.2 Proposed Method........................................................................................................6
+
+2. Literature Review ................................................................................................................8
+   2.1 Financial Data Analysis .....................................................................................................8
+      2.1.1 Latest Models Used ....................................................................................................9
+      2.1.2 Data Sources for Risk Assessment ..............................................................................9
+   2.2 Credit Scoring .................................................................................................................10
+      2.2.1 Type of scoring.........................................................................................................10
+      2.2.2 Application of Credit Scoring Models.......................................................................11
+   2.3 Data Warehouse ..............................................................................................................11
+   2.4 Data Mining ....................................................................................................................12
+      2.4.1 Evolution of data mining...........................................................................................12
+      2.4.2 Data Mining Techniques ...........................................................................................13
+
+VJTI, Mumbai                    Page x
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+   2.4.3 Data Mining Challenges............................................................................................13
+   2.4.4 Process of Data Mining.............................................................................................14
+2.5 Bayesian Classification....................................................................................................16
+2.6 Decision Trees.................................................................................................................19
+2.7 Boosting ..........................................................................................................................22
+2.8 Bagging ...........................................................................................................................25
+2.9 Random Forest Algorithm ...............................................................................................28
+2.10 Other Techniques ..........................................................................................................31
+   2.10.1 Neural Network ......................................................................................................31
+   2.10.2 Support vector machine ..........................................................................................35
+   2.10.3 K- nearest Neighbour..............................................................................................36
+
+3. System Analysis and Design..............................................................................................39
+   3.1 Data Warehouse for Bank................................................................................................39
+   3.2 Datasets of Bank..............................................................................................................40
+      3.2.1 Obtaining datasets.....................................................................................................40
+      3.2.2 Data sets Information................................................................................................41
+      3.2.3 Description of datasets..............................................................................................41
+         3.2.3.1Description of the Crx credit dataset ...................................................................41
+         3.2.3.2 Description of the German credit dataset ............................................................44
+         3.2.3.3 Description of the Australian credit dataset ........................................................49
+   3.4 Analysis of the System ....................................................................................................52
+      3.4.1 Use case Diagram .....................................................................................................52
+      3.4.2 Interaction Diagram ..................................................................................................54
+         3.4.2.1 Sequence Diagram .............................................................................................55
+
+VJTI, Mumbai  Page xi
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+         3.4.2.2 Collaboration Diagram.......................................................................................56
+      3.4.3 Activity Diagram ......................................................................................................57
+   3.5 System Design.................................................................................................................59
+      3.5.1 Component Diagram.................................................................................................59
+   3.6 Time Line Chart ..............................................................................................................61
+
+4. Implementation and Comparison .......................................................................................65
+   4.1 Introduction.....................................................................................................................65
+   4.2 Methodology Overview ...................................................................................................65
+   4.3 Bayesian Classification Algorithm...................................................................................66
+   4.4 Decision Tree ..................................................................................................................67
+   4.5 Boosting ..........................................................................................................................67
+   4.6 Bagging ...........................................................................................................................68
+   4.7 Random Forest Algorithm ...............................................................................................68
+   4.8 Modified Boosting...........................................................................................................69
+   4.9 Working Environment .....................................................................................................70
+      4.9.1 Software Requirement ..............................................................................................70
+      4.9.2 Hardware Requirement .............................................................................................70
+   4.10 Program Code................................................................................................................71
+   4.11 Snapshot........................................................................................................................79
+   4.12 Comparisons..................................................................................................................83
+      4.12.1 Table of Comparisons .............................................................................................83
+      4.12.2 Chart of Comparison...............................................................................................84
+      4.12.3 Comparing Boosting and Modified Boosting ..........................................................87
+
+VJTI, Mumbai  Page xii
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+5. Conclusion ........................................................................................................................89
+   5.1 Issues ..............................................................................................................................89
+   5.2 Advantages......................................................................................................................89
+   5.3 Future Scope ...................................................................................................................90
+
+References ................................................................................................................................92
+Appendix: Research Paper Published......................................................................................94
+
+VJTI, Mumbai  Page xiii
+               Financial Data Analysis Using Data Mining Techniques 2013
+
+              List of Figures
+
+Figure 1: Process of data mining ...............................................................................................15
+Figure 2: Bayesian Algorithm ...................................................................................................17
+Figure 3: Bayesian Algorithm ...................................................................................................18
+Figure 4: C4.5 Algorithm ..........................................................................................................19
+Figure 5: Decision Tree.............................................................................................................20
+Figure 6: The Boosting Algorithm AdaBoost ............................................................................23
+Figure 7: The Boosting Algorithm.............................................................................................24
+Figure 8: The Bagging Algorithm..............................................................................................27
+Figure 9: Random Forest Flowchart ..........................................................................................30
+Figure 10: Natural neurons (artist's conception) ........................................................................32
+Figure 11: An artificial neuron ..................................................................................................32
+Figure 12: A typical ANN .........................................................................................................33
+Figure 13: Genetic Algorithm Flowchart ...................................................................................34
+Figure 14: Support Vector Machine Principle............................................................................35
+Figure 15: The KNN Algorithm Example (for K=3)..................................................................37
+Figure 16: Data warehouse of Bank...........................................................................................39
+Figure 17: Architecture .............................................................................................................51
+Figure 18: Use case Diagram.....................................................................................................52
+Figure 19: Sequence Diagram ...................................................................................................55
+
+VJTI, Mumbai  Page xiv
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+Figure 20: Collaboration Diagram .............................................................................................56
+Figure 21: Activity Diagram for Performing Data mining..........................................................57
+Figure 22: Activity Diagram for Calculating the Accuracy ........................................................58
+Figure 23: Component Diagram ................................................................................................60
+Figure 24: Gantt chart/ Time line chart ......................................................................................61
+Figure 25: Graph of % Accuracy of Algorithms for Australian Dataset .....................................84
+Figure 26: Graph of % Accuracy of Algorithms for German Dataset .........................................84
+Figure 27: Graph of % Accuracy of Algorithms for Crx Dataset................................................85
+Figure 28: Comparing Boosting and Modified Boosting ............................................................87
+
+VJTI, Mumbai  Page xv
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                        List of Snapshots
+
+Snapshot 1. Classifying Classes for Different Datasets..................................................79
+Snapshot 2. Accuracy of Bayesian Classifier..........................................................79
+Snapshot 3. Accuracy of Decision Tree....................................................................80
+Snapshot 4. Accuracy of Boosting Algorithm...........................................................80
+Snapshot 5. Accuracy of Bagging Algorithm..........................................................81
+Snapshot 6. Accuracy of random Forest Algorithm...................................................81
+Snapshot 7. Accuracy of Modified Boosting Algorithm...............................................82
+
+VJTI, Mumbai  Page xvi
+                                                    Financial Data Analysis Using Data Mining Techniques 2013
+
+                          List of Tables
+
+Table 1. Evolution of Data Mining.....................................................................12
+Table 2. Dataset Information............................................................................41
+Table 3. Table of Comparison...........................................................................83
+
+VJTI, Mumbai  Page xvii
+                                          Financial Data Analysis Using Data Mining Techniques 2013
+
+1. Introduction and Background
+
+VJTI, Mumbai  Page 1
+                                      Financial Data Analysis Using Data Mining Techniques 2013
+
+              1. Introduction and Background
+
+1.1 Introduction
+
+Many financial institutions over the years have faced difficulties for a multitude of reasons, the
+major cause of serious banking problems continues to be directly related to lax credit standards
+for borrowers and counterparties, poor portfolio risk management, or a lack of attention to
+changes in economic or other circumstances that can lead to a deterioration in the credit standing
+of a bank's counterparties. Lending organizations such as banks are perpetually risking loss while
+granting credits. This is the case in not only developed but also developing countries. Banks in
+India too face this issue.
+
+In Banking Sectors and other such leading organization the accurate assessment of consumer is
+of uttermost importance. Credit loans and finances have risk of being defaulted. These loans
+involve large amounts of capital and their non-retrieval can lead to major loss for the financial
+institution. Therefore, the accurate assessment of the risk involved is a crucial matter for banks
+and other such organizations. Not only is it important to minimize risk in granting credit but also
+the errors in declining any valid customer. This is to save the banks from lawsuits.
+
+Increasing the demand for consumer credit has led to the competition in credit industry. In India,
+there are an increasing number of people opting for loans for houses and cars and there is also a
+large demand for credit cards. Such credits can be defaulted upon and have a great impact on the
+economy of the country. Thus, assessing loan default risk is important for our economy.
+
+1.2 Background
+
+Assessing of credit was usually done using statistical and mathematical methods by analysts. As
+the demand increased for credit so did the data to be analyzed. Managers had to develop machine
+learning techniques in order to process large amounts of data. Data mining techniques have
+
+VJTI, Mumbai  Page 2
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+gained popularity over the years because of their ability in discovering practical knowledge from
+the database and transforming them into useful information. Accuracy of prediction for each of
+these available techniques varies according to the methods used and the scenario or which it is
+built.
+
+1.2.1 Previous Attempts
+
+Traditionally, the risk involved in granting a loan was analyzed manually by risk analysts
+employed by banks for this purpose. They used statistical and mathematical calculations in order
+to make the decision. But the increasing use of credit cards and the procuring of loans have led to
+large amounts of data being collected. It is difficult to process this large amount of data by
+humans.
+
+With an effort to mechanize the analysis many algorithms were developed. The first researches
+into credit scoring were done by Fisher and Durand, who applied linear and quadratic
+discriminant analysis respectively to categorize credit applications as good or bad ones. Over the
+years a lot of research has gone into developing more efficient models. The models have usually
+depended on data collected from customers. Few researches and algorithms include domain
+knowledge in the analysis.
+
+1.2.2 Current Scenario
+
+Presently, a lot of research has been done to develop models based on artificial neural networks.
+Many different training techniques have been incorporated and have shown to improve accuracy.
+
+On the other hand research related to decision trees was slow but with the advent of boosting and
+bagging techniques there is some work done now. Boosted decision trees have been shown to
+have a higher accuracy than their equivalent artificial neural networks. But little research has
+been done in incorporating domain knowledge into this new technique.
+
+VJTI, Mumbai  Page 3
+                       Financial Data Analysis Using Data Mining Techniques 2013
+
+In India, currently, banks use commercial products based on data mining that already been
+trained. Little is done to improve the accuracy of these products.
+
+1.2.3 Approach
+
+Loan default risk assessment is one of the crucial issues which financial institutions, particularly
+banks are faced and determining the effective variables is one of the critical parts in this type of
+studies. The algorithm will be able to effectively predict the credit behaviour for each customer
+based on previous data. It will be able to estimate the credit level that should be granted to a
+customer if it is customized.
+
+We stress on building a general algorithm in order to estimate its accuracy and its improvement
+over other available techniques. This algorithm will be trained on available datasets and tested on
+the same. Banks will be able to customize it as per their requirements.
+
+1.3 Problem Statement
+
+To perform Financial data analysis for a bank with respect to a customer using different data
+mining algorithms and improving an algorithm to perform financial data analysis.
+
+Another aim of this project is to display the comparison of the previous techniques and the new
+one with respect to their prediction proficiency and accuracy.
+
+The main issue is identifying the different classes of customers and their differentiating
+characteristics. An algorithm is to be designed to find patterns in the behaviour of previous
+customers who have taken credit and predicting the behaviour of new customers based on these
+patterns. The algorithm should be easy to implement and should have high accuracy. It should
+also avoid misclassifying any customers in order to protect the banks from lawsuits. Many
+current techniques are available. The processes in decision tree algorithm are very similar when
+they build trees. We choose Boosted decision trees Algorithm for improvement. This algorithm
+
+VJTI, Mumbai           Page 4
+                   Financial Data Analysis Using Data Mining Techniques 2013
+
+looks at all possible distinguishing questions that could possibly break up the original training
+dataset into segments. The advantage of this method is that it is a white box model and simple to
+understand and implement.
+
+1.3.1 Elaboration
+
+Finance risk analysis or loan default risk analysis and finance risk management is important to
+financial institutions which provide loans to businesses and individuals. Credit can occur for
+various reasons: bank mortgages (or home loans), motor vehicle purchase finances, credit card
+purchases, installment purchases, and so on. Credit loans and finances have risk of being
+defaulted. The accurate assessment of consumer loan risk is of uttermost importance for lending
+organizations.
+
+Credit scoring is a widely used technique that helps financial institutions evaluates the likelihood
+for a credit applicant to default on the financial obligation and decide whether to grant credit or
+not. The precise judgment of the credit worthiness of applicants allows financial institutions to
+increase the volume of granted credit while minimizing possible losses. The increased number of
+potential applicants prompted the development of sophisticated techniques that automate the
+credit approval procedure and supervise the financial health of the borrower. To understand risk
+levels of credit users, credit providers normally collect vast amount of information on borrowers.
+The large volume of loan portfolios also implies that modest improvements in scoring accuracy
+may result in significant savings for financial institutions.
+
+The goal of a credit scoring model is to classify credit applicants into two classes: the "good
+credit" class that is liable to reimburse the financial obligation and the "bad credit" class that
+should be denied credit due to the high probability of defaulting on the financial obligation. The
+classification is contingent on characteristics of the borrower (such as age, education level,
+occupation, marital status and income), the repayment performance on previous loans and the
+type of loan. These models are also applicable to small businesses since these may be regarded
+as extensions of an individual costumer.
+
+VJTI, Mumbai       Page 5
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+In recent years, several quantitative methods have been proposed for finance risk evaluation.
+Among all existent approaches, data mining methods have found more popularity than the others
+because of their ability in discovering practical knowledge from the database and transforming
+them into useful information. Some of the popular current techniques used are based on artificial
+neural networks and decision trees.
+
+The system using data mining for financial risk analysis enables the bank to reduce the manual
+errors involved in the same. Customers need to provide specific data and the vagueness of
+normal banking is removed. Once enough data is available, the analysis model will use this data
+to reach a terminal node that contains the decision regarding the customer's credit worthiness.
+This decision making process is quick and saves time and resources for the bank.
+
+1.3.2 Proposed Method
+
+Many current techniques are available. We will choose decision trees for implementation.
+Boosted decision trees are much more effective than normal decision trees. A boosted decision
+tree has its accuracy increased by not only the large number of trees involved but also by the
+weights associated with these trees. This enables them to give accurate assessment of trees
+eliminating bias that was included while creating them.
+
+We propose to improve the boosted decision tree techniques by incorporating bagging into the
+AdaBoost process to improve its effectiveness. In our modified algorithm vertical bagging of the
+training dataset is done before creating each decision tree in the boosting algorithm.
+
+VJTI, Mumbai  Page 6
+                                  Financial Data Analysis Using Data Mining Techniques 2013
+
+              2. Literature Review
+
+VJTI, Mumbai  Page 7
+                       Financial Data Analysis Using Data Mining Techniques 2013
+
+              2. Literature Review
+
+2.1 Financial Data Analysis
+
+Financial Data Analysis is the method by which one calculates the creditworthiness of a business
+or organization. Financial Data Analysis involves a wide variety of financial analysis techniques,
+including ratio and trend analysis as well as the creation of projections and a detailed analysis of
+cash flows. Financial Data Analysis also includes an examination of collateral and other sources
+of repayment as well as credit history and management ability. Loan default risk assessment is
+easiest in instances where past experience can be combined with data. Loan default risk
+measurement relies upon having data, and tools to turn it into information. This types of data
+used can be classified.
+
+Classification of data can be done on the following:
+Sources: Internal system, customer supplied, or external agencies
+Frame: Time series versus multivariate snapshot
+Judgment: Objective (derived) or subjective (human opinion)
+Indicators: Leading or lagging
+Views: Backward (historical data) or forward (market prices)
+
+5 `C's was the first tool used for providing structure to credit-risk assessment
+Capacity: Ability to repay liabilities out of income
+Capital: Financial resources available to meet commitments should income not materialize.
+Conditions: how the current environment may impact upon the enterprise, whether via
+competition, economic, industry, or other factors
+Character: the quality of management: Who are they? What experience do they have? Are they
+well suited to lead the company?
+Collateral: Security provided, including the pledge of assets, guarantees from third parties, or
+other risk mitigation.
+
+VJTI, Mumbai  Page 8
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+2.1.1 Latest Models Used
+
+Pure Judgment: Low on structure, low on data. Relies upon subjective assessments, with no
+model or template.
+
+Expert System: Little data exists, but x underwriters have sufficient experience to develop a set
+of rules or model that can be used to either drive or guide decisions. They are seldom reliable
+enough to be the sole decision driver though, and there will usually be a judgmental overlay.
+Hybrid Models: Data availability varies. A combination of model types is used, depending upon
+what can be constructed for different aspects of the risk assessment. Outputs from different
+statistical, and possibly expert, models are integrated into a single model.
+Statistical Models: High on structure, high on data. While predictions are more reliable, they
+have the disadvantage of a data addiction--and only the best and most highly structured data will
+do.
+
+2.1.2 Data Sources for Risk Assessment
+
+Payment history: Information on borrowers' payment patterns, which is a loose surrogate for
+character/management.
+
+Principal assessments: A look at the entrepreneur(s) behind the business, including their credit
+
+histories.
+
+Financial statements: A review of obligors' financial positions, as presented in recent balance
+sheets and income statements.
+
+Environmental inputs: Review of industry and regional factors, whether using economic data
+
+and forecasts, or historical aggregates based on internal/bureau data.
+
+Market value of traded securities: The level, volatility, and buy/sell spreads of market prices
+provide forward-looking information, which is a summary of market participants' views on
+
+obligors' credit risk (the gold standard for corporate credit). Both bond and equity prices may be
+
+used.
+
+Human input: Relationship managers' and underwriters' eyes and ears are still a primary source
+of information. The goal is to ensure that their observations are as objective as possible, but in
+
+many instances, subjective inputs are required
+
+VJTI, Mumbai                                                            Page 9
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.2 Credit Scoring
+
+Credit scoring models are known as statistical models which have been widely used to predict
+the default risk of individuals or companies. These are multivariate models which use the main
+economic and financial indicators of a company or individuals' characteristic such as age, income
+and marital status as input, assign them a weight which reflect its relative importance in
+predicting default. The result is an index of credit worthiness that is expressed as a numerical
+score, which measures the borrower's probability of default. The initial credit scoring models are
+devised in the 1930s by authors such as Fisher and Durand.
+
+2.2.1 Type of scoring
+
+Based on Paleologo, G., Elisseeff, A., and Antonini, G., research there are different kinds of
+scoring:
+
+i) Application Scoring: This kind of scoring consists of estimation credit worthiness of a
+         new applicant who applies for credit. It estimates financial risk with respect to social,
+         demographic financial conditions of a new applicant to decide whether to grand credit
+         to them or not.
+
+ii) Behavioral Scoring: It is similar to application scoring with difference that it involves
+         existing customers, so the lender has some evidences about borrower's behavior to
+         dynamic management of portfolio process.
+
+iii) Collection Scoring: Collection scoring classifies customers into different groups
+         according to their levels of insolvency. In the other words, it separates the customers
+
+who need more decisive actions from those who do not require to be attended to
+
+immediately. These models are used in order to management of delinquent customers
+
+         from the first signs of delinquency.
+iv) Fraud Detection: It categorizes the applicants according to the probability that an
+
+applicant be guilty.
+
+VJTI, Mumbai          Page 10
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.2.2 Application of Credit Scoring Models
+
+i) Credit scoring for credit cards
+ii) Credit scoring for mortgages
+iii) Credit scoring for small business lending
+
+2.3 Data Warehouse
+
+A data warehouse is a type of computer database that is responsible for collecting and storing the
+information of a particular organization. The goal of using a data warehouse is to have an
+efficient way of managing information and analyzing data.
+
+A data warehouse is a relational database management system designed specifically to meet the
+needs of transaction processing systems. It is powerful technique making it possible to extract
+archived operational data and overcome inconsistencies between different legacy data formats. In
+addition to relational database, a data warehouse includes extraction, transportation,
+transformation, and loading solution, OLAP engine and other applications.
+
+Despite the fact that data warehouses can be designed in a number of different ways, they all
+share a number of important characteristics. Most data warehouses are subject oriented. This
+means that the information that is in the data warehouse is stored in a way that allows it to be
+connected to objects or events which occur in reality.
+
+A bank's data warehouse will have the financial details of its customers and their specific
+attributes such as their marital status, age etc. Once we have the details of the customers
+available in such a historical database we can form a dataset to train the algorithm.
+
+VJTI, Mumbai  Page 11
+                    Financial Data Analysis Using Data Mining Techniques 2013
+
+2.4 Data Mining
+
+Data mining (the analysis step of the "Knowledge Discovery in Databases" process, or KDD), a
+field at the intersection of computer science and statistics, is the process that attempts to discover
+patterns in large data sets. It utilizes methods at the intersection of artificial intelligence, machine
+learning, statistics, and database systems. The overall goal of the data mining process is to
+extract information from a data set and transform it into an understandable structure for further
+use. Aside from the raw analysis step, it involves database and data management aspects, data
+preprocessing, model and inference considerations, interestingness metrics, complexity
+considerations, post-processing of discovered structures, visualization, and online updating
+
+Data mining is the process of extracting knowledge from large amount of databases whether
+database is relational, temporal, spatial, multimedia etc. Data mining engine having different
+kinds of approach like classification, clustering , association, outliner's analysis. Each approach
+has a different technology like classification based on decision tree induction whether association
+based on interesting pattern generation. Data mining tools perform data analysis and may
+uncover important data patterns.
+
+2.4.1 Evolution of data mining
+
+Evolutionary Step   Enabling Technologies              Characteristics
+
+   Data Collection     Computers, tapes, disks           Retrospective, static data
+        (1960s)                                                    delivery
+                         Relational databases
+     Data Access    (RDBMS), Structured Query          Retrospective, dynamic data
+        (1980s)                                           delivery at record level
+                      Language (SQL), ODBC
+Data Warehousing &  On-line analytic processing        Retrospective, dynamic data
+  Decision Support   (OLAP), multidimensional           delivery at multiple levels
+        (1990s)     databases, data warehouses
+                                                          Prospective, proactive
+     Data Mining        Advanced algorithms,               information delivery
+ (Emerging Today)    multiprocessor computers,
+
+                          massive databases
+
+                    Table 1: Evolution of Data mining
+
+VJTI, Mumbai                                           Page 12
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.4.2 Data Mining Techniques
+
+The most commonly used techniques in data mining are:
+
+     Artificial neural networks: Non-linear predictive models that learn through training and
+         resemble biological neural networks in structure.
+
+     Decision trees: Tree-shaped structures that represent sets of decisions. These decisions
+         generate rules for the classification of a dataset. Specific decision tree methods include
+         Classification and Regression Trees (CART) and Chi Square Automatic Interaction
+         Detection (CHAID).
+
+     Genetic algorithms: Optimization techniques that use processes such as genetic
+         combination, mutation, and natural selection in a design based on the concepts of
+         evolution.
+
+     Nearest neighbour method: A technique that classifies each record in a dataset based on
+         a combination of the classes of the k record(s) most similar to it in a historical dataset
+         (where k ³ 1). Sometimes called the k-nearest neighbour technique.
+
+     Rule induction: The extraction of useful if-then rules from data based on statistical
+         significance.
+
+2.4.3 Data Mining Challenges
+
+     Increasing data dimensionality and data size.
+
+     Various forms of data.
+
+     New types of data like streaming data and multimedia data.
+
+     Efficiency in data access and information search methods.
+
+     Intelligent upgrade and integration methods.
+
+VJTI, Mumbai  Page 13
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.4.4 Process of Data Mining
+
+     Data cleaning - The first and most challenging step is to clean and to prepare the data for
+         data mining and statistical modelling. This is usually the most challenging step.
+
+     Data mart - The next step is to create a data mart containing the cleaned and prepared
+         data.
+
+     Derived attributes - It is rare for a model to built using only the attributes present in the
+         cleaned data; rather, additional attributes called derived attributes are usually defined. As
+         a single example, a stock on the S&P 500 has a price and an earning associated with it,
+         but the ratio of the price divided by the earnings is more important for many applications
+         than either single attribute considered by itself. The construction of the derived and data
+         attributes from the raw data is sometimes called shaping the data.
+
+     Modelling - Once the data is prepared and data mart is created, one or more statistical or
+         data mining models are built.
+
+     Post-processing - It is common to normalize the outputs of data mining models and to
+         apply business rules to the inputs and the outputs of the models. This is to ensure that the
+         scores and other outputs of the models are consistent with the over all business processes
+         the models are supporting.
+
+     Deployment - Once a statistical or data mining model has been produced by the steps
+         above, the next phase begins of deploying the model in operational systems. Deployment
+         usually consists of three different activities. First, data is scored using the statistical or
+         data mining model produced on a periodic basis, either daily , weekly or monthly, or
+         perhaps on a real time, or event driven basis. Second, these scores are deployed into
+         operational systems and also used as the basis for various reports. Third, on a periodic
+         basis, say monthly, a new model is built and compared to the existing model. If required,
+         the old model is replaced by the new model.
+
+VJTI, Mumbai  Page 14
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 1: Process of data mining
+
+VJTI, Mumbai                                    Page 15
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+2.5 Bayesian Classification
+
+A Bayes classifier is a simple probabilistic classifier based on applying Bayes' theorem (from
+Bayesian statistics) with strong (naive) independence assumptions and is particularly suited
+when the dimensionality of the inputs is high. A naive Bayes classifier assumes that the existence
+(or nonexistence) of a specific feature of a class is unrelated to the existence (or nonexistence) of
+any other feature.
+
+Classification is a form of data analysis which can be used to extract models describing
+important data classes. Classification predicts categorical labels (or discrete values).
+
+Data classification is a two step process. In the first step, a model is built describing a
+predetermined set of data classes or concepts. The model is constructed by analyzing database
+tuples described by attributes. Each tuple is assumed to belong to a predefined class, as
+determined by one of the attributes, called the class label attribute.
+
+In the context of classification, data tuples are also referred to as samples, examples, or objects.
+The data tuples analyzed to build the model collectively form the training data set. The
+individual tuples making up the training set are referred to as training samples and are randomly
+selected from the sample population. Since the class label of each training sample is provided,
+this step is also known as supervised learning.
+In the second step, the model is used for classification. First, the predictive accuracy of the
+model is estimated. The holdout method is a simple technique which uses a test set of class-
+labeled samples. These samples are randomly selected and are independent of the training
+samples.
+
+The accuracy of a model on a given test set is the percentage of test set samples that are correctly
+classified by the model. For each test sample, the known class label is compared with the learned
+model's class prediction for that sample. If the accuracy of the model is considered acceptable,
+the model can be used to classify future data tuples or objects for which the class label is not
+known.
+
+VJTI, Mumbai  Page 16
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+We can also see given below, a Bayesian algorithm and how it works in general though we
+haven't specified much about the working but used it as a reference in explaining the method.
+
+The major disadvantage of this model is that the predictive accuracy is highly correlated with
+this assumption.
+
+An advantage of this method is that it requires a small amount of training data to estimate the
+parameters (means and variances of the variables) necessary for classification.
+
+              Figure 2: Bayesian Algorithm
+
+VJTI, Mumbai                                Page 17
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 3: Bayesian Algorithm
+
+VJTI, Mumbai                                Page 18
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.6 Decision Trees
+
+A classification (decision) tree is a tree-like graph of decisions and their possible consequences.
+Topmost node in this tree is the root node on which a decision is supposed to be taken. In each
+inner node, it is done as a test on an attribute or input variable. Specifically each branch of the
+tree is a classification question and the leaves of the tree are partitions of the dataset with their
+classification. The processes in decision tree algorithms are very similar when they build trees.
+
+These algorithms look at all possible distinguishing questions that could possibly break up the
+original training dataset into segments that are nearly homogeneous with respect to the different
+classes being predicted. Some decision tree algorithms may use heuristics in order to pick the
+questions or even pick them at random. The advantage of this method is that it is a white box
+model and so it is simple to understand and explain, but the limitation of this model is that, it
+cannot be generalized into a designed structure for all contexts.
+
+A decision tree is a mapping from observations about an item to conclusion about its target value
+as a predictive model in data mining and machine learning. Generally, for such tree models,
+other descriptive names are classification tree or regression tree. In these tree structures, the leaf
+nodes represent classifications, the inner nodes represent the current predictive attributes and
+branches represent conjunctions of attributions that lead to the final classifications. The popular
+decision trees algorithms include ID3, C4.5 which is an extension of ID3 algorithm and CART.
+
+              Figure 4: C4.5 Algorithm
+
+VJTI, Mumbai                            Page 19
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 5: Decision Tree
+
+VJTI, Mumbai                           Page 20
+                        Financial Data Analysis Using Data Mining Techniques 2013
+
+Building Decision Tree
+
+A decision tree is a mapping from observations about an item to conclusion about its target value
+as a predictive model in data mining and machine learning.
+
+Suppose one has a database of several credit applicants described by n attributes or
+characteristics: x1; x2:::xn. These applicants belong to two classes which will be denoted by
+"good credits" and "bad credits". The goal of a credit scoring model is to build a classifier that
+separates the good credit sample from the bad credit sample.
+
+Decision tree divides customer loan segments into smaller sub segments recursively. A decision
+tree consists of a set of sequential binary splits of the data. The algorithm begins with a root node
+containing a sample of good and bad credit applicants. Then, the algorithm loops over all
+possible binary splits in order to find the attribute x and corresponding cut-off value c which
+gives the best separation into one side having mostly good credits and the other mostly bad
+credits.This process repeats until no further improvement can be made. Once the classification
+tree is created, it can be tested using test data for checking the accuracy.
+
+VJTI, Mumbai            Page 21
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+2.7 Boosting
+
+The concept of boosting applies to the area of predictive data mining, to generate multiple
+models or classifiers (for prediction or classification), and to derive weights to combine the
+predictions from those models into a single prediction or predicted classification (see also
+Bagging).
+
+A simple algorithm for boosting works like this: Start by applying some method (e.g., a tree
+classifier such as CART or CHAID) to the learning data, where each observation is assigned an
+equal weight. Compute the predicted classifications, and apply weights to the observations in the
+learning sample that are inversely proportional to the accuracy of the classification. In other
+words, assign greater weight to those observations that were difficult to classify (where the
+misclassification rate was high), and lower weights to those that were easy to classify (where the
+misclassification rate was low).
+
+In the context of CART for example, different misclassification costs (for the different classes)
+can be applied, inversely proportional to the accuracy of prediction in each class. Then apply the
+classifier again to the weighted data (or with different misclassification costs), and continue with
+the next iteration (application of the analysis method for classification to the re-weighted data).
+
+Boosting will generate a sequence of classifiers, where each consecutive classifier in the
+sequence is an "expert" in classifying observations that were not well classified by those
+preceding it. During deployment (for prediction or classification of new cases), the predictions
+from the different classifiers can then be combined (e.g., via voting, or some weighted voting
+procedure) to derive a single best prediction or classification.
+
+The most popular boosting algorithm is AdaBoost (Freund and Schapire, 1996) AdaBoost, short
+for Adaptive Boosting, is a machine learning algorithm, formulated by Yoav Freund and Robert
+Schapire It is a meta-algorithm, and can be used in conjunction with many other learning
+algorithms to improve their performance.
+
+VJTI, Mumbai  Page 22
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 6: The Boosting Algorithm AdaBoost
+
+VJTI, Mumbai                                             Page 23
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 7: The Boosting Algorithm
+
+VJTI, Mumbai                                    Page 24
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.8 Bagging
+
+"Bagging" (short for "bootstrap aggregating") is a different method for combining decision trees
+or other base classifiers. Similar to boosting, the base learning algorithm is run repeatedly in a
+series of rounds. However, the manner in which the base learner is called is different than in
+boosting. In particular, on each round, the base learner is trained on what is often called a
+"bootstrap replicate" of the original training set. Suppose the training set consists of m examples.
+Then a bootstrap replicate is a new training set that also consists of m examples, and which is
+formed by repeatedly selecting uniformly at random and with replacement m examples from the
+original training set. This means that the same example may appear multiple times in the
+bootstrap replicate, or it may appear not at all.
+Thus, on each of T rounds of bagging, a bootstrap replicate is created from the original training
+set. A base classifier is then trained on this replicate, and the process continues. After T rounds, a
+final combined classifier is formed which simply predicts with the majority vote of all of the
+base classifiers.
+
+Pseudocode:
+
+    1. Given training data (x1,y1),...,(xm,ym)
+
+    2. For t=1,..., T:
+
+             a. form bootstrap replicate dataset St by selecting m random examples from the
+                  training set with replacement
+
+             b. let ht be the result of training base learning algorithm on St
+
+    3. output combined classifier: H(x) = majority(h1(x),...,hT(x))
+
+Among the numerous applications of the non-parametric bootstrap, bagging has a very special
+place, since bootstrapping is used to define a predictor, instead of characterizing its distribution.
+
+VJTI, Mumbai  Page 25
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+Numerous experimental studies showed that bagging is very effective at reducing the
+generalization error of decision trees, stumps, naive Bayes classifiers or neural networks (Bauer
+and Kohavi 1999, Breiman 1996a,b, Dietterich 2000, Drucker 1997, Maclin and Opitz 1997,
+Quinlan 1996, Schapire et al. 1998). The almost systematical improvements observed in these
+studies motivated several theoretical works aiming at accounting for bagging's success. Breiman
+(1996a) presents bagging as a variance reduction procedure mimicking averaging over several
+learning sets. His argument would be definitive if averaging was performed on different learning
+sets, but it acts on bootstrap replicates of a single learning set. The work of Buja and Stuetzle
+(2000) on U-statistics details counter-examples for which bagging is proved to asymptotically
+increase squared bias and variance. Thus, although experimental results often show the expected
+variance reduction (Bauer and Kohavi 1999, Breiman 1996b, Schapire et al. 1998), several other
+stances have been explored to explain the success of bagging. A few selected pointers to the
+literature are listed below, a more comprehensive state of the art on the subject is provided in
+Grandvalet (2004).The theoretical analyses of Friedman and Hall (2000) and Buhlmann and Yu
+(2002) prove that bagging asymptotically stabilizes the estimation process, leading thus to a
+reduction in variance. In "bagging like strategies" the original training set is divided into N
+subsets of the same size. Each subset is used to create one classifier ­ a particular classifier is
+learned using this subset. A compound classifier is created as the aggregation of particular
+classifiers. The most known methods are: disjoint partitions, small bags, no replication small
+bags and disjoint bags.
+
+Simple Bagging Algorithm stated as:
+
+1. Draw a bootstrap replica of the training sample, each of same size as the previous one
+
+2. At each split, select a random sub-set of variables
+
+3. Now, train a new classifier on this replica
+
+4. Parallel algorithm => Build classifiers on all the replicas
+
+5. Classify new data by the majority vote of the classifiers built on all these replicas.
+
+VJTI, Mumbai                                                    Page 26
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 8: The Bagging Algorithm
+
+VJTI, Mumbai                                   Page 27
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.9 Random Forest Algorithm
+
+Random forests are an ensemble learning method for classification (and regression) that operate
+by constructing a multitude of decision trees at training time and outputting the class that is the
+mode of the classes output by individual trees. The algorithm for inducing a random forest was
+developed by Leo Breiman and Adele Cutler, and "Random Forests" is their trademark. The term
+came from random decision forest which was first proposed by Tin Kam Ho of Bell Labs in
+1995. The method combines Breiman's "bagging" idea and the random selection of features,
+introduced independently by Ho and Amit and Gemanin order to construct a collection of
+decision trees with controlled variation.
+
+The selection of a random subset of features is an example of the random subspace method,
+which, in Ho's formulation, is a way to implement stochastic discrimination proposed by Eugene
+Kleinberg.
+
+The introduction of random forests proper was first made in a paper by Leo Breiman. This paper
+describes a method of building a forest of uncorrelated trees using a CART like procedure,
+combined with randomized node optimization and bagging
+
+It is better to think of random forests as a framework rather than as a particular model. The
+framework consists of several interchangeable parts which can be mixed and matched to create a
+large number of particular models, all built around the same central theme. Constructing a model
+in this framework requires making several choices:
+
+    1. The shape of the decision to use in each node.
+    2. The type of predictor to use in each leaf.
+    3. The splitting objective to optimize in each node.
+    4. The method for injecting randomness into the trees.
+
+VJTI, Mumbai  Page 28
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+Random forests algorithm:
+
+(for both classification and regression) is as follows:
+    1. Draw ntree bootstrap samples from the original data.
+    2. For each of the bootstrap samples, grow an unpruned classification or regression tree,
+         with the following modification: at each node, rather than choosing the best split among
+         all predictors, randomly sample mtry of the predictors and choose the best split from
+         among those variables. (Bagging can be thought of as the special case of random forests
+         obtained when mtry = p, the number of predictors.)
+    3. Predict new data by aggregating the predictions of the ntree trees (i.e., majority votes for
+         classification, average for regression).
+
+VJTI, Mumbai  Page 29
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Figure 9: Random Forest Flowchart
+
+VJTI, Mumbai                                     Page 30
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.10 Other Techniques
+
+We will ultimately compare the profitability of the three most important data mining
+classification techniques: Artificial neural network, Bayesian classifier and support vector
+machine with the technique we develop. For this purpose, usually misclassification cost and area
+under the curve (AUC) are used for analyzing the results. However before we proceed towards
+doing that, let us understand what these methods basically are and how they are unique in their
+own words.
+
+2.10.1 Neural Network
+
+Before we proceed to explaining ANNs let us see what networks are all about. One efficient way
+of solving complex problems is following the lemma "Divide and conquer". A complex system
+may be decomposed into simpler elements, in order to be able to understand it. Also simple
+elements may be gathered to produce a complex system Networks are one approach for
+achieving this. There are a large number of different types of networks, but they all are
+characterized by the following components: a set of nodes, and connections between nodes.
+
+The nodes can be seen as computational units. They receive inputs, and process them to obtain
+an output. This processing might be very simple (such as summing the inputs), or quite complex
+(a node might contain another network and so on)
+
+The connections determine the information flow between nodes. They can be unidirectional,
+when the information flows only in one sense, and bidirectional, when the information flows in
+either sense.
+
+One type of network sees the nodes as `artificial neurons'. These are called artificial neural
+networks (ANNs). An artificial neuron is a computational model inspired in the natural neurons.
+Natural neurons receive signals through synapses located on the dendrites or membrane of the
+neuron. When the signals received are strong enough (surpass a certain threshold), the neuron is
+
+VJTI, Mumbai  Page 31
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+activated and emits a signal though the axon. This signal might be sent to another synapse, and
+might activate other neurons.
+
+                                       Figure 10: Natural neurons (artist's conception)
+
+The complexity of real neurons is highly abstracted when modeling artificial neurons. These
+basically consist of inputs (like synapses), which are multiplied by weights (strength of the
+respective signals), and then computed by a mathematical function which determines the
+activation of the neuron.
+
+                                                  Figure 11: An artificial neuron
+
+The higher a weight of an artificial neuron is, the stronger the input which is multiplied by it will
+be. Weights can also be negative, so we can say that the signal is inhibited by the negative
+weight. Depending on the weights, the computation of the neuron will be different. By adjusting
+the weights of an artificial neuron we can obtain the output we want for specific inputs. But
+when we have an ANN of hundreds or thousands of neurons, it would be quite complicated to
+find by hand all the necessary weights. But we can find algorithms which can adjust the weights
+of the ANN in order to obtain the desired output from the network. This process of adjusting the
+weights is called learning or training
+
+VJTI, Mumbai  Page 32
+                          Financial Data Analysis Using Data Mining Techniques 2013
+
+                          Figure 12: A typical ANN
+
+Genetic Algorithm
+
+Genetic Algorithm (GA) was developed by Holland in 1970. This incorporates Darwinian
+evolutionary theory with sexual reproduction. GA is stochastic search algorithm modeled on the
+process of natural selection, which underlines biological evolution.GA has been successfully
+applied in many search, optimization, and machine learning problems. GA process in an iteration
+manner by generating new populations of strings from old ones.
+
+Every string is the encoded binary, real etc., version of a candidate solution. An evaluation
+function associates a fitness measure to every string indicating its fitness for the problem.
+Standard GA apply genetic operators such selection, crossover and mutation on an initially
+random population in order to compute a whole generation of new strings.
+
+Genetic Algorithm Steps:
+
+· Selection deals with the probabilistic survival of the fittest, in that more fit chromosomes are
+chosen to survive. Where fitness is a comparable measure of how well a chromosome solves the
+problem at hand.
+
+· Crossover takes individual chromosomes from P combines them to form new ones.
+
+· Mutation alters the new solutions so as to add stochasticity in the search for better solutions.
+
+VJTI, Mumbai                                                                     Page 33
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+In general the main motivation for using GAs in the discovery of high-level prediction rules is
+that they perform a global search and cope better with attribute interaction than the greedy rule
+induction algorithms often used in data mining.
+
+              Figure 13: Genetic Algorithm Flowchart
+
+VJTI, Mumbai                                          Page 34
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2.10.2 Support vector machine
+
+Support vector machine is a classifier technique. This method involves three elements. A score
+formula which is a linear combination of features selected for the classification problem, an
+objective function which considers both training and test samples to optimize the classification
+of new data, an optimizing algorithm for determining the optimal parameters of training sample
+objective function.
+
+The advantages of the method are that, in the nonparametric case, SVM requires no data
+structure assumptions such as normal distribution and continuity. SVM can perform a nonlinear
+mapping from an original input space into a high dimensional feature space and this method is
+capable of handling both continuous and categorical predictions. The weaknesses of this method
+are that, it is difficult to interpret unless the features interpretable and standard formulations do
+not contain specification of business constraints
+
+                                         Figure 14: Support Vector Machine Principle  Page 35
+
+VJTI, Mumbai
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+2.10.3 K- nearest Neighbour
+
+Among the various methods of supervised statistical pattern recognition, the Nearest Neighbour
+rule achieves consistently high performance. A new sample is classified by calculating the
+distance to the nearest training case; the sign of that point then determines the classification of
+the sample.
+
+The k-NN classifier extends this idea by taking the k nearest points and assigning the sign of the
+majority. It is common to select k small and odd to break ties (typically 1, 3 or 5).
+
+Larger k values help reduce the effects of noisy points within the training data set, and the choice
+of k is often performed through cross-validation.
+
+There are many techniques available for improving the performance and speed of a nearest
+neighbour classification. One approach to this problem is to pre-sort the training sets in some
+way (such as kd-trees or Voronoi cells). Another solution is to choose a subset of the training
+data such that classification by the 1-NN rule (using the subset) approximates the Bayes
+classifier. This can result in significant speed improvements as k can now be limited to 1 and
+redundant data points have been removed from the training set. The nearest neighbour rule is
+quite simple, but very computationally intensive.
+
+Working
+
+1. k-NN classification has two stages:
+
+         a. The first is the determination of the nearest neighbours and
+         b. The second is the determination of the class using those neighbours
+2. The k nearest neighbours are selected based on this distance metric.
+3. Then there are a variety of ways in which the k nearest neighbours can be used to determine
+    the class of q.
+4. The most straightforward approach is to assign the majority class among the nearest
+    neighbours to the query
+
+VJTI, Mumbai                            Page 36
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+5. A fairly general technique to achieve this is distance weighted voting where the neighbours
+    get to vote on the class of the query case with votes weighted by the inverse of their distance
+    to the query.
+
+Advantage
+
+    1. Nonparametric architecture
+    2. Simple
+    3. Powerful
+    4. Requires no training time
+
+Disadvantages
+    1. Memory intensive
+    2. Classification/ estimation is slow
+
+              Figure 15: The KNN Algorithm Example (for K=3)
+
+VJTI, Mumbai                                                  Page 37
+                                      Financial Data Analysis Using Data Mining Techniques 2013
+
+3. System Analysis and Design
+
+VJTI, Mumbai  Page 38
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                 3. System Analysis and Design
+
+3.1 Data Warehouse for Bank
+
+A data warehouse is set up by a bank as per its policies. Unlike a database for its transactions and
+everyday use, the data warehouse of a bank is organized by subject.
+
+              Figure 16: Data warehouse of Bank
+
+VJTI, Mumbai                                     Page 39
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+This is the formation of a data warehouse for a particular bank. As seen it combines the data
+from its various databases and stores the historically accurate data by subject rather than its
+origin. Since it requires a lot of data to be processed we will use predefined and available
+databases.
+
+3.2 Datasets of Bank
+
+3.2.1 Obtaining datasets
+
+Data from the data warehouse about the customers is cleaned and processed. Relevant attributes
+of the customers required for the data analysis to score their credit behaviour is chosen. We
+select a good mix of customers who have taken credit of the same type. Meaning they have either
+take home loans or car loans or credit card. A good mix of customers implies that the data is
+taken for customers who have repaid the loan immediately or have repaid it after certain amount
+of delay or have defaulted on the loan. All these types of customers are included in the dataset.
+The data set excludes any special cases.
+
+The data for each customer is checked for errors. We decide on a certain amount of customers to
+be included in the dataset. This is so that processing will be easier and creation of a model will
+not take long. The larger the dataset, more time is required to create the decision tree. It must
+then also consider all variations in the large dataset decreasing its accuracy. Usually a dataset has
+about 1000 customer data. Some public datasets are available on the net at the UCI machine
+learning repository. Since these are cleaned and scored they are convenient for use with our
+algorithm. Also, they have been used in the making of other similar algorithms before. Therefore
+their data's diversity is qualified for thus use.
+
+VJTI, Mumbai  Page 40
+                             Financial Data Analysis Using Data Mining Techniques 2013
+
+3.2.2 Data sets Information
+
+                    German Dataset  Australian                                   Crx Dataset
+                                    Dataset
+No. of Instances    2000                                                         800
+No. of predictive   20              460                                          16
+attributes          70%             15                                           42.5%
+                    30%                                                          57.5%
+Percentage of good                  53%
+credit
+                                    47%
+Percentage of bad
+credit
+
+                                                   Table 2: Dataset Information
+
+3.2.3 Description of datasets
+
+3.2.3.1Description of the Crx credit dataset
+1. Title: Crx Credit Approval
+2. Sources:
+
+   (Confidential)
+   Submitted by quinlan@cs.su.oz.au
+
+3. Past Usage:
+
+See Quinlan,
+* "Simplifying decision trees", Int J Man-Machine Studies 27, Dec 1987, pp. 221-234.
+* "C4.5: Programs for Machine Learning", Morgan Kaufmann, Oct 1992
+
+VJTI, Mumbai                                                                     Page 41
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+4. Relevant Information:
+
+  This file concerns credit card applications. All attribute names and values have been changed
+  to meaningless symbols to protect confidentiality of the data.
+  This dataset is interesting because there is a good mix of attributes -- continuous, nominal with
+  small numbers of values, and nominal with larger numbers of values. There are also a few
+  missing values.
+
+5. Number of Instances: 800
+
+6. Number of Attributes: 15 + class attribute
+
+7. Attribute Information:
+   A1: b, a.
+   A2: continuous.
+   A3: continuous.
+   A4: u, y, l, t.
+   A5: g, p, gg.
+   A6: c, d, cc, i, j, k, m, r, q, w, x, e, aa, ff.
+   A7: v, h, bb, j, n, z, dd, ff, o.
+   A8: continuous.
+   A9: t, f.
+   A10: t, f.
+   A11: continuous.
+   A12: t, f.
+   A13: g, p, s.
+   A14: continuous.
+   A15: continuous.
+   A16: +,- (class attribute)
+
+VJTI, Mumbai  Page 42
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+8. Missing Attribute Values:
+
+  37 cases (5%) have one or more missing values. The missing values from particular attributes
+  are:
+   A1: 12
+   A2: 12
+   A4: 6
+   A5: 6
+   A6: 9
+   A7: 9
+   A14: 13
+
+9. Class Distribution
+
+   +: 340 (42.5%)
+   -: 470 (57.5%)
+
+10. There is no cost matrix.
+
+VJTI, Mumbai  Page 43
+Financial Data Analysis Using Data Mining Techniques 2013
+
+3.2.3.2 Description of the German credit dataset
+1. Title: German Credit data
+
+2. Source Information
+Professor Dr. Hans Hofmann
+Institut f"ur Statistik und "Okonometrie
+Universit"at Hamburg
+FB Wirtschaftswissenschaften
+Von-Melle-Park 5
+2000 Hamburg 13
+
+3. Number of Instances: 2000
+Two datasets are provided. the original dataset, in the form provided by Prof. Hofmann, contains
+categorical/symbolic attributes and is in the file "german.data".
+
+For algorithms that need numerical attributes, Strathclyde University produced the file
+"german.data-numeric". This file has been edited and several indicator variables added to make
+it suitable for algorithms which cannot cope with categorical variables. Several attributes that are
+ordered categorical (such as attribute 17) have been coded as integer. This was the form used by
+StatLog.
+
+6. Number of Attributes german: 20 (7 numerical, 13 categorical)
+  Number of Attributes german.number: 24 (24 numerical)
+
+7. Attribute description for german                               Page 44
+Attribute 1: (qualitative)
+
+              Status of existing checking account
+             A11 : ... < 0 DM
+              A12 : 0 <= ... < 200 DM
+
+VJTI, Mumbai
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+              A13 : ... >= 200 DM / salary assignments for at least 1 year
+             A14 : no checking account
+
+Attribute 2: (numerical)
+             Duration in month
+
+Attribute 3: (qualitative)
+             Credit history
+             A30 : no credits taken/all credits paid back duly
+            A31 : all credits at this bank paid back duly
+             A32 : existing credits paid back duly till now
+            A33 : delay in paying off in the past
+             A34 : critical account/other credits existing (not at this bank)
+
+Attribute 4: (qualitative) Purpose
+             A40 : car (new)
+             A41 : car (used)
+             A42 : furniture/equipment
+             A43 : radio/television
+             A44 : domestic appliances
+             A45 : repairs
+             A46 : education
+             A47 : (vacation - does not exist?)
+             A48 : retraining
+             A49 : business
+             A410 : others
+
+Attribute 5: (numerical)
+             Credit amount
+
+VJTI, Mumbai  Page 45
+Financial Data Analysis Using Data Mining Techniques 2013
+
+Attibute 6: (qualitative)                                         Page 46
+             Savings account/bonds
+             A61 : ... < 100 DM
+             A62 : 100 <= ... < 500 DM
+             A63 : 500 <= ... < 1000 DM
+             A64 : .. >= 1000 DM
+            A65 : unknown/ no savings account
+
+Attribute 7: (qualitative)
+             Present employment since
+             A71 : unemployed
+             A72 : ... < 1 year
+             A73 : 1 <= ... < 4 years
+             A74 : 4 <= ... < 7 years
+             A75 : .. >= 7 years
+
+Attribute 8: (numerical)
+             Installment rate in percentage of disposable income
+
+Attribute 9: (qualitative)
+             Personal status and sex
+             A91 : male : divorced/separated
+             A92 : female : divorced/separated/married
+            A93 : male : single
+             A94 : male : married/widowed
+             A95 : female : single
+
+Attribute 10: (qualitative)
+             Other debtors / guarantors
+             A101 : none
+
+VJTI, Mumbai
+                                      Financial Data Analysis Using Data Mining Techniques 2013
+
+A102 : co-applicant
+A103 : guarantor
+
+Attribute 11: (numerical)
+             Present residence since
+
+Attribute 12: (qualitative)
+             Property
+             A121 : real estate
+             A122 : if not A121 : building society savings agreement/ life insurance
+            A123 : if not A121/A122 : car or other, not in attribute 6
+             A124 : unknown / no property
+
+Attribute 13: (numerical)
+             Age in years
+
+Attribute 14: (qualitative)
+             Other installment plans
+             A141 : bank
+             A142 : stores
+             A143 : none
+
+Attribute 15: (qualitative)
+             Housing
+             A151 : rent
+             A152 : own
+             A153 : for free
+
+Attribute 16: (numerical)                                                             Page 47
+          Number of existing credits at this bank
+
+VJTI, Mumbai
+                             Financial Data Analysis Using Data Mining Techniques 2013
+
+Attribute 17: (qualitative)
+             Job
+             A171 : unemployed/ unskilled - non-resident
+             A172 : unskilled - resident
+             A173 : skilled employee / official
+             A174 : management/ self-employed/ highly qualified employee/ officer
+
+Attribute 18: (numerical)
+             Number of people being liable to provide maintenance for
+
+Attribute 19: (qualitative)
+             Telephone
+             A191 : none
+             A192 : yes, registered under the customers name
+
+Attribute 20: (qualitative)
+             foreign worker
+             A201 : yes
+             A202 : no
+
+8. Cost Matrix
+
+This dataset requires use of a cost matrix (see below)
+
+    12
+----------------------------
+
+ 10 1
+-----------------------
+
+ 25 0
+
+(1 = Good, 2 = Bad)
+The rows represent the actual classification and the columns the predicted classification.
+
+It is worse to class a customer as good when they are bad (5), than it is to class a customer as bad
+
+when they are good (1).
+
+VJTI, Mumbai                                                                       Page 48
+                             Financial Data Analysis Using Data Mining Techniques 2013
+
+3.2.3.3 Description of the Australian credit dataset
+1. Title: Crx Credit Approval
+
+2. Sources:
+   (Confidential)
+   UCI repository
+   Submitted by quinlan@cs.su.oz.au
+
+3. Relevant Information:
+This file concerns credit card applications. All attribute names and values have been changed to
+meaningless symbols to protect confidentiality of the data.
+This dataset is interesting because there is a good mix of attributes -- continuous, nominal with
+small numbers of values, and nominal with larger numbers of values. There are also a few
+missing values.
+
+4. Number of Instances: 460
+
+5. Number of Attributes: 14 + class attribute
+
+6. Attribute Information:                             Page 49
+   A1: discrete 20.
+   A2: continuous.
+   A3: continuous.
+   A4: discrete 20.
+   A5: discrete 20.
+   A6: discrete 20.
+   A7: continuous.
+   A8: discrete 20.
+   A9: discrete 20.
+
+VJTI, Mumbai
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+   A10: continuous.
+   A11: discrete 20.
+   A12: discrete 20.
+   A13: continuous.
+   A14: continuous.
+   A15: 0, 1 (class attribute)
+
+7. Class Distribution
+
+   0: 244 (53%)
+   1: 216 (47%)
+   (0= good and 1= bad)
+
+8. Missing Attribute Values:
+   No missing Value
+
+9. There is no cost matrix.
+
+VJTI, Mumbai  Page 50
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.3 System Architecture
+
+Since the main goal of this research is to develop an algorithm we will use available datasets for
+testing it. The algorithms are implemented in one of the Python programming languages. The
+datasets used are in various formats like .tab, .txt and so on. Available datasets include the
+dataset of a German bank, Australian Bank and other datasets in the UCI repository available on
+the Internet used for all analysis purposes in academia. The dataset will be fed to a training
+algorithm to create decision trees. The feeding of the datasets to the decision Trees, their
+learning algorithms, proposed modifications, their analysis and outputs are all implemented and
+executed.
+
+              Figure 17: Architecture
+
+VJTI, Mumbai                           Page 51
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.4 Analysis of the System
+
+3.4.1 Use case Diagram
+
+A use case Diagram is a set of scenarios that describe an interaction between the actor and the
+use case. It describes all the function and the processes. Use case diagram focuses on
+requirement functionality or object behaviour.
+
+                                                   Figure 18: Use case Diagram
+
+1. Use Case Id: UC 1.0
+    Use Case Name: Access the Algorithm and Datasets.
+     Actor: User
+    Description: The User is able to access all the different data mining algorithms and different
+    datasets present.
+    Pre Condition: None
+
+Post Condition: None
+
+VJTI, Mumbai          Page 52
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+2. Use Case Id: UC 2.0
+    Use Case Name: Run/Perform Data Mining.
+    Actor: User
+    Description: The User is able to perform data mining using one of the algorithm on one of
+    the dataset
+    Pre Condition: Algorithm and Dataset must be selected
+    Post Condition: Result should be obtained
+
+3. Use Case Id: UC 3.0
+    Use Case Name: Calculate Accuracy of Algorithm.
+    Actor: User
+    Description: The User is able to find the accuracy of the different algorithms.
+    Pre Condition: Algorithm and Dataset must be selected
+    Post Condition: Accuracy must be obtained
+
+4. Use Case Id: UC 4.0
+    Use Case Name: Compare the Accuracy.
+    Actor: User
+     Description: The User is able to compare the accuracy of the different algorithm by use of
+    table and charts.
+    Pre Condition: Accuracy must be obtained
+    Post Condition: None
+
+5. Use Case Id: UC 5.0
+    Use Case Name: Perform Analysis of the Result.
+    Actor: User
+    Description: The User is able to analyze the algorithm to make conclusion.
+    Pre Condition: Table of comparison and chart must be obtained.
+    Post Condition: None
+
+VJTI, Mumbai  Page 53
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.4.2 Interaction Diagram
+
+From the name interaction it is clear that the interaction diagram is used to describe some type of
+interaction among different elements in the model. SO this interaction is a part of dynamic
+behaviour of the system.
+
+Interaction Diagram is used to show interactive behaviour. Interaction Diagram is of two type
+Sequence Diagram and collaboration Diagram. Sequence Diagram emphasizes on the time
+sequence of message. Collaboration Diagram emphasizes on the structural organization of the
+object that send and receive message.
+
+The purpose of interaction diagram is to visualize the interactive behavior. Now visualizing
+interaction is difficult task so the solution is to use different type of models to capture different
+aspect of the interaction. That is why sequence diagram and collaboration diagram is used to
+capture dynamic nature but from different angle.
+
+So the purpose of interaction diagram can be described as:
+
+     To capture dynamic behaviour of a model
+     To describe the message flow in the model
+     To describe structural organization of the objects.
+     To describe interaction among objects.
+
+VJTI, Mumbai  Page 54
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.4.2.1 Sequence Diagram
+
+              Figure 19: Sequence Diagram
+
+First the user accesses the required data mining algorithm. The data mining algorithm then
+access the Datasets. The Data is returned to the algorithm. The algorithm performs Dataming on
+the data and displays the result to the user. Then the algorithm calculates the accuracy of the
+algorithm. This is done for different dataset and different algorithm. Then the user compares the
+accuracy of the different algorithm for different datasets. Finally the user does the analysis of the
+result of the comparison.
+
+VJTI, Mumbai                               Page 55
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.4.2.2 Collaboration Diagram
+
+                                                Figure 20: Collaboration Diagram
+
+First the user accesses the required data mining algorithm. The data mining algorithm then
+access the Datasets. The Data is returned to the algorithm. The algorithm performs Dataming on
+the data and displays the result to the user. Then the algorithm calculates the accuracy of the
+algorithm. This is done for different dataset and different algorithm. Then the user compares the
+accuracy of the different algorithm for different datasets. Finally the user does the analysis of the
+result of the comparison
+
+VJTI, Mumbai  Page 56
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.4.3 Activity Diagram
+
+Activity diagram is used for business process modeling, for modeling the logic captured by a
+single use case or usage scenario, or for modeling the detailed logic of a business rule. Activity
+diagram is a dynamic diagram which shows the activity and the event that causes the object to be
+in the particular state. The easiest way to visualize activity diagram is to think of flowchart
+
+                                 Figure 21: Activity Diagram for Performing Data mining
+
+User accesses the required data mining algorithm. The data mining algorithm then access the
+Datasets. The Data is returned to the algorithm. The algorithm performs Dataming on the data
+and displays the result to the user.
+
+VJTI, Mumbai  Page 57
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+                                 Figure 22: Activity Diagram for Calculating the Accuracy
+
+User accesses the required data mining algorithm. The data mining algorithm then access the
+Datasets. The Data is returned to the algorithm. Then accuracy of the algorithm is calculated and
+this accuracy is displayed to the user.
+
+VJTI, Mumbai  Page 58
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.5 System Design
+
+3.5.1 Component Diagram
+
+Component Diagrams are different in terms of nature and behavior. Component diagrams are
+used to model physical aspect of a system. Physical aspects are the elements like executables,
+libraries, files, documents etc which resides in a node. So component diagrams are used to
+visualize the organization and relationships among components in a system. These Diagrams are
+also used to make executable systems. Component diagram is a special kind of UML diagram.
+
+The purpose is also different from all other diagrams discussed so far. It does not describe the
+functionality of the system but it describes the components used to make those functionality. So
+from that point component diagram are used to visualize the physical component n a system.
+
+These components are libraries, packages, files etc. Components diagram can also be described
+as a static implementation view of a system. Static implementation represents the organization of
+the components at a particular moment. A single component diagram cannot represent entire
+system but collections of diagram are used to represent the whole.
+
+So the purpose of the component diagram can be summarized as
+
+    1. Visualize the component of a system.
+    2. Construct executables by using forward and reverse engineering
+    3. Describe the organization and relationships of the components
+
+VJTI, Mumbai  Page 59
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+                                                 Figure 23: Component Diagram
+
+This Diagram contains different Components. Here we have a Database Component Bank
+Datasets. It contains three dataset Australian Dataset, German Dataset, Crx Dataset. There is
+access datasets component through which we can access the dataset. Next is perform Data
+mining Component through which by using different Data mining algorithm we can perform data
+mining on different dataset. Next is Calculate accuracy component through which we can
+calculate the accuracy of different algorithm on different datasets.
+
+VJTI, Mumbai  Page 60
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+3.6 Time Line Chart
+
+                                             Figure 24: Gantt chart/ Time line chart  Page 61
+
+VJTI, Mumbai
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+VJTI, Mumbai  Page 62
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+VJTI, Mumbai  Page 63
+                                               Financial Data Analysis Using Data Mining Techniques 2013
+
+4. Implementation and Comparison
+
+VJTI, Mumbai  Page 64
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+             4. Implementation and Comparison
+
+4.1 Introduction
+
+In this project we are doing financial analysis using different data mining techniques. Here we
+have used three datasets Australian dataset, German Dataset and Japanese Dataset. These dataset
+are basically information about the customers of the bank of that particular country.
+
+First we apply different data mining algorithm and will obtain the result of how the algorithm
+have classified the data and in to which class. We will also come to know about the probability
+of the data been classified good. Based on this result decision can be taken whether to give loan
+or not. But we should also know about the accuracy of the algorithm before granting the loan. If
+the accuracy is high then the decision taken will be mostly accurate.
+
+Next we will check the accuracy of the particular algorithm. The accuracy of algorithm on a
+given test set is the percentage of test set samples that are correctly classified by the algorithm.
+This way we can compare the different algorithms and finally we will try to modify one of the
+algorithms and then we will check the accuracy of that modified algorithm to find out whether
+any improvement is done.
+
+4.2 Methodology Overview
+
+The major steps to be followed and implemented in the practical study of this research are:
+
+Step 1: Studying the current suggested techniques.
+Step 2: Extracting the required data from customer balance sheets, previous credits and loans and
+other socio demographic characteristics.
+Step 3: Devising an alternate method for finance data assessment using data mining based on
+decision trees or neural networks or a hybrid method.
+Selecting the Input and output variables with the use of previous studies. Determining the
+membership functions for the variables. Determining the relevant attributes to split the dataset.
+
+VJTI, Mumbai  Page 65
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+Specifying rules to make clear the relations between Inputs and outputs. Developing the
+algorithm.
+Step 4: Using the devised method to perform finance data analysis for banks. (For co-operative
+analysis with small banks lending money to farmers and developing businesses the level of risk
+can be adjusted as per the requirement)
+Step 5: Testing the algorithm.
+
+Since the main goal of this research is to develop an algorithm we will use available datasets for
+testing it. The algorithm can be implemented in one of the several programming languages. The
+dataset will be used as a Microsoft Excel sheet. Available datasets include the dataset of a
+German bank available on the Internet. If possible we will test it using Indian data.
+
+The dataset will be fed to a training algorithm to create decision trees. We can use products such
+as CART to build these trees. The tree created after boosting will be used for testing.
+
+4.3 Bayesian Classification Algorithm
+
+A Bayes classifier is a simple probabilistic classifier based on applying Bayes' theorem (from
+Bayesian statistics) with strong (naive) independence assumptions and is particularly suited
+when the dimensionality of the inputs is high.
+
+The implementation of Bayesian classification algorithm shows that the data can be classified
+into two classes. For Australian Dataset the two classes are 0 and 1. For German Dataset the two
+classes are good and bad. For Crx dataset the two Classes are + and -. In the output their
+probability of been classified as O, Good or + is given and what the instance or data originally
+was whether 1 or 0, good or bad, + or -.
+
+It can be seen that accuracy for Australian dataset is 85.2 %, for German Dataset is 68.6% and
+for Crx Dataset 85.4%. It would be helpful for taking the decision.
+
+VJTI, Mumbai  Page 66
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+4.4 Decision Tree
+
+A decision tree is a mapping from observations about an item to conclusion about its target value
+as a predictive model in data mining and machine learning. Generally, for such tree models,
+other descriptive names are classification tree (discrete target) or regression tree (continuous
+target). In these tree structures, the leaf nodes represent classifications, the inner nodes represent
+the current predictive attributes and branches represent conjunctions of attributions that lead to
+the final classifications
+
+The implementation of Decision Tree algorithm shows that the data can be classified into two
+classes. For Australian Dataset the two classes are 0 and 1. For German Dataset the two classes
+are good and bad. For Crx dataset the two Classes are + and -. In the output their probability of
+been classified as O, Good or + is given and what the instance or data originally was whether 1
+or 0, good or bad, + or -.
+
+It can be seen that accuracy for Australian dataset is 82.2 %, for German Dataset is 63.4% and
+for Crx Dataset 85.7%. It would be helpful for taking the decision
+
+4.5 Boosting
+
+Boosting is a procedure that aggregates many "weak" classifiers in order to achieve a high
+classification performance. Additionally, boosting helps in stabilizing the response of classifiers
+with respect to changes in the training sample. The boosting algorithm initiates by giving all
+credit applicants the same weight w(0). After a classifier is built, the weight of each applicant is
+changed according to the classification given by that classifier. Then, a second classifier is built
+using the reweighted training sample. This procedure is typically repeated several hundreds of
+times. The final classification of a credit applicant is a weighted average of the individual
+classifications over all classifiers. There are several methods to update the weights and combine
+the individual classifiers.
+
+VJTI, Mumbai  Page 67
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+It can be seen that accuracy for Australian dataset is 82.8 %, for German Dataset is 63.5% and
+for Crx Dataset 80.9%. It would be helpful for taking the decision
+
+4.6 Bagging
+
+Bagging uses random sampling with replacement in order to obtain different versions of a given
+data set. The size of each sampled data set equals the size of the original data set. On each of
+these versions of the data set the same learning algorithm, is applied. Classifiers obtained in this
+manner are then combined with majority voting.
+
+Given a training set S of size n, bagging gets m new sample subsets S1, S2, ..., Sm belonging to
+S, by sampling observers from S uniformly and with replacement. Due to sampling with
+replacement, it is likely that some observers be repeated in each Si. Bagging can get m models
+M1, M2, ..., Mm using the aforementioned m training subsets and get the final results by
+averaging (for regression) or vote (for classification) by combining the m outputs of models for
+testing set.
+
+A number of replicas can be built. For our design, we work with an ensemble of 10 classifiers
+each of which uses a random set of 500 entries from the 700 entries available for learning out of
+the 1000 entries (remaining used for crossvalidation).
+
+It can be seen that accuracy for Australian dataset is 84.3 %, for German Dataset is 67.6% and
+for Crx Dataset 85.7%. It would be helpful for taking the decision
+
+4.7 Random Forest Algorithm
+
+Random forests are an ensemble learning method for classification (and regression) that operate
+by constructing a multitude of decision trees at training time and outputting the class that is the
+mode of the classes output by individual trees.
+
+VJTI, Mumbai  Page 68
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+It is better to think of random forests as a framework rather than as a particular model. The
+framework consists of several interchangeable parts which can be mixed and matched to create a
+large number of particular models, all built around the same central theme.
+
+It can be seen that accuracy for Australian dataset is 84.4 %, for German Dataset is 71.8% and
+for Crx Dataset 86.4%. It would be helpful for taking the decision
+
+4.8 Modified Boosting
+
+For boosting, there are many different algorithms available such as AdaBoost, MultiBoost etc.
+We try to improve the accuracy of the AdaBoost algorithm. In AdaBoost, a decision tree is
+created using the entire training sample. The sample is then parsed through this tree and weights
+of each row in the sample are adjusted based on the result of the decision tree. We have tried to
+incorporate bagging into the AdaBoost process to improve its effectiveness. Boosting basically
+improves accuracy of decision trees by helping stabilizing the response of classifiers with respect
+to changes in the training sample whereas, Bagging reduces variance and helps to avoid
+overfitting. It works better with noisy data. In our modified algorithm, vertical bagging of the
+training dataset is done before creating each decision tree in the boosting algorithm. As credit
+data available is usually noisy, this method improves the accuracy of the original boosting
+algorithm.
+
+The algorithm work as follows:
+Step 1: Randomly select samples from the training set.
+
+Step 2: Create a decision tree based on the above subsample including the meta attribute weight
+in its creation.
+
+Step 3: Parse the entire training sample through the decision tree and adjust the weights of the
+samples. If a sample is accurately classified do not change its weight. If it is misclassified then
+increase its weight.
+
+Step 4: Repeat from Step 1 to create the specified no. of trees.
+
+VJTI, Mumbai  Page 69
+                            Financial Data Analysis Using Data Mining Techniques 2013
+
+This algorithm is used along with the boosting algorithm. Weight of each decision tree is
+calculated by the formulae of the AdaBoost algorithm and ultimate decision of the ensemble is
+taken in the same manner. Over noisy and varying data, this algorithm shows improvement over
+the normal AdaBoost algorithm.
+
+It can be seen that accuracy for Australian dataset is 85.4 %, for German Dataset is 66.2% and
+for Crx Dataset 83.2%. It would be helpful for taking the decision
+
+4.9 Working Environment
+
+4.9.1 Software Requirement
+
+1. Operating System : Windows 2007/XP.
+
+2. Documentation : MS Word, MS PowerPoint.
+
+3. Tool       : Dia Diagramming Tool, Microsoft office project
+
+4. Database   : MS Access/My SQL.
+
+5. Language   : Python
+
+4.9.2 Hardware Requirement
+
+1. Processor  : An Intel minimum 500 MHz processor recommended.
+
+2. RAM        : 512 MB.
+
+3. HDD        : 40 GB.
+
+4. Monitor    : A Colour monitor (256 Colours).
+
+VJTI, Mumbai                                                     Page 70
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+4.10 Program Code
+
+# Finding the Possible classes and the original Class of the instances of the datasets
+
+import orange
+
+data1 = orange.ExampleTable("australian")
+data2 = orange.ExampleTable("german")
+data3 = orange.ExampleTable("crx")
+
+classifier1 = orange.BayesLearner(data1)
+classifier2 = orange.BayesLearner(data2)
+classifier3 = orange.BayesLearner(data3)
+
+print "Possible classes for austrialian dataset:", data1.domain.classVar.values
+for i in range(5):
+
+   print "%d: %5.3f (originally %s)" % (i+1, data1[i].getclass())
+
+print "Possible classes for german dataset:", data2.domain.classVar.values
+for i in range(5):
+
+   print "%d: %5.3f (originally %s)" % (i+1, data2[i].getclass())
+
+print "Possible classes for crx dataset:", data3.domain.classVar.values
+for i in range(5):
+
+   print "%d: %5.3f (originally %s)" % (i+1, data3[i].getclass())
+
+VJTI, Mumbai  Page 71
+                              Financial Data Analysis Using Data Mining Techniques 2013
+
+#Data mining using Bayesian and decision tree algorithm and Estimating Accuracy on all
+dataset
+
+import orange, orngTree
+import orngTest, orngStat
+
+# set up the learners
+
+bayes = orange.BayesLearner()
+bayes.name = "bayes"
+tree = orngTree.TreeLearner(mForPruning=2)
+tree.name = "Decision tree"
+learners = [bayes, tree]
+
+# compute accuracies on data
+
+data1 = orange.ExampleTable("australian")
+result1 = orngTest.crossValidation(learners, data1, folds = 5)
+data2 = orange.ExampleTable("german")
+result2 = orngTest.crossValidation(learners, data2, folds = 5)
+data3 = orange.ExampleTable("crx")
+result3 = orngTest.crossValidation(learners, data3, folds = 5)
+
+# output the results
+print " "
+print "For Australian Dataset"
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result1)[i])
+
+print " "
+print "For German Dataset"
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result2)[i])
+
+print " "
+print "For CRX Dataset"
+
+VJTI, Mumbai                                                            Page 72
+                              Financial Data Analysis Using Data Mining Techniques 2013
+
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result3)[i])
+
+#Data mining using ensemble algorithms (Bagging and Boosting) and Estimating Accuracy.
+#also calculating accuracy of modifies Algorithm
+#Dataset: All
+
+import orange, orngEnsemble, orngTree
+import orngTest, orngStat
+
+# set up the learners
+
+tree = orngTree.TreeLearner(mForPruning=2)
+bs = orngEnsemble.BoostedLearner(tree)
+bs.name = "boosted tree"
+bg = orngEnsemble.BaggedLearner(tree)
+bg.name = "bagged tree"
+bsm = orngEnsemble.BoostedLearner1(tree)
+bsm.name = "modified boosted tree"
+learners = [bs, bg, bsm]
+
+# compute accuracies on data
+
+data1 = orange.ExampleTable("australian")
+result1 = orngTest.crossValidation(learners, data1, folds = 5)
+
+data2 = orange.ExampleTable("german")
+result2 = orngTest.crossValidation(learners, data2, folds = 5)
+
+data3 = orange.ExampleTable("crx")
+result3 = orngTest.crossValidation(learners, data3, folds = 5)
+
+# output the results
+print ""
+print "For Australian Dataset"
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result1)[i])
+
+VJTI, Mumbai                                                            Page 73
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+print ""
+print "For Australian Dataset"
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result2)[i])
+
+print ""
+print "For Australian Dataset"
+print "Classification Accuracy:"
+for i in range(len(learners)):
+
+   print ("%15s: %5.3f") % (learners[i].name, orngStat.CA(result3)[i])
+
+# Demonstrate the use of random forests Algorithm
+# Dataset: All
+
+import orange, orngTree, orngEnsemble
+data1 = orange.ExampleTable("australian")
+data2 = orange.ExampleTable("german")
+data3 = orange.ExampleTable("crx")
+
+tree = orngTree.TreeLearner(minExamples=2, mForPrunning=2, \
+                     sameMajorityPruning=True, name='tree')
+
+forest = orngEnsemble.RandomForestLearner(trees=50, name="Random forest")
+learners = [forest]
+
+import orngTest, orngStat
+result1 = orngTest.crossValidation(learners, data1, folds=3)
+result2 = orngTest.crossValidation(learners, data2, folds=3)
+result3 = orngTest.crossValidation(learners, data3, folds=3)
+print " "
+print "For Australian Dataset"
+print "Technique Name Accuracy"
+for i in range(len(learners)): print "%-8s %10.3f " % (learners[i].name,orngStat.CA(result1)[i])
+print " "
+print "For German Dataset"
+print "Technique Name Accuracy"
+for i in range(len(learners)):print "%-8s %10.3f " % (learners[i].name,orngStat.CA(result2)[i])
+print " "
+
+VJTI, Mumbai                                                               Page 74
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+print "For CRX Dataset"
+print "Technique Name Accuracy"
+for i in range(len(learners)): print "%-8s %10.3f " % (learners[i].name,orngStat.CA(result3)[i])
+
+# Bayes learner function
+
+class NaiveLearner(Orange.classification.Learner):
+
+def __new__(cls, data = None, weight_id = 0, **argkw):
+      self = Orange.classification.Learner.__new__(cls, **argkw)
+      if data:
+         self.__init__(**argkw)
+         return self.__call__(data, weight_id)
+      else:
+         return self
+
+def __init__(self, adjust_threshold=False, m=0, estimator_constructor=None,
+            conditional_estimator_constructor=None,
+            conditional_estimator_constructor_continuous=None,**argkw):
+
+      self.adjust_threshold = adjust_threshold
+      self.m = m
+      self.estimator_constructor = estimator_constructor
+      self.conditional_estimator_constructor = conditional_estimator_constructor
+      self.conditional_estimator_constructor_continuous =
+conditional_estimator_constructor_continuous
+      self.__dict__.update(argkw)
+
+def __call__(self, data, weight=0):
+bayes = _BayesLearner()
+
+      if self.estimator_constructor:
+         bayes.estimator_constructor = self.estimator_constructor
+         if self.m:
+            if not hasattr(bayes.estimator_constructor, "m"):
+               raise AttributeError, "invalid combination of attributes: 'estimator_constructor' does
+
+not expect 'm'"
+            else:
+               self.estimator_constructor.m = self.m
+
+      elif self.m:
+
+VJTI, Mumbai  Page 75
+                            Financial Data Analysis Using Data Mining Techniques 2013
+
+         bayes.estimator_constructor = Orange.core.ProbabilityEstimatorConstructor_m(m =
+self.m)
+
+      if self.conditional_estimator_constructor:
+         bayes.conditional_estimator_constructor = self.conditional_estimator_constructor
+
+      elif bayes.estimator_constructor:
+         bayes.conditional_estimator_constructor =
+
+Orange.core.ConditionalProbabilityEstimatorConstructor_ByRows()
+
+bayes.conditional_estimator_constructor.estimator_constructor=bayes.estimator_constructor
+      if self.conditional_estimator_constructor_continuous:
+         bayes.conditional_estimator_constructor_continuous =
+
+self.conditional_estimator_constructor_continuous
+      if self.adjust_threshold:
+         bayes.adjust_threshold = self.adjust_threshold
+      return NaiveClassifier(bayes(data, weight))
+
+# Boosted learner function
+
+class BoostedLearner(orange.Learner):
+def __new__(cls, learner, instances=None, weight_id=None, **kwargs):
+
+      self = orange.Learner.__new__(cls, **kwargs)
+      if instances is not None:
+
+         self.__init__(self, learner, **kwargs)
+         return self.__call__(instances, weight_id)
+      else:
+         return self
+
+def __init__(self, learner, t=10, name='AdaBoost.M1'):
+     self.t = t
+     self.name = name
+     self.learner = learner
+
+def __call__(self, instances, orig_weight = 0):
+import math
+
+      weight = Orange.feature.Descriptor.new_meta_id()
+      if orig_weight:
+
+         for i in instances:
+            i.setweight(weight, i.getweight(orig_weight))
+
+      else:
+
+VJTI, Mumbai                                                          Page 76
+                                              Financial Data Analysis Using Data Mining Techniques 2013
+
+  instances.addMetaAttribute(weight, 1.0)
+
+n = len(instances)
+classifiers = []
+for i in range(self.t):
+
+   epsilon = 0.0
+   classifier = self.learner(instances, weight)
+   corr = []
+   for ex in instances:
+
+      if classifier(ex) != ex.getclass():
+         epsilon += ex.getweight(weight)
+         corr.append(0)
+
+      else:
+         corr.append(1)
+
+   epsilon = epsilon / float(reduce(lambda x,y:x+y.getweight(weight),
+      instances, 0))
+
+   classifiers.append((classifier, epsilon and math.log(
+      (1-epsilon)/epsilon) or _inf))
+
+   if epsilon==0 or epsilon >= 0.499:
+      if epsilon >= 0.499 and len(classifiers)>1:
+         del classifiers[-1]
+      instances.removeMetaAttribute(weight)
+      return BoostedClassifier(classifiers = classifiers,
+         name=self.name, class_var=instances.domain.class_var)
+
+   beta = epsilon/(1-epsilon)
+   for e in range(n):
+
+      if corr[e]:
+         instances[e].setweight(weight, instances[e].getweight(weight)*beta)
+
+   f = 1/float(sum([e.getweight(weight) for e in instances]))
+   for e in range(n):
+
+      instances[e].setweight(weight, instances[e].getweight(weight)*f)
+
+instances.removeMetaAttribute(weight)
+return BoostedClassifier(classifiers = classifiers, name=self.name,
+
+   class_var=instances.domain.class_var)
+
+VJTI, Mumbai  Page 77
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+# Bagged learner function
+
+class BaggedLearner(orange.Learner):
+def __new__(cls, learner, instances=None, weight_id=None, **kwargs):
+
+      self = orange.Learner.__new__(cls, **kwargs)
+      if instances is not None:
+
+         self.__init__(self, learner, **kwargs)
+         return self.__call__(instances, weight_id)
+      else:
+         return self
+
+def __init__(self, learner, t=10, name='Bagging'):
+      self.t = t
+      self.name = name
+      self.learner = learner
+
+def __call__(self, instances, weight=0):
+r = random.Random()
+
+      r.seed(0)
+
+      n = len(instances)
+      classifiers = []
+      for i in range(self.t):
+
+         selection = []
+         for i in range(n):
+
+            selection.append(r.randrange(n))
+         instances = Orange.data.Table(instances)
+         data = instances.getitems(selection)
+         classifiers.append(self.learner(data, weight))
+      return BaggedClassifier(classifiers = classifiers, name=self.name,\
+
+               class_var=instances.domain.class_var)
+
+VJTI, Mumbai  Page 78
+               Financial Data Analysis Using Data Mining Techniques 2013
+
+4.11 Snapshot
+
+               Snapshot 1: Classifying Classes for Different Datasets
+
+               Snapshot 2: Accuracy of Bayesian Classifier
+
+VJTI, Mumbai                                                           Page 79
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Snapshot 3: Accuracy of Decision Tree
+
+              Snapshot 4: Accuracy of Boosting Algorithm
+
+VJTI, Mumbai                                              Page 80
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Snapshot 5: Accuracy of Bagging Algorithm
+
+              Snapshot 6: Accuracy of random Forest Algorithm
+
+VJTI, Mumbai                                                   Page 81
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+              Snapshot 7: Accuracy of Modified Boosting Algorithm
+
+VJTI, Mumbai                                                       Page 82
+                             Financial Data Analysis Using Data Mining Techniques 2013
+
+4.12 Comparisons
+
+4.12.1 Table of Comparisons
+
+Data mining                                        % Accuracy
+Techniques      Australian Dataset German Dataset
+
+                                                               CRX Dataset
+
+Bayes           85.20%       68.60%                            85.40%
+Classification
+
+Decision Tree   82.20%       63.40%                            85.70%
+
+Boosting        82.80%       63.50%                            80.90%
+
+Bagging         84.30%       67.60%                            85.70%
+
+Random Forest 84.40%         71.80%                            86.40%
+
+Modified        85.40%       66.20%                            83.20%
+Boosting
+
+                        Table 3: Table of Comparison
+
+VJTI, Mumbai                                                                Page 83
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+4.12.2 Chart of Comparison
+
+Figure 25: Graph of % Accuracy of Algorithms for Australian Dataset
+
+                          Figure 26: Graph of % Accuracy of Algorithms for German Dataset  Page 84
+
+VJTI, Mumbai
+              Financial Data Analysis Using Data Mining Techniques 2013
+
+                             Figure 27: Graph of % Accuracy of Algorithms for Crx Dataset
+
+From the first graph we can say that for small data set having no missing value Bayesian
+Algorithm is most accurate. Where as Decision Tree is least accurate. From Second graph we
+can say that for medium dataset having some missing value Random Forest Algorithm is most
+accurate and Decision Tree is least accurate. From Third graph we can say that for large dataset
+having some missing value Random Forest Algorithm is most accurate and Boosting is least
+accurate.
+
+In first Bayesian Algorithm is better because Bayesian Algorithm work better when dataset does
+not have any missing value i.e less error in input Bayesian Algorithm will be more accurate.
+
+Where as in all three graph we can see mostly Boosting is just better than Decision tree. This is
+so in Boosting all the weak classifier and added to obtain a strong classifier this feature is not
+
+VJTI, Mumbai  Page 85
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+present in decision tree. Boosting basically improves accuracy of decision trees by helping
+stabilizing the response of classifiers with respect to changes in the training sample
+
+Secondly Bagging Algorithm is better than Boosting Algorithm. Bagging is similar to Boosting
+the only difference is the manner in which the base learner is called is different than in Boosting.
+In Bagging the base learner is trained on what is often called a bootstrap replicate of the original
+traning set. Due to which Bagging gives better result than Boosting.
+
+Thirdly Random Forest Algorithm is better than Bagging Algorithm. Since Random Forest
+combines idea of Bagging and the selection of a random subset of features. So due to this
+Random Forest Algorithm is better than Bagging.
+
+By comparing the different data mining algorithm like Bayesian, Decision Tree, Boosting,
+Bagging and Random Forest Algorithm we can say that Random Forest Algorithm is most
+consistent and have high accuracy which can be seen in the above given bar charts.
+
+VJTI, Mumbai  Page 86
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+4.12.3 Comparing Boosting and Modified Boosting
+
+                                  Figure 28: Comparing Boosting and Modified Boosting
+
+The following graph shows the comparison between Boosting and Modified Boost.It shows the
+accuracy percentage of boosting and Modified boost Algorithm for all the three Datasets. From
+this we can say that Modified boosting Algorithm is more accurate than Boosting Algorithm.
+
+VJTI, Mumbai  Page 87
+                     Financial Data Analysis Using Data Mining Techniques 2013
+
+              5. Conclusion
+
+VJTI, Mumbai  Page 88
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                            5. Conclusion
+
+5.1 Issues
+
+The implementation will be based on following assumptions:
+         1. The data available is accurate and none of it involved any special cases.
+         2. The economic situation of the country or bank or society as a whole has not changed
+             and the standards for the previous customers are still applicable to the new customers.
+         3. The domain knowledge gathered is accurate and can be used for the current scenario.
+
+5.2 Advantages
+
+         1. Decision trees are preferred by banks because they are a white box model. The
+             discrimination made by decision trees is obvious and the people can understand
+             its working easily. This enables the banks and other financial inst itutions to
+             provide an account for accepting or rejecting an applicant.
+
+         2. Boosting and Bagging has already increased the efficiency of decision trees.
+             Incorporation of domain knowledge can only make it better.
+
+         3. The assessment of risk will enable banks to increase profit and can result in
+             reduction of interest rate.
+
+         4. The accuracy and efficiency of boosted decision trees in financial data analysis is
+             improved.
+
+VJTI, Mumbai  Page 89
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+5.3 Future Scope
+
+    1. The first thing would be to find more mathematical functions which could help to
+         improve classification accuracy of Bagged Decision trees.
+
+    2. Research can be performed in the given functions to determine certain ideal parameters
+         like the ideal `count' or the ideal range to be used for a particular dataset.
+
+    3. Research can be carried out whereby algorithms analyse the given dataset and identify
+         certain characteristics in the dataset. This requires research in the above mentioned areas
+         before.
+
+VJTI, Mumbai  Page 90
+               Financial Data Analysis Using Data Mining Techniques 2013
+
+              Reference
+
+VJTI, Mumbai  Page 91
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                                References
+
+1. Jiawei Han, Micheline Kamber, "Data Mining Concepts and Technique", 2nd edition
+2. Margaret H. Dunham,"Data Mining-Introductory and Advanced Topocs" Pearson
+
+    Education,Sixtyh Imnpression ,2009.
+3. Abbas Keramati, Niloofar Yousefi, "A Proposed Classification of Data Mining Techniques
+
+    in Credit Scoring", International Conference on Industrial Engineering and Operations
+    Management, 2011
+4. Boris Kovalerchuk, Evgenii Vityaev," Data Mining For Financial Applications", 2002
+5. Defu Zhang, Xiyue Zhou, Stephen C.H. Leung, JieminZheng, "Vertical bagging decision
+    trees model for credit scoring", Expert Systems with Applications 37 (2010) 7838­7843.
+6. Raymond Anderson, "Credit risk assessment: Enterprise-credit frameworks".
+7. Bhavani Thuraisingham," a primer for understanding and applying Data Mining", IT Pro,
+    IEEE January/ February 2000.
+8. Xindong Wu, Vipin Kumar, J. Ross Quintan, Joydeep Ghosh, Qiang Yang, Hiroshi Motoda,
+    Geoffrey J. Mclachian, Angus Ng, Bing Liu, Phillip S. Yu, Zhi- Hua Zhou, Michael
+    Steinbach, David J. Hand, Dan Steinberg," Top 10 algorithm in datamining," IEEE
+    international conference on Data mining(ICDM) December 2006.
+9. Ehsan Hajizadeh, Hamed Davari Ardakani and Jamal Shahrabi," Review Application of data
+    mining techniques in Stock markets: a survey", Journal of Economics and Internationl
+    Finance Vol. 2(7), pp. 109-118, July 2010.
+
+VJTI, Mumbai  Page 92
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+10. Maria Aparecida Gouvea and Eric Bacconi Goncalves,"Credit Risk Applying Logistic
+    Regression , Neural Network and Genetic Algorithm Models", POMS 18th Annual
+    Conference, Dallas, Texas, U.S.A. May 4th to May 7th, 2007.
+
+11. Thales Sehn Korting," C4.5 algorithm and Multivariate Decision Trees,"2007
+12. Anders krogh," What are artificial neural network?", Nature Biotechnology volume 26
+
+    number 2 February 2008.
+13. Karina Gibert, Miquel Sanchez and Victor Codina," Choosing the Right Mining Technique:
+
+    Classification of Methods and Intelligent Recommendation" International Environmental
+    Modelling and Software Society, 2010.
+14. Yves grandvalet," Stability of Bagged Decision trees", 2004
+15. William S Noble," What is a support vector machine?", Nature Biotechnology volume 24,
+    number 12, December 2006
+16. Cristina olaru," Data Mining", IEEE Computer Application in Power, July 1999.
+17. Girisha Kumar Jha, "Artificial Neural Networks".
+18. Hossein Falaki ,"AdaBoost Algorithm".
+
+19. Venkatesh Ganti, Johannes Gehrke, Raghu Ramakrishnan, "Mining Very Large Database"
+    IEEE,1999
+
+20. http://en.wikipedia.org
+
+VJTI, Mumbai  Page 93
+                                   Financial Data Analysis Using Data Mining Techniques 2013
+
+Appendix: Research Paper
+           Published
+
+VJTI, Mumbai  Page 94
+                                                     Financial Data Analysis Using Data Mining Techniques 2013
+
+                   List of Published Paper
+
+1. Abhijit A. Sawant and P. M. Chawan, "Study of Data Mining Techniques used
+   for Financial Data Analysis" International Journal of Engineering Science and
+   Innovative Technology (IJESIT) Volume 2, Issue 3, May 2013
+
+2. Abhijit A. Sawant and P. M. Chawan, "Comparison of Data Mining
+   Techniques used for Financial Data Analysis" International Journal of
+   Emerging Technology and Advanced Engineering, Volume 3, Issue 6, June
+   2013
+
+VJTI, Mumbai  Page 95
+
