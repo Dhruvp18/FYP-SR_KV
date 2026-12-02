@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SR-KV presentation + Cache Lens live demo
 
-## Getting Started
+Two routes:
 
-First, run the development server:
+| Route | What it is |
+|---|---|
+| `/` | **Presentation deck** — 19 animated slides: the KV-cache problem, survey, SR-KV pipeline, method playground, all-methods comparison, unified-class architecture, RoPE-exact merging, α/β sweep, both experiments, memory/runtime, the three application pilots, findings. |
+| `/demo` | **Cache Lens** — the live demo: the real `src/caches/*` classes on a real model, over WebSocket (see `../server/README.md`). |
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+For the live demo slide/route, also start the backend from the repo root: `make demo-backend`.
+The "Live demo" slide polls `/health` and shows whether the backend and model are ready.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Presenting
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`→` / `Space` next · `←` back · `F` fullscreen · `M` contents menu · `Home` / `End`.
+Each slide has a URL hash (e.g. `/#playground`), so a refresh stays on the same slide.
 
-## Learn More
+## Where the numbers come from
 
-To learn more about Next.js, take a look at the following resources:
+Every figure on the slides lives in `lib/results.ts`, with the source file
+(`final_report/…` table or `results/…/pilot_analysis.json`) noted next to it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The **method playground** and **all-methods** slides use `lib/simulator.ts`, a
+small in-browser re-enactment of the compression algorithm on a 55-token toy
+passage (scaled: sink=2, window=6, λ=0.08). It shows *how* each method decides
+what to keep. It is not a result. Both slides say so on screen. Measured
+behaviour comes from `/demo` and the experiment slides.

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cache Lens",
-  description: "Watch five real KV-cache strategies compress the same live generation, side by side.",
+  title: "SR-KV · Presentation & Cache Lens",
+  description: "Animated walkthrough of SR-KV and its baselines, plus the Cache Lens live demo running the real cache classes.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

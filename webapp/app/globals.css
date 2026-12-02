@@ -18,6 +18,7 @@
   --lane-hard: #f43f5e;
   --lane-merge: #8b5cf6;
   --lane-srkv: #14b8a6;
+  --lane-recency: #a3e635;
 }
 
 @theme inline {
@@ -36,6 +37,7 @@
   --color-lane-hard: var(--lane-hard);
   --color-lane-merge: var(--lane-merge);
   --color-lane-srkv: var(--lane-srkv);
+  --color-lane-recency: var(--lane-recency);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -71,4 +73,43 @@ body {
 
 .pulse-dot {
   animation: pulse-dot 1.1s ease-in-out infinite;
+}
+
+/* --- presentation deck ------------------------------------------------- */
+.deck-bg {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, color-mix(in srgb, var(--lane-srkv) 12%, transparent), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, var(--lane-merge) 10%, transparent), transparent 60%),
+    var(--bg);
+}
+
+.grid-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.glow-text {
+  background: linear-gradient(90deg, var(--lane-srkv), #5eead4 40%, var(--lane-merge));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes flow-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.flow-x {
+  animation: flow-x 28s linear infinite;
+}
+
+kbd {
+  font-family: var(--font-geist-mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 5px;
+  color: var(--text-dim);
+  background: var(--panel-2);
 }

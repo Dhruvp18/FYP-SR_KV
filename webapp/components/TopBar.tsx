@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRunStore, RunMode } from "@/store/useRunStore";
 import { useGenerationSocket } from "@/hooks/useGenerationSocket";
@@ -40,6 +41,12 @@ export function TopBar() {
   return (
     <div className="flex shrink-0 flex-col border-b border-border bg-bg">
       <div className="flex flex-wrap items-center gap-3 px-4 py-2.5">
+        <Link
+          href="/#live-demo"
+          className="rounded-lg border border-border px-2.5 py-1 text-[11.5px] font-medium text-text-dim hover:bg-panel-2 hover:text-text"
+        >
+          ← Presentation
+        </Link>
         <span className="text-[14px] font-bold tracking-tight text-text">Cache Lens</span>
 
         <div className="flex items-center gap-1 rounded-lg border border-border bg-panel-2 p-0.5">
